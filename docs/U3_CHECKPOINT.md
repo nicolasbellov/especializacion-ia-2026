@@ -138,3 +138,7 @@ Siguiente punto: confirmar horas reales disponibles, revisar el archivo local in
 ## Seguimiento de revisión externa — 02/12/2026
 
 - El autor informa que la revisora respondió «bien» tras las mejoras. Se registra como valoración general favorable comunicada por el autor, sin inferir explicaciones individuales de los doce CA ni autorización de publicación de identidad. La prueba ciega inicial permanece parcial y la segunda comprobación no está acreditada. Validación estructural exitosa en 5267c08; sin nuevas pruebas ni cambios de la ficha. Entrega institucional pendiente.
+
+## Portada de entrega Core U3.1 — 02/12/2026
+
+- El autor detectó que README.md todavía encabezaba la entrega como Gate 2. Se comprobó el árbol 2dbbf1f: todos los archivos requeridos de U3.1 están presentes. Se añade portada prioritaria U3.1/B34 con enlaces a entregables, evidencia Windows y comandos offline de comprobación; se conserva la documentación histórica M1/M2. Cambio exclusivamente documental: ficha, revisión, scripts, diagrama y resultados anteriores intactos. No se declaran nuevas pruebas ni entrega registrada. Se mantienen explícitas las salvedades de prueba ciega inicial parcial, seguimiento favorable sin detalle por CA e identidad reservada. Usar la nueva referencia inmutable para la entrega.

@@ -1,4 +1,55 @@
-# Especialización IA 2026 — Booking Core AI | Gate 2
+# Especialización IA 2026 — Booking Core AI
+
+## Módulo 3 · U3.1 · Bloque 34 — Actividad Core
+
+**Define tus criterios de aceptación y tu plan por hitos.** Skillnest · Accenture · CChIA.
+
+Entrega de diseño funcional del Capstone académico, preparada el 02/12/2026. Booking Core AI busca responder consultas recurrentes de una barbería ficticia mediante RAG y exponer la solución mediante FastAPI, con agenda simulada de solo lectura y empaquetado Docker. La construcción e integración del servicio HTTP corresponden a las unidades siguientes. No se accede a Booking Core productivo.
+
+### Documentos para evaluación
+
+| Entregable | Archivo |
+|---|---|
+| Ficha de Diseño Funcional: problema, requerimientos, alcance, arquitectura, aceptación y plan | [Ficha completa](docs/ficha_diseno_funcional.md) |
+| Arquitectura objetivo | [Diagrama PNG](docs/diagrama_arquitectura.png) |
+| Revisión humana externa del 02/12/2026 y decisiones del autor | [Registro de revisión](docs/revision_alcance.md) |
+| Explicación accesible de los doce criterios | [Guía de comprobación](docs/guia_comprobacion_criterios.md) |
+| Presupuesto y selección de alcance | [Script de presupuesto](presupuesto/presupuesto_booking_core.py) |
+| Verificadores y resumen | [Verificador base](verificar_ficha.py) · [Datos de ficha](ficha_datos.py) · [Resumen](resumen_ficha.py) · [Verificador completo](verificar_ficha_completa.py) |
+| Evidencias y seguimiento | [Checkpoint M3](docs/U3_CHECKPOINT.md) |
+| Segunda opinión IA (complementaria, no sustituto de revisión humana) | [Revisión Gemini](docs/U3_1_CORE_REVISION_GEMINI.md) |
+
+### Estado de la entrega
+
+- 7 RF, 5 RNF; 4 RF imprescindibles, 1 deseable y 2 fuera de alcance.
+- 12 criterios, 9 requerimientos obligatorios cubiertos, 5 hitos; sin criterios ni hitos huérfanos.
+- 24 horas confirmadas por el autor: 11 h de construcción, 7,2 h de pruebas/documentación/defensa, 1 h de holgura y 4,8 h de margen de imprevistos. Total planificado 18,2 h.
+- Revisión humana auténtica: dos hallazgos, dos decisiones aplicadas y un acierto concreto. La prueba ciega inicial fue parcial; la valoración posterior comunicada por el autor es favorable, sin acreditación individual de los doce CA. Identidad de la revisora reservada en el repositorio público.
+- Evidencia Windows del 02/12/2026, commit [5267c08](https://github.com/nicolasbellov/especializacion-ia-2026/commit/5267c08c526d7e91f5472920776259252be33640): verificador completo exit 0 sin errores ni avisos; regresión B34 8/8 PASS (7,171 s). Acumulado específico M3: 28/28 pruebas distintas en los cortes documentados, no una corrida global. Se verifica el diseño documental, no la ejecución de los criterios de aceptación del servicio.
+- Entrega en Skillnest pendiente de confirmación; no se afirma aprobación institucional.
+
+### Reproducir la comprobación documental
+
+Desde la raíz del repositorio, en la versión de esta entrega, con Python 3.12 disponible. No requiere instalar dependencias externas, acceder a Gemini, disponer del índice vectorial ni utilizar credenciales.
+
+~~~powershell
+py -3.12 presupuesto/presupuesto_booking_core.py --horas 24
+py -3.12 resumen_ficha.py
+py -3.12 verificar_ficha_completa.py
+$LASTEXITCODE
+py -3.12 -m unittest discover -s tests -p "test_ficha_completa_b34.py" -v
+$LASTEXITCODE
+~~~
+
+Resultado esperado: «Ficha verificada: las cinco secciones son coherentes», código 0; ocho pruebas de regresión exitosas. El resultado del verificador no certifica la prueba ciega ni implica que FastAPI o Docker estén implementados.
+
+---
+
+## Historial académico — Módulo 2 (Gate 2)
+
+A continuación se conserva la documentación histórica de Gate 2 y Gate 1. Las instrucciones de ejecución de Gate 2 pertenecen a esa etapa, no a la actividad Core de U3.1.
+
+### Especialización IA 2026 — Booking Core AI | Gate 2
 
 **Entrega académica U2.8, Módulo 2.** Véase [portada de Gate 2 y rúbrica](docs/U2_8_GATE2_CORE_ENTREGA.md). El sistema integra un servicio RAG de políticas de barbería ficticias; no accede a Booking Core real. Estado: instalación limpia y cuatro criterios validados en Windows, corrida Gemini real y supervisión PASS; abstención ante precios y disponibilidad reales PASS; evidencia completa en la portada. Gate 2 entregado en Skillnest el 26/11/2026; calificación institucional pendiente.
 
