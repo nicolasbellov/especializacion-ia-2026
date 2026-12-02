@@ -1,0 +1,84 @@
+"""Adaptador de la logica Gate 2. Sin dependencias HTTP ni acceso productivo."""
+from pathlib import Path
+import os
+from threading import Lock
+
+RAIZ = Path(__file__).resolve().parents[1]
+CORPUS = RAIZ / "data" / "corpus_b24_l3"
+INDICE = RAIZ / "vectorstore"
+_motores = {}
+_lock = Lock()
+RECOMENDACION = "Consulta al personal de la barbería para obtener información verificada."
+
+
+def modo_actual():
+    modo = os.getenv("BOOKING_CORE_MODO", "offline")
+    if modo not in {"offline", "real"}:
+        raise ValueError("Modo de servicio no reconocido")
+    return modo
+
+
+def _recuperar_offline(pregunta):
+    """Fixture acotado de recuperacion documental, no busqueda semantica."""
+    from langchain_core.documents import Document
+
+    texto = pregunta.casefold()
+    if any(p in texto for p in ("precio", "tarifa", "cuánto cuesta", "cuanto cuesta", "horas reales", "horarios reales")):
+        return []
+    if any(p in texto for p in ("reprogram", "modificar", "cambiar")) and any(
+        p in texto for p in ("cita", "reserva")
+    ):
+        ruta = CORPUS / "03_reprogramacion.md"
+        return [Document(page_content=ruta.read_text(encoding="utf-8"),
+                         metadata={"fuente": ruta.name, "origen": "FICTICIO_ACADEMICO"})]
+    return []
+
+
+def _construir_motor(modo):
+    from gate2.servicio import ServicioRAG
+    from logging_rag import configurar_logger
+
+    logger = configurar_logger()
+    if modo == "offline":
+        from servicio_rag import generador_ensayo
+        return ServicioRAG(_recuperar_offline, generador_ensayo, logger=logger, k=3, simulado=True)
+
+    # Solo se ejecuta en la primera consulta del modo real explicito.
+    from dotenv import load_dotenv
+    from langchain_google_genai import ChatGoogleGenerativeAI
+    from gate2.indice import verificar_bloqueo
+    from recuperacion import abrir_vectorstore
+    from src.rag_b24_booking_core import crear_embeddings
+
+    load_dotenv(RAIZ / ".env")
+    verificar_bloqueo(INDICE)
+    store = abrir_vectorstore(directorio=INDICE, embeddings=crear_embeddings())
+    modelo = ChatGoogleGenerativeAI(
+        model=os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"), temperature=0
+    )
+    return ServicioRAG(store.as_retriever(search_kwargs={"k": 3}).invoke,
+                       modelo.invoke, logger=logger, k=3, simulado=False)
+
+
+def _obtener_motor(modo):
+    with _lock:
+        if modo not in _motores:
+            _motores[modo] = _construir_motor(modo)
+        return _motores[modo]
+
+
+def responder(pregunta):
+    """Conserva trazabilidad y estados Gate 2, publica solo citas utilizadas."""
+    from gate2.servicio import RESPONDIDA
+
+    modo = modo_actual()
+    resultado = _obtener_motor(modo).consultar(pregunta)
+    fuentes = []
+    respuesta = resultado.respuesta
+    if resultado.estado == RESPONDIDA:
+        fuentes = list(dict.fromkeys(resultado.fuentes[n] for n in resultado.citas_utilizadas))
+    else:
+        respuesta += (" No puedo confirmar el precio real ni la disponibilidad real. "
+                      + RECOMENDACION)
+    return {"estado": resultado.estado, "respuesta": respuesta,
+            "fuentes": fuentes, "trace_id": resultado.trace_id, "modo": modo}

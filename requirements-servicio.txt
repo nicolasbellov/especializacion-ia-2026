@@ -1,0 +1,6 @@
+# Entorno integrado Capstone: conserva los pines históricos de Gate 2.
+# Pydantic 2.14.0 viene de requirements.txt, no del laboratorio B35.
+-r requirements.txt
+fastapi==0.143.0
+uvicorn==0.46.0
+httpx2==2.13.0
