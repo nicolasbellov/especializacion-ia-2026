@@ -1,0 +1,8 @@
+**
+!Dockerfile
+!requirements.txt
+!main.py
+**/.env*
+.git
+.venv
+**/__pycache__

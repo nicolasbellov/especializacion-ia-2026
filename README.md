@@ -1,5 +1,60 @@
 # Especialización IA 2026 — Booking Core AI
 
+## Módulo 3 · U3.3 — Arranque de Booking Core AI con Docker Compose
+
+**Procedimiento actual de laboratorio offline (B38/L2).** Datos ficticios, sin llamadas a Gemini ni acceso a reservas reales. API 0.3.0 e interfaz web 0.1. El índice real, agenda simulada y aceptación Gate 3 no se acreditan con este procedimiento.
+
+### Clon limpio y preparación (Windows PowerShell)
+
+Requisitos: Git, Docker Desktop/Engine con Compose v2, acceso a imágenes y dependencias para construir, Python 3.12 para verificadores locales; puertos 8000, 8080 y 8099 libres. No detener servicios ajenos. En terminal VS Code abierta antes de instalar Docker, cerrar y reabrir VS Code o refrescar PATH si Docker no se reconoce.
+
+~~~powershell
+git clone --branch feature/modulo-3-booking-core-ai https://github.com/nicolasbellov/especializacion-ia-2026.git booking-core-ai-revision
+cd booking-core-ai-revision
+docker compose version
+git status --short
+git check-ignore -v .env
+py -3.12 -m venv .local/venv-capstone
+$py = '.\.local\venv-capstone\Scripts\python.exe'
+& $py -m pip install -r requirements-dev.txt
+~~~
+
+La plantilla versionada .env.example tiene GEMINI_API_KEY vacía, ENTORNO con valor desarrollo, GEMINI_MODEL como identificador documentado y BOOKING_CORE_MODO offline. La composición de esta lección fuerza offline y no usa GEMINI_MODEL ni el índice real. API_URL de la interfaz apunta al servicio interno api por nombre DNS. El archivo .env local nunca se publica ni se incluye en una imagen. Para crear un .env local en un clon nuevo, se puede copiar la plantilla; nunca sobrescribir uno existente.
+
+Los comandos de laboratorio usan explícitamente la plantilla vacía para no leer un .env auténtico. Las variables de la terminal tienen precedencia sobre el archivo: ejecutar en una terminal de laboratorio sin GEMINI_API_KEY, ENTORNO ni BOOKING_CORE_API_URL definidos. La comprobación siguiente no imprime valores; si falla, abrir una terminal limpia o retirar esas variables de la sesión de laboratorio antes de continuar. Tampoco usar variables COMPOSE_* que alteren el proyecto.
+
+~~~powershell
+if ((Test-Path Env:GEMINI_API_KEY) -or (Test-Path Env:ENTORNO) -or (Test-Path Env:BOOKING_CORE_API_URL) -or (Get-ChildItem Env: | Where-Object Name -like 'COMPOSE_*')) {
+    throw 'Usa una terminal de laboratorio sin variables de configuracion heredadas.'
+}
+docker compose --env-file .env.example config --quiet
+docker compose --env-file .env.example up -d --build --wait
+docker compose --env-file .env.example ps
+curl.exe -sS http://127.0.0.1:8000/salud
+curl.exe -sS http://127.0.0.1:8080/salud
+~~~
+
+Abrir http://127.0.0.1:8080 en el navegador. Probar «¿Qué verificaciones y confirmación se requieren para modificar una cita?» (HTTP 200, RESPONDIDA, fuente 03_reprogramacion.md) y una pregunta vacía (HTTP 422). La API está en http://127.0.0.1:8000/docs. Ambas publicaciones están limitadas al host local. La interfaz envía JSON por POST, no preguntas por URL.
+
+### Verificación y apagado
+
+~~~powershell
+& $py cliente_externo.py http://127.0.0.1:8000
+docker compose --env-file .env.example down
+& $py verificar_stack.py
+& $py verificar_dockerfile.py
+& $py verificar_imagen.py booking-core-ai:0.3
+& $py buscar_secretos.py booking-core-ai:0.3
+& $py buscar_secretos.py booking-core-ai-interfaz:0.1
+docker compose --env-file .env.example ps -a
+~~~
+
+Resultados esperados (pendientes de evidencia en el clon): HTTP 15/15, STK 7/7, DF 7/7, IMG 6/6 y SEC 5/5 para cada imagen. El verificador STK utiliza la plantilla vacía y un entorno hijo saneado, se niega a arrancar si existen contenedores del mismo proyecto y apaga su propia ejecución. Control negativo opcional: `& $py verificar_stack.py --localhost-negativo`, esperado STK-5 FALLA y 6/7, exit 1. No imprime cuerpos de respuestas ni configuración resuelta. No ejecutar al mismo tiempo dos clones con estos puertos y nombre de proyecto.
+
+Verificación cruzada: seguir solo este README, desde un clon nuevo, registrar comandos y resultados sanitizados en [docs/verificacion_cruzada.md](docs/verificacion_cruzada.md). El autor observa sin ayudar; los hallazgos se deciden después. No marcar PASA sin evidencia. No ejecutar `docker compose config` sin `--quiet` o `--services` con valores reales. No compartir salidas resueltas ni credenciales.
+
+---
+
 ## Módulo 3 · U3.1 · Bloque 34 — Actividad Core
 
 **Define tus criterios de aceptación y tu plan por hitos.** Skillnest · Accenture · CChIA.
