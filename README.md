@@ -1,57 +1,113 @@
 # Especialización IA 2026 — Booking Core AI
 
-## Módulo 3 · U3.3 — Arranque de Booking Core AI con Docker Compose
+## Módulo 3 · U3.3 — Compón tus servicios y documenta el procedimiento [Core]
 
-**Procedimiento actual de laboratorio offline (B38/L2).** Datos ficticios, sin llamadas a Gemini ni acceso a reservas reales. API 0.3.0 e interfaz web 0.1. El índice real, agenda simulada y aceptación Gate 3 no se acreditan con este procedimiento.
+Procedimiento académico vigente para Booking Core AI, API 0.3.0 e interfaz 0.1. Datos ficticios, modo offline; no consulta ni modifica reservas reales. No acredita la integración real de Gemini, agenda simulada ni Gate 3. Registro técnico: [checkpoint](docs/U3_CHECKPOINT.md). La revisión independiente permanece pendiente hasta contar con evidencia.
 
-### Clon limpio y preparación (Windows PowerShell)
+## Requisitos
 
-Requisitos: Git, Docker Desktop/Engine con Compose v2, acceso a imágenes y dependencias para construir, Python 3.12 para verificadores locales; puertos 8000, 8080 y 8099 libres. No detener servicios ajenos. En terminal VS Code abierta antes de instalar Docker, cerrar y reabrir VS Code o refrescar PATH si Docker no se reconoce.
+Git, Docker Desktop/Engine con Docker Compose (comando sin guion), acceso a imágenes y dependencias para construir, Python 3.12 para verificadores locales, Windows PowerShell como entorno de referencia. Puertos 8000, 8080 y 8099 libres. No detener servicios ajenos. No ejecutar dos clones simultáneamente con el mismo nombre de proyecto y puertos.
+
+En una carpeta nueva, ejecutar:
 
 ~~~powershell
 git clone --branch feature/modulo-3-booking-core-ai https://github.com/nicolasbellov/especializacion-ia-2026.git booking-core-ai-revision
-cd booking-core-ai-revision
+Set-Location booking-core-ai-revision
 docker compose version
 git status --short
-git check-ignore -v .env
+Get-NetTCPConnection -LocalPort 8000,8080,8099 -State Listen -ErrorAction SilentlyContinue
+docker ps -a
 py -3.12 -m venv .local/venv-capstone
 $py = '.\.local\venv-capstone\Scripts\python.exe'
 & $py -m pip install -r requirements-dev.txt
+& $py -m pip check
 ~~~
 
-La plantilla versionada .env.example tiene GEMINI_API_KEY vacía, ENTORNO con valor desarrollo, GEMINI_MODEL como identificador documentado y BOOKING_CORE_MODO offline. La composición de esta lección fuerza offline y no usa GEMINI_MODEL ni el índice real. API_URL de la interfaz apunta al servicio interno api por nombre DNS. El archivo .env local nunca se publica ni se incluye en una imagen. Para crear un .env local en un clon nuevo, se puede copiar la plantilla; nunca sobrescribir uno existente.
+Esperar clon limpio, ningún listener en esos puertos, ningún contenedor del proyecto previo y pip check sin dependencias rotas. Si un requisito falla, detener el procedimiento y registrar el hallazgo. El entorno virtual se crea localmente, no se versiona. En Linux/macOS, usar python3.12 -m venv .local/venv-capstone, ejecutar .local/venv-capstone/bin/python en lugar de & $py, lsof para puertos y curl en vez de curl.exe.
 
-Los comandos de laboratorio usan explícitamente la plantilla vacía para no leer un .env auténtico. Las variables de la terminal tienen precedencia sobre el archivo: ejecutar en una terminal de laboratorio sin GEMINI_API_KEY, ENTORNO ni BOOKING_CORE_API_URL definidos. La comprobación siguiente no imprime valores; si falla, abrir una terminal limpia o retirar esas variables de la sesión de laboratorio antes de continuar. Tampoco usar variables COMPOSE_* que alteren el proyecto.
+## Configuración
+
+La plantilla [.env.example](.env.example) se versiona; el archivo local .env se ignora por Git y por los contextos de construcción. La composición de este Core es deliberadamente offline y usa la plantilla vacía con --env-file .env.example; no hace falta copiar secretos ni índices. Si se necesita crear un .env local para otra actividad, copiar la plantilla solo si no existe; no sobrescribirlo.
+
+| Variable | Tipo y origen |
+|---|---|
+| GEMINI_API_KEY | Secreto opcional; dejar vacío en este laboratorio. Solo para otro ensayo real autorizado, obtener una clave propia del proveedor. No publicarla. |
+| ENTORNO | Configuración; desarrollo por defecto, o produccion. |
+| GEMINI_MODEL | Identificador de modelo documentado en la plantilla; no se utiliza en Compose offline. |
+| BOOKING_CORE_MODO | Offline por defecto; Compose lo fuerza y no permite consumo real en esta actividad. |
+| API_URL | Dirección interna de la interfaz, definida en compose.yaml; http://api:8000. |
+| BOOKING_CORE_API_URL | Override opcional de laboratorio, solo para control negativo; no definir normalmente. |
+
+La terminal tiene precedencia sobre el archivo de entorno. Antes de arrancar, verificar que no arrastra variables de laboratorio (se comprueba presencia, nunca se imprime el valor):
 
 ~~~powershell
 if ((Test-Path Env:GEMINI_API_KEY) -or (Test-Path Env:ENTORNO) -or (Test-Path Env:BOOKING_CORE_API_URL) -or (Get-ChildItem Env: | Where-Object Name -like 'COMPOSE_*')) {
     throw 'Usa una terminal de laboratorio sin variables de configuracion heredadas.'
 }
+git check-ignore -v .env
+git ls-files -- .env
+~~~
+
+El último comando no debe imprimir ningún archivo. No ejecutar docker compose config sin --quiet o --services con credenciales reales.
+
+## Cómo arrancar
+
+~~~powershell
 docker compose --env-file .env.example config --quiet
 docker compose --env-file .env.example up -d --build --wait
+~~~
+
+El primer comando no imprime nada si es válido; el segundo construye y levanta ambos servicios con un solo comando. API: http://127.0.0.1:8000/docs y http://127.0.0.1:8000/salud. Interfaz: http://127.0.0.1:8080 y http://127.0.0.1:8080/salud. Puerto interno de ambos: 8000. Las publicaciones se limitan a loopback. La API debe estar healthy antes de arrancar la interfaz.
+
+## Cómo comprobar que funciona
+
+~~~powershell
 docker compose --env-file .env.example ps
 curl.exe -sS http://127.0.0.1:8000/salud
 curl.exe -sS http://127.0.0.1:8080/salud
+& $py cliente_externo.py http://127.0.0.1:8000
 ~~~
 
-Abrir http://127.0.0.1:8080 en el navegador. Probar «¿Qué verificaciones y confirmación se requieren para modificar una cita?» (HTTP 200, RESPONDIDA, fuente 03_reprogramacion.md) y una pregunta vacía (HTTP 422). La API está en http://127.0.0.1:8000/docs. Ambas publicaciones están limitadas al host local. La interfaz envía JSON por POST, no preguntas por URL.
+Dos servicios healthy; API estado ok, entorno desarrollo y modelo sin clave; interfaz estado ok y api http://api:8000; cliente 15/15. Abrir http://127.0.0.1:8080, escribir «¿Qué verificaciones y confirmación se requieren para modificar una cita?» y pulsar Preguntar: HTTP 200, RESPONDIDA, fuente 03_reprogramacion.md. Pregunta vacía: HTTP 422, entrada_invalida. Pregunta de precio real: HTTP 200 SIN_EVIDENCIA. Las consultas viajan por POST con JSON.
 
-### Verificación y apagado
+Antes de ejecutar verificadores que crean contenedores, apagar el proyecto con el comando de Cómo detener. Luego, desde raíz:
 
 ~~~powershell
-& $py cliente_externo.py http://127.0.0.1:8000
-docker compose --env-file .env.example down
-& $py verificar_stack.py
 & $py verificar_dockerfile.py
-& $py verificar_imagen.py booking-core-ai:0.3
+& $py verificar_dockerfile.py interfaz/Dockerfile
 & $py buscar_secretos.py booking-core-ai:0.3
 & $py buscar_secretos.py booking-core-ai-interfaz:0.1
+& $py verificar_stack.py
+& $py verificar_imagen.py booking-core-ai:0.3
+& $py verificar_entrega.py
+~~~
+
+Esperados: DF 7/7 en cada Dockerfile, SEC 5/5 en cada imagen, STK 7/7, IMG API 6/6. ENT 7/7 solo después de registrar la revisión válida; mientras esté pendiente, ENT-6 debe fallar. Los scripts STK e IMG apagan sus propios contenedores. El escáner SEC es heurístico, no una auditoría integral. Control negativo opcional: verificar_stack.py --localhost-negativo, esperado 6/7 y exit 1 en STK-5.
+
+Archivos de ejecución y evidencia: [compose.yaml](compose.yaml), [Dockerfile](Dockerfile), [interfaz/Dockerfile](interfaz/Dockerfile), [interfaz/requirements.txt](interfaz/requirements.txt), [requirements-dev.txt](requirements-dev.txt), [verificar_dockerfile.py](verificar_dockerfile.py), [verificar_imagen.py](verificar_imagen.py), [buscar_secretos.py](buscar_secretos.py), [verificar_stack.py](verificar_stack.py), [verificar_entrega.py](verificar_entrega.py), [registro de revisión](docs/verificacion_cruzada.md). 
+
+## Cómo detener
+
+~~~powershell
+docker compose --env-file .env.example down
 docker compose --env-file .env.example ps -a
 ~~~
 
-Resultados esperados (pendientes de evidencia en el clon): HTTP 15/15, STK 7/7, DF 7/7, IMG 6/6 y SEC 5/5 para cada imagen. El verificador STK utiliza la plantilla vacía y un entorno hijo saneado, se niega a arrancar si existen contenedores del mismo proyecto y apaga su propia ejecución. Control negativo opcional: `& $py verificar_stack.py --localhost-negativo`, esperado STK-5 FALLA y 6/7, exit 1. No imprime cuerpos de respuestas ni configuración resuelta. No ejecutar al mismo tiempo dos clones con estos puertos y nombre de proyecto.
+Se eliminan los dos contenedores y la red del proyecto; ps -a no debe listar servicios. Se conservan las imágenes. Para la revisión diferida prevista por la consigna, y únicamente cuando corresponda, eliminar las imágenes propias de esta composición con docker compose --env-file .env.example down --rmi all; no usar prune global ni borrar datos ajenos.
 
-Verificación cruzada: seguir solo este README, desde un clon nuevo, registrar comandos y resultados sanitizados en [docs/verificacion_cruzada.md](docs/verificacion_cruzada.md). El autor observa sin ayudar; los hallazgos se deciden después. No marcar PASA sin evidencia. No ejecutar `docker compose config` sin `--quiet` o `--services` con valores reales. No compartir salidas resueltas ni credenciales.
+## Problemas frecuentes
+
+- Docker no se reconoce en VS Code: cerrar completamente VS Code y reabrir, o refrescar PATH de máquina y usuario con PowerShell: `$env:Path = [System.Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path","User")`.
+- Puerto ocupado: identificar el proceso con Get-NetTCPConnection o docker ps; detener solo un servicio propio autorizado. Si se cambia un puerto, actualizar compose.yaml, README y verificar_stack.py.
+- 404 al consultar desde interfaz: confirmar que API_URL apunta a http://api:8000, no localhost; quitar el override de laboratorio y recrear con el comando de arranque.
+- 502: la API está detenida o no alcanzable; consultar docker compose --env-file .env.example ps -a y logs --tail 30 api, sin compartir datos sensibles. Recuperar con el comando de arranque.
+- Salud sin clave: esperado en offline. No añadir una credencial real para resolverlo.
+- requirements.txt not found al construir interfaz: comprobar que el archivo dedicado está versionado y que build apunta a ./interfaz.
+- STK-1 con proyecto preexistente: apagar únicamente el proyecto propio antes de ejecutar el verificador. ENT-6 pendiente: completar la revisión auténtica, no editar estados para hacer pasar el script.
+
+## Verificación cruzada
+
+El revisor trabaja en clon nuevo y sigue exclusivamente este README; registra los seis resultados y sus hallazgos en [docs/verificacion_cruzada.md](docs/verificacion_cruzada.md). El autor observa sin resolver problemas durante la prueba, decide después y registra motivo. Se admite revisión asincrónica o una persona con Docker que desconozca el proyecto. Si no se encuentra a nadie, la consigna admite autorrevisión diferida al menos un día, terminal nueva, imágenes propias eliminadas y clon nuevo, avisando al evaluador de que no es revisión independiente. No compartir credenciales ni salidas de configuración resuelta. No marcar PASA sin evidencia. El verificador ENT comprueba formato y consistencia; no puede autenticar al revisor.
 
 ---
 

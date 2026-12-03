@@ -1,6 +1,7 @@
 
 import re
 import sys
+from pathlib import Path
 
 SECRETOS = re.compile(r"KEY|TOKEN|SECRET|PASSWORD", re.IGNORECASE)
 IGNORAR_MINIMO = (".env", ".git", ".venv")
@@ -107,8 +108,8 @@ def sin_secretos(ins):
     return True, "ningun ENV ni ARG con nombre de secreto"
 
 
-def ignora_lo_sensible(_):
-    texto = leer(".dockerignore")
+def ignora_lo_sensible(_, ruta="Dockerfile"):
+    texto = leer(Path(ruta).parent / ".dockerignore")
 
     if texto is None:
         return False, "no existe .dockerignore"
@@ -150,7 +151,7 @@ def ejecutar(ruta):
     cumplidas = 0
 
     for id_, descripcion, prueba in COMPROBACIONES:
-        ok, evidencia = prueba(ins)
+        ok, evidencia = prueba(ins, ruta) if id_ == "DF-6" else prueba(ins)
         estado = "PASA " if ok else "FALLA"
 
         print(f"{estado} {id_} {descripcion} -> {evidencia}")
