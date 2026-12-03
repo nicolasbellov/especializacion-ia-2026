@@ -4,11 +4,11 @@ import time
 
 from fastapi import FastAPI, Request, Response
 
-from servicio import logica
+from servicio import config, logica
 from servicio.esquemas import Consulta, Respuesta, Salud, ErrorRespuesta
 from servicio.errores import registrar, error_interno, ruta_segura
 
-app = FastAPI(title="Booking Core AI", version="0.2.0",
+app = FastAPI(title="Booking Core AI", version="0.3.0",
               description="Servicio academico de consulta documental. No gestiona reservas reales. "
                           "Los errores HTTP de ruta 404 y metodo 405 usan el formato comun codigo/mensaje.")
 registrar(app)
@@ -44,7 +44,8 @@ async def auditoria_http(request: Request, call_next):
          responses={500: ERRORES[500]})
 def salud():
     """Comprueba el proceso HTTP sin inicializar modelos ni indice."""
-    return Salud(estado="ok")
+    return Salud(estado="ok", entorno=config.entorno(),
+                 modelo="configurado" if config.modelo_configurado() else "sin clave")
 
 
 @app.post("/consulta", response_model=Respuesta, tags=["consultas"], summary="Consultar el corpus", responses=ERRORES)

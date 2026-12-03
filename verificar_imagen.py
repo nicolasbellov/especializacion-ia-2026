@@ -8,7 +8,7 @@ import httpx2
 from casos import CASOS, ejecutar_caso
 
 
-IMAGEN = sys.argv[1] if len(sys.argv) > 1 else "booking-core-ai:0.2"
+IMAGEN = sys.argv[1] if len(sys.argv) > 1 else "booking-core-ai:0.3"
 NOMBRE = "verificacion-imagen"
 PUERTO = 8099
 BASE = f"http://127.0.0.1:{PUERTO}"
@@ -43,7 +43,7 @@ def esperar(url, segundos=20):
 
     while time.time() < limite:
         try:
-            if httpx2.get(url, timeout=2).status_code == 200:
+            if httpx2.get(url, timeout=2, trust_env=False).status_code == 200:
                 return True
         except httpx2.HTTPError:
             pass
@@ -90,7 +90,7 @@ def sin_claves():
 
 
 def casos_pasan():
-    with httpx2.Client(base_url=BASE, timeout=10) as cliente:
+    with httpx2.Client(base_url=BASE, timeout=10, trust_env=False) as cliente:
         resultados = [
             ejecutar_caso(cliente, c) for c in CASOS
         ]

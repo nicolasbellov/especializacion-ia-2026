@@ -4,7 +4,7 @@ from urllib.parse import urlsplit
 
 import httpx2
 
-from casos import CASOS, ejecutar_caso
+from casos import CASOS, ejecutar_caso, salud_valida
 
 
 def base_local(valor):
@@ -23,7 +23,7 @@ def base_local(valor):
 
 def comprobar_api(cliente):
     salud = cliente.get("/salud")
-    if salud.status_code != 200 or salud.json() != {"estado": "ok"}:
+    if salud.status_code != 200 or not salud_valida(salud.json()):
         print("Health check incorrecto; revisa el servicio academico.")
         return False
     spec = cliente.get("/openapi.json")
@@ -32,8 +32,8 @@ def comprobar_api(cliente):
         return False
     d = spec.json()
     if (d.get("info", {}).get("title") != "Booking Core AI"
-            or d.get("info", {}).get("version") != "0.2.0"):
-        print("API inesperada; se requiere Booking Core AI 0.2.0.")
+            or d.get("info", {}).get("version") != "0.3.0"):
+        print("API inesperada; se requiere Booking Core AI 0.3.0.")
         return False
     return True
 

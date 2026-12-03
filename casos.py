@@ -86,7 +86,16 @@ def ejecutar_caso(cliente, caso):
               and isinstance(d.get("trace_id"), str) and bool(d["trace_id"])
               and r.headers.get("X-Trace-ID") == d["trace_id"])
     elif caso["ruta"] == "/salud":
-        ok = ok and d == {"estado": "ok"}
+        ok = ok and salud_valida(d)
     if "allow" in caso:
         ok = ok and caso["allow"] in [m.strip() for m in r.headers.get("allow", "").split(",")]
     return bool(ok), r.status_code, r.text
+
+
+def salud_valida(d):
+    """Contrato 0.3: tres campos exactos, sin exponer el valor de la clave."""
+    return (isinstance(d, dict)
+            and set(d) == {"estado", "entorno", "modelo"}
+            and d.get("estado") == "ok"
+            and d.get("entorno") in ("desarrollo", "produccion")
+            and d.get("modelo") in ("configurado", "sin clave"))

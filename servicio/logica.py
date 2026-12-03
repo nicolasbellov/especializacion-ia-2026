@@ -50,11 +50,16 @@ def _construir_motor(modo):
     from recuperacion import abrir_vectorstore
     from src.rag_b24_booking_core import crear_embeddings
 
+    from servicio.config import clave_modelo
+
+    # Compatibilidad local: cargar .env solo en modo real; Docker lo excluye.
     load_dotenv(RAIZ / ".env")
+    clave = clave_modelo()
     verificar_bloqueo(INDICE)
     store = abrir_vectorstore(directorio=INDICE, embeddings=crear_embeddings())
     modelo = ChatGoogleGenerativeAI(
-        model=os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"), temperature=0
+        model=os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"), temperature=0,
+        api_key=clave
     )
     return ServicioRAG(store.as_retriever(search_kwargs={"k": 3}).invoke,
                        modelo.invoke, logger=logger, k=3, simulado=False)

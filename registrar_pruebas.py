@@ -83,7 +83,7 @@ def registrar(base_url, casos):
         "",
         f"Fecha: {fecha}",
         "",
-        f"Servicio probado: Booking Core AI 0.2.0 — {base_url} (cliente: httpx2, escenario offline)",
+        f"Servicio probado: Booking Core AI 0.3.0 — {base_url} (cliente: httpx2, escenario offline)",
         "",
         f"Revision local de la suite: `{revision}`",
         "",

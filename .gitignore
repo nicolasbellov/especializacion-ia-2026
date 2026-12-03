@@ -32,3 +32,7 @@ vectorstore/
 
 # Entorno limpio exclusivo para ensayo Gate 2
 .venv-gate2/
+
+# B38/L1: variantes locales de secretos; conservar plantilla publica
+.env.*
+!.env.example

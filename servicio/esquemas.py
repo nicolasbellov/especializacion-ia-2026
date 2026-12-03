@@ -30,6 +30,11 @@ class Salud(BaseModel):
         description="Proceso HTTP disponible; no certifica conectividad con Gemini ni el indice."
     )
 
+    entorno: Literal["desarrollo", "produccion"]
+    modelo: Literal["configurado", "sin clave"] = Field(
+        description="Presencia de variable de entorno; no acredita validez ni conexion al modelo."
+    )
+
 
 class CampoInvalido(BaseModel):
     campo: str = Field(description="Campo permitido o zona generica de la peticion.")
