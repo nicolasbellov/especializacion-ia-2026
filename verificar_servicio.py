@@ -30,7 +30,7 @@ def docs_navegables(cliente):
 
 def campos_documentados(cliente):
     modelos = esquema(cliente)["components"]["schemas"]
-    sin = [f"{nombre}.{campo}" for nombre in ("Consulta", "Respuesta", "Salud")
+    sin = [f"{nombre}.{campo}" for nombre in ("Consulta", "Respuesta", "Salud", "CampoInvalido", "ErrorRespuesta")
            for campo, datos in modelos[nombre]["properties"].items()
            if not datos.get("description")]
     ejemplo = modelos["Consulta"]["properties"]["pregunta"].get("examples")
@@ -47,7 +47,9 @@ def ca_01(cliente):
 
 def ca_02(cliente):
     r = cliente.post("/consulta", json={"pregunta": ""})
-    return r.status_code == 422 and isinstance(r.json(), dict), f"HTTP {r.status_code}"
+    d = r.json()
+    return (r.status_code == 422 and d.get("codigo") == "entrada_invalida"
+            and bool(d.get("campos"))), f"HTTP {r.status_code}"
 
 
 def ca_03(cliente):
@@ -94,7 +96,10 @@ def errores_sanitizados(cliente):
     r = cliente.post("/consulta", json={"texto": token})
     with patch.object(logica, "responder", side_effect=RuntimeError(token)):
         fallo = cliente.post("/consulta", json={"pregunta": PREGUNTA})
-    ok = r.status_code == 422 and fallo.status_code == 500 and token not in r.text + fallo.text
+    ok = (r.status_code == 422 and fallo.status_code == 500
+          and r.json().get("codigo") == "entrada_invalida"
+          and fallo.json().get("codigo") == "error_interno"
+          and token not in r.text + fallo.text)
     return ok, f"HTTP {r.status_code}/{fallo.status_code}, sin eco de fixture: {ok}"
 
 

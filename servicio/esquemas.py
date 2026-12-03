@@ -1,22 +1,18 @@
 """Contratos HTTP del MVP (U3.2)."""
 from typing import Literal
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class Consulta(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True, strict=True, extra="forbid")
+
     pregunta: str = Field(
         min_length=1, max_length=2000,
-        description="Pregunta en lenguaje natural sobre el corpus academico.",
+        description="Pregunta sobre el corpus academico, de 1 a 2000 caracteres tras recortar espacios. No admite campos adicionales.",
         examples=["¿Qué verificaciones y confirmación se requieren para modificar una cita?"],
     )
 
-    @field_validator("pregunta")
-    @classmethod
-    def no_blanca(cls, valor: str) -> str:
-        if not valor.strip():
-            raise ValueError("Pregunta vacia")
-        return valor.strip()
 
 
 class Respuesta(BaseModel):
@@ -32,4 +28,17 @@ class Respuesta(BaseModel):
 class Salud(BaseModel):
     estado: Literal["ok"] = Field(
         description="Proceso HTTP disponible; no certifica conectividad con Gemini ni el indice."
+    )
+
+
+class CampoInvalido(BaseModel):
+    campo: str = Field(description="Campo permitido o zona generica de la peticion.")
+    problema: str = Field(description="Descripcion segura y estable de la regla incumplida.")
+
+
+class ErrorRespuesta(BaseModel):
+    codigo: str = Field(description="Codigo estable del error HTTP.")
+    mensaje: str = Field(description="Explicacion segura para el consumidor.")
+    campos: list[CampoInvalido] | None = Field(
+        default=None, description="Detalle por campo solo cuando aplica."
     )
