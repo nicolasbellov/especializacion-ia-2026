@@ -21,22 +21,28 @@ def base_local(valor):
     return valor.rstrip("/")
 
 
+def comprobar_api(cliente):
+    salud = cliente.get("/salud")
+    if salud.status_code != 200 or salud.json() != {"estado": "ok"}:
+        print("Health check incorrecto; revisa el servicio academico.")
+        return False
+    spec = cliente.get("/openapi.json")
+    if spec.status_code != 200:
+        print("No se pudo comprobar OpenAPI.")
+        return False
+    d = spec.json()
+    if (d.get("info", {}).get("title") != "Booking Core AI"
+            or d.get("info", {}).get("version") != "0.2.0"):
+        print("API inesperada; se requiere Booking Core AI 0.2.0.")
+        return False
+    return True
+
+
 def main(base_url):
     # Desactivar proxies de entorno y redirects; no imprimir cuerpos ni errores crudos.
     with httpx2.Client(base_url=base_url, timeout=30, trust_env=False,
                        follow_redirects=False) as cliente:
-        salud = cliente.get("/salud")
-        if salud.status_code != 200 or salud.json() != {"estado": "ok"}:
-            print("Health check incorrecto; revisa el servicio academico.")
-            return False
-        spec = cliente.get("/openapi.json")
-        if spec.status_code != 200:
-            print("No se pudo comprobar OpenAPI.")
-            return False
-        d = spec.json()
-        if (d.get("info", {}).get("title") != "Booking Core AI"
-                or d.get("info", {}).get("version") != "0.2.0"):
-            print("API inesperada; se requiere Booking Core AI 0.2.0.")
+        if not comprobar_api(cliente):
             return False
         cumplidos = 0
         for caso in CASOS:

@@ -15,24 +15,10 @@ RAIZ = Path(__file__).resolve().parent
 HIJO = """
 import os
 import uvicorn
-from fastapi import Request
-from fastapi.responses import JSONResponse
 from servicio.main import app
+from regresion_http import app_mutada
 
-@app.middleware("http")
-async def regresion_sintetica(request: Request, call_next):
-    if request.method == "POST" and request.url.path == "/consulta":
-        try:
-            d = await request.json()
-        except (ValueError, UnicodeError):
-            d = None
-        if isinstance(d, dict) and set(d) == {"pregunta"} and isinstance(d["pregunta"], str) and not d["pregunta"].strip():
-            return JSONResponse({"estado": "SIN_EVIDENCIA", "respuesta": "Fixture de regresion",
-                                 "fuentes": [], "trace_id": "gate2-mutacion", "modo": "offline"},
-                                headers={"X-Trace-ID": "gate2-mutacion"})
-    return await call_next(request)
-
-uvicorn.run(app, host="127.0.0.1", port=int(os.environ["B36_PORT"]), access_log=False)
+uvicorn.run(app_mutada(app), host="127.0.0.1", port=int(os.environ["B36_PORT"]), access_log=False)
 """
 
 

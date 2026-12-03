@@ -4,3 +4,5 @@
 fastapi==0.143.0
 uvicorn==0.46.0
 httpx2==2.13.0
+# Core U3.2: version fija para pytest en el entorno integrado.
+pytest==9.1.1

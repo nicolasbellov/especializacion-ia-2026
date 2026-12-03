@@ -14,10 +14,10 @@ def invalido(id_, descripcion, problema, campo="pregunta", **entrada):
 
 
 CASOS = [
-    {"id": "V-01", "descripcion": "consulta fundamentada", "metodo": "POST",
+    {"id": "V-01", "descripcion": "CA-01/CA-03: consulta fundamentada offline", "metodo": "POST",
      "ruta": "/consulta", "json": {"pregunta": PREGUNTA}, "estado": 200,
      "contiene": "03_reprogramacion.md", "esperado": VALIDA},
-    {"id": "V-02", "descripcion": "precio sin evidencia", "metodo": "POST",
+    {"id": "V-02", "descripcion": "CA-04: precio sin evidencia offline", "metodo": "POST",
      "ruta": "/consulta", "json": {"pregunta": PRECIO}, "estado": 200,
      "contiene": "Consulta al personal de la barbería", "esperado": ABSTENCION},
     {"id": "V-03", "descripcion": "consulta con espacios exteriores", "metodo": "POST",
@@ -26,9 +26,9 @@ CASOS = [
     {"id": "V-04", "descripcion": "salud", "metodo": "GET", "ruta": "/salud",
      "estado": 200, "contiene": "ok", "esperado": {"estado": "ok"}},
     invalido("I-01", "falta pregunta", "Campo obligatorio.", json={}),
-    invalido("I-02", "pregunta vacia", "Debe contener al menos 1 caracter.",
+    invalido("I-02", "CA-02: pregunta vacia", "Debe contener al menos 1 caracter.",
              json={"pregunta": ""}),
-    invalido("I-03", "pregunta solo espacios", "Debe contener al menos 1 caracter.",
+    invalido("I-03", "Complemento CA-02: pregunta solo espacios", "Debe contener al menos 1 caracter.",
              json={"pregunta": "   "}),
     invalido("I-04", "2001 caracteres", "Debe contener como maximo 2000 caracteres.",
              json={"pregunta": LARGA}),
