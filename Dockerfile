@@ -1,4 +1,3 @@
-
 FROM python:3.11-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
@@ -9,7 +8,14 @@ WORKDIR /app
 COPY requirements-runtime.txt .
 RUN pip install --no-cache-dir -r requirements-runtime.txt
 
-COPY . .
+COPY servicio/ servicio/
+COPY gate2/ gate2/
+COPY src/ src/
+
+COPY citas_demo.py logging_rag.py servicio_rag.py indexar_corpus.py recuperacion.py ./
+
+COPY data/corpus_b24_l3/ data/corpus_b24_l3/
+COPY prompts/booking_core_ai/ prompts/booking_core_ai/
 
 RUN useradd --create-home --uid 10001 app
 USER app

@@ -21,3 +21,10 @@
 **/.env*
 **/__pycache__
 **/*.pyc
+.env
+.git
+.venv
+.venv-viejo
+.local
+tests
+docs
