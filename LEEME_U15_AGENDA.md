@@ -21,7 +21,7 @@ python -m prompts.test_consistencia
 
 > Si el entorno virtual se llama `venv` (sin punto), usa `.\venv\Scripts\Activate.ps1`.
 
-Comprueba que `.env` contiene `GEMINI_API_KEY=...` (nunca compartas ni commitees la clave). El script usa `gemini-3.8-flash` como el repositorio, pero puedes definir `GEMINI_MODEL=gemini-3.6-flash` en `.env` para reproducir el modelo de Skillnest. Ambos identificadores existen en la documentación oficial; la disponibilidad de tu cuenta debe comprobarse al ejecutar.
+Comprueba que la variable `GEMINI_API_KEY` tiene un valor en tu `.env` local (nunca compartas ni commitees la clave). El script usa `gemini-3.8-flash` como el repositorio, pero puedes definir `GEMINI_MODEL=gemini-3.6-flash` en `.env` para reproducir el modelo de Skillnest. Ambos identificadores existen en la documentación oficial; la disponibilidad de tu cuenta debe comprobarse al ejecutar.
 
 ## Qué significa el resultado
 

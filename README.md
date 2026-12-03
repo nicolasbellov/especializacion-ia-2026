@@ -184,10 +184,10 @@ Crear el archivo local:
 Copy-Item .env.example .env
 ```
 
-Editar `.env` e incorporar una credencial real:
+Editar `.env` local y completar la variable con una credencial real solo para uso autorizado. El ejemplo se deja sin valor:
 
 ```dotenv
-GEMINI_API_KEY=tu_clave_real
+GEMINI_API_KEY=
 GEMINI_MODEL=gemini-3.5-flash-lite
 ```
 
