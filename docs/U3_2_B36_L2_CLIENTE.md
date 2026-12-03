@@ -1,0 +1,11 @@
+# B36/L2 — Cliente HTTP externo
+
+Skillnest 23515. Se reutiliza el entorno .local/venv-capstone y API 0.2.0 sin modificar servicio ni dependencias.
+
+casos.py: tabla de 15 casos (4 V, 11 I), compartible con TestClient y pytest de L3; cuatro válidos (fundamentación, abstención, recorte, salud) y once inválidos (ausencia, vacío, blancos, longitud 2001, tipo, JSON malformado, extra, no objeto, método, ruta, Content-Type de formulario). Adaptación: no hay pedidos/IDs ni agenda aún. El oráculo combina estado, fragmento estable, JSON estructurado, Content-Type, códigos, campos y cabeceras X-Trace-ID/Allow según corresponda. No evalúa semántica real.
+
+cliente_externo.py usa httpx2.Client, loopback HTTP con puerto, timeout 30s, sin proxies ni redirects, verifica salud y título/versión OpenAPI. La identificación no certifica modo offline: arrancar explícitamente BOOKING_CORE_MODO=offline. No apuntar a servicios reales. No imprime payload/respuestas crudas. Exit 0 si todos pasan, 1 para fallo de caso o conexión; 2 para argumentos inválidos. Ejecutar desde raíz con python cliente_externo.py mientras corre python -m servicio en otra terminal. Curl.exe con archivo UTF-8 sin BOM para cuerpos JSON; -i muestra HTTP status/headers. Cliente gráfico opcional.
+
+verificar_cliente_negativo.py levanta un Uvicorn aislado en loopback, añade middleware sintético solo en proceso hijo que simula 200 ante vacío/blancos (I-02/I-03). Comprueba exactamente esos dos fallos y 13 pases con exit 1 del cliente; termina proceso y repite para verificar conexión rechazada sin traceback. No elimina restricciones del servicio, porque Gate2 también valida blancos; no altera archivos de aplicación ni crea endpoints de fallo. El control simula una regresión de respuesta HTTP, no una mutación literal del modelo Pydantic. Los demás casos usan servicio real offline. Reutiliza claves sintéticas y no consulta Gemini ni índice real. Ejecutar python verificar_cliente_negativo.py. No requiere detener servidor normal en 8000.
+
+Pendiente evidencia local. La matriz y los controles negativos se cuentan por separado de las pruebas previas, sin duplicar casos al ejecutar en L3 desde otro transporte. No acredita aceptación real ni CA-08 integral.
