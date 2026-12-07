@@ -1,6 +1,12 @@
 # Especialización IA 2026 — Booking Core AI | Gate 2
 
-**Entrega académica U2.8, Módulo 2.** Véase [portada de Gate 2 y rúbrica](docs/U2_8_GATE2_CORE_ENTREGA.md). El sistema integra un servicio RAG de políticas de barbería ficticias; no accede a Booking Core real. Estado: instalación limpia y cuatro criterios validados en Windows, corrida Gemini real y supervisión PASS; abstención ante precios y disponibilidad reales PASS; evidencia completa en la portada. Gate 2 entregado en Skillnest el 26/11/2026; calificación institucional pendiente.
+**Entrega académica U2.8, Módulo 2.** Véase [portada de Gate 2 y rúbrica](docs/U2_8_GATE2_CORE_ENTREGA.md). El sistema integra un servicio RAG de políticas de barbería ficticias; no accede a Booking Core real. Estado: instalación limpia y cuatro criterios validados en Windows, corrida Gemini real y supervisión PASS; abstención ante precios y disponibilidad reales PASS; evidencia completa en la portada. Gate 2 entregado en Skillnest el 26/11/2026; calificación oficial 6,9/7,0 (04/12/2026).
+
+## Auditoría rápida desde la raíz
+
+Con las dependencias de Gate 2 instaladas, ejecutar `python main.py` (o `& $py main.py` en PowerShell). Reutiliza el ensayo de Gate 2 con embeddings y LLM simulados, crea o reutiliza solo el índice académico separado `.local/gate2_simulado` y no llama a Gemini ni modifica reservas. `python main.py --help` muestra la ayuda; `python main.py gate2` ejecuta el mismo ensayo. El código 0 indica éxito; 1 indica fallo controlado. Para comprobar el lanzador y la tabla: `python -m unittest discover -s tests -p test_main_auditoria.py -v`.
+
+[Matriz consolidada de seis riesgos](docs/matriz_riesgos.md) (fuente JSON original sin cambios).
 
 ## Reproducir el servicio de Gate 2 (Windows PowerShell)
 
