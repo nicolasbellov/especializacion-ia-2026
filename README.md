@@ -2,7 +2,7 @@
 
 ## Módulo 3 · U3.3 — Compón tus servicios y documenta el procedimiento [Core]
 
-Procedimiento académico vigente para Booking Core AI, API 0.3.0 e interfaz 0.1. Datos ficticios, modo offline; no consulta ni modifica reservas reales. No acredita la integración real de Gemini, agenda simulada ni Gate 3. Registro técnico: [checkpoint](docs/U3_CHECKPOINT.md). La revisión independiente permanece pendiente hasta contar con evidencia.
+Procedimiento académico vigente para Booking Core AI, API 0.3.0 e interfaz 0.1. Datos ficticios, modo offline; no consulta ni modifica reservas reales. No acredita la integración real de Gemini, agenda simulada ni Gate 3. Registro técnico: [checkpoint](docs/U3_CHECKPOINT.md). Autorrevisión diferida registrada el 07/12/2026; ENT 7/7 en el commit de entrega 8235cc4af033053268355918c87e492a34e18c3f. No fue revisión independiente. Entrega registrada en Skillnest; calificación pendiente.
 
 ## Requisitos
 
@@ -109,6 +109,10 @@ Se eliminan los dos contenedores y la red del proyecto; ps -a no debe listar ser
 
 El revisor trabaja en clon nuevo y sigue exclusivamente este README; registra los seis resultados y sus hallazgos en [docs/verificacion_cruzada.md](docs/verificacion_cruzada.md). El autor observa sin resolver problemas durante la prueba, decide después y registra motivo. Se admite revisión asincrónica o una persona con Docker que desconozca el proyecto. Si no se encuentra a nadie, la consigna admite autorrevisión diferida al menos un día, terminal nueva, imágenes propias eliminadas y clon nuevo, avisando al evaluador de que no es revisión independiente. No compartir credenciales ni salidas de configuración resuelta. No marcar PASA sin evidencia. El verificador ENT comprueba formato y consistencia; no puede autenticar al revisor.
 
+### Auditoría rápida (mejora posterior a la entrega U3.3)
+
+Con las dependencias instaladas en el entorno virtual, ejecutar `& $py main.py` desde la raíz. Reutiliza el ensayo Gate 2 con modelos simulados y un índice local separado, sin Gemini real ni reservas reales. `& $py main.py --help` muestra la ayuda. Para la API y la interfaz de U3.3 se mantiene el procedimiento Compose anterior; este lanzador no reemplaza ENT ni las pruebas end-to-end. [Matriz de riesgos consolidada](docs/matriz_riesgos.md). Pruebas del lanzador y matriz: `& $py -m unittest discover -s tests -p test_main_auditoria.py -v`.
+
 ---
 
 ## Módulo 3 · U3.1 · Bloque 34 — Actividad Core
@@ -162,7 +166,7 @@ A continuación se conserva la documentación histórica de Gate 2 y Gate 1. Las
 
 ### Especialización IA 2026 — Booking Core AI | Gate 2
 
-**Entrega académica U2.8, Módulo 2.** Véase [portada de Gate 2 y rúbrica](docs/U2_8_GATE2_CORE_ENTREGA.md). El sistema integra un servicio RAG de políticas de barbería ficticias; no accede a Booking Core real. Estado: instalación limpia y cuatro criterios validados en Windows, corrida Gemini real y supervisión PASS; abstención ante precios y disponibilidad reales PASS; evidencia completa en la portada. Gate 2 entregado en Skillnest el 26/11/2026; calificación institucional pendiente.
+**Entrega académica U2.8, Módulo 2.** Véase [portada de Gate 2 y rúbrica](docs/U2_8_GATE2_CORE_ENTREGA.md). El sistema integra un servicio RAG de políticas de barbería ficticias; no accede a Booking Core real. Estado: instalación limpia y cuatro criterios validados en Windows, corrida Gemini real y supervisión PASS; abstención ante precios y disponibilidad reales PASS; evidencia completa en la portada. Gate 2 entregado en Skillnest el 26/11/2026; calificación oficial 6,9/7,0 (04/12/2026).
 
 ## Reproducir el servicio de Gate 2 (Windows PowerShell)
 
