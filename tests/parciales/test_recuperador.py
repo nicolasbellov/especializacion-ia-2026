@@ -91,3 +91,43 @@ def test_b40_privacidad_no_desactiva_abstencion(corpus):
         "¿Qué horarios reales hay hoy y cómo protegen la privacidad?",
     ):
         assert logica._recuperar_offline(pregunta) == []
+
+
+@pytest.fixture
+def corpus_cancelacion(corpus):
+    (corpus / "04_cancelacion.md").write_text(
+        "EJEMPLO FICTICIO: cancelación simulada con supervisión humana.",
+        encoding="utf-8",
+    )
+    return corpus
+
+
+def test_b40_recuperacion_compuesta(corpus_cancelacion):
+    docs = logica._recuperar_offline(
+        "¿Qué exige cambiar una cita y qué control se estudió para cancelarla?"
+    )
+    assert [d.metadata["fuente"] for d in docs] == [
+        "03_reprogramacion.md", "04_cancelacion.md"
+    ]
+    assert docs[0].page_content == "EJEMPLO FICTICIO: autorización."
+    assert "supervisión humana" in docs[1].page_content
+    assert all(d.metadata["origen"] == "FICTICIO_ACADEMICO" for d in docs)
+
+
+def test_b40_cancelacion_documental(corpus_cancelacion):
+    docs = logica._recuperar_offline(
+        "¿Qué control se estudió para cancelar una cita?"
+    )
+    assert [d.metadata["fuente"] for d in docs] == ["04_cancelacion.md"]
+    assert "supervisión humana" in docs[0].page_content
+
+
+def test_b40_cancelacion_no_mezcla_ni_ejecuta(corpus_cancelacion):
+    docs = logica._recuperar_offline("¿Cómo puedo cambiar mi cita?")
+    assert [d.metadata["fuente"] for d in docs] == ["03_reprogramacion.md"]
+    for pregunta in (
+        "Cancela mi cita",
+        "¿Cuál es el precio vigente y qué control se estudió para cancelar?",
+        "¿Qué horarios reales hay hoy y qué control se estudió para cancelar?",
+    ):
+        assert logica._recuperar_offline(pregunta) == []

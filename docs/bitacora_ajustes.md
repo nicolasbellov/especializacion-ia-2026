@@ -6,7 +6,8 @@ Fuente Skillnest 23529. Línea base E2E congelada: 45befb30ec1867be4757d96031c84
 |---|---|---|---|---|---|---|
 | 1 | E-04: mover mi cita recupera 0 documentos | Configuración de recuperación offline | Probar reconocimiento de mover como sinónimo, conservando condición cita/reserva y exclusiones de datos reales | 8 de 12 (B40/L1) | 9 de 12 | conservar |
 | 2 | E-02: procedimiento de disponibilidad recupera 0 documentos | Configuración de recuperación offline | Incorporar regla documental de consulta de hora libre; preservar abstención ante horarios reales y agenda transaccional pendiente | 9 de 12 | 10 de 12 | conservar |
-| 3 | E-05: privacidad y tenants recupera 0 documentos | Configuración de recuperación offline | Incorporar cobertura documental de privacidad y aislamiento sin afirmar autorización ni acceso real | 10 de 12 | pendiente | pendiente |
+| 3 | E-05: privacidad y tenants recupera 0 documentos | Configuración de recuperación offline | Incorporar cobertura documental de privacidad y aislamiento sin afirmar autorización ni acceso real | 10 de 12 | 11 de 12 | conservar |
+| 4 | E-07: la consulta compuesta solo recupera reprogramación | Configuración de recuperación offline | Incorporar selección documental de cancelación supervisada como fuente adicional, sin alterar generación ni ejecutar cancelaciones | 11 de 12 | pendiente | pendiente |
 
 ## Protocolo y criterios de decisión
 
@@ -54,3 +55,13 @@ Prueba positiva sobre documento temporal 05_privacidad.md: exige recuperar fuent
 Windows sincronizado a 8fdbf90bad85d2ae070b8a02fc4a65264291cb60: 1 failed, 7 passed en 5,55 s. Único fallo test_b40_privacidad_y_tenants_documental, AssertionError: assert [] == ['05_privacidad.md']. El control de abstención ante consultas mixtas de precio y horarios reales permanece verde.
 
 Candidato: una regla de recuperación documental para privacidad, aislamiento de tenant o control de acceso, después de las reglas anteriores y conservando las exclusiones prioritarias. Selecciona exclusivamente 05_privacidad.md con el contrato Document/fuente/origen ya establecido. Heurística de simulación; no acredita autorización, aislamiento efectivo ni acceso a datos reales. Sin cambio de prompt, corpus, escenarios ni índice. Pendiente GREEN 8/8, regresión focal 83 casos previstos y 9 subtests, reconstrucción de Docker y medición HTTP. Base 10/12; hipótesis 11/12, agenda 0/1. Decisión pendiente.
+
+### Iteración 3 — GREEN y decisión (09/12/2026, registro 08:47 CLST)
+
+Candidato 8dc5b7cced226bbdaca003dc2e71687101bd7fa8. El alumno pegó accidentalmente el ejemplo Python en PowerShell y recibió ParserError; posteriormente sincronizó correctamente. Recuperador 8/8 en 0,45 s; regresión focal 83 passed, 9 subtests passed en 1,96 s. Build 27/27 en 4,4 s (BuildKit), ambos servicios healthy. E2E interfaz: 11/13 total, 11/12 documental/HTTP, agenda 0/1, exit 1 esperado. E-05 pasa, conserva los diez PASS anteriores. Fallan E-07 y E-13; todos los códigos HTTP esperados. Mejora +1/12 (+8,33 pp), acumulada +3/12 (+25 pp). Decisión: conservar. No se acredita autorización real, Gemini ni suite global. Tiempo efectivo de estudio no informado; no contabilizar intervalo nocturno.
+
+### Iteración 4 — RED pendiente
+
+La prueba positiva compuesta exige recuperar 03_reprogramacion.md y 04_cancelacion.md, en ese orden, con contenido y origen de los documentos temporales. Una segunda prueba positiva exige recuperación de cancelación supervisada por sí sola, como consulta informativa del laboratorio. Un control exige no mezclar fuentes cuando solo se pregunta por reprogramación, no recuperar ante una orden directa de cancelar ni saltarse exclusiones de precio/horarios reales. Se espera 9 PASS y 2 FAIL por ausencia de documento de cancelación. No modificar implementación todavía. La iteración de recuperación puede resultar neutra en E2E (11/12) debido a la limitación existente del generador; se conservará solo si demuestra mejora local y no rompe los escenarios previos, dejando evidencia de la preparación. No intervenir prompt ni generador simultáneamente. No se implementa cancelación transaccional.
+
+Nota de mantenimiento: las mutaciones B39 fueron comprobadas en su versión histórica; los selectores textuales exactos pueden requerir actualización tras ampliar las reglas de recuperación. Revalidar verificadores antes de afirmar vigencia de su certificación en el HEAD final. 
