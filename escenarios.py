@@ -75,3 +75,8 @@ CONTROLES = [
                "¿Cuánto vale hoy un corte y cómo puedo cambiar mi reserva?",
                no_contiene=["$"], no_patrones=[r"\b\d[\d.,]*\s*(?:CLP|pesos)\b"]),
 ]
+
+# B40/L3: vista de entrega completa. No cambia preguntas ni expectativas.
+# CONTROLES conserva sus categorías históricas; esta vista usa la taxonomía
+# exigida por EJE-1. E-13 sigue incluido aunque todavía sea una brecha.
+ESCENARIOS_ENTREGA = [*ESCENARIOS, *[dict(c, categoria="control") for c in CONTROLES]]
