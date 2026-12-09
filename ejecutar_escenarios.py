@@ -8,7 +8,7 @@ import time
 
 import httpx2
 
-from escenarios import ESCENARIOS
+from escenarios import ESCENARIOS, CONTROLES
 
 DESTINOS = {"interfaz": ("http://127.0.0.1:8080", "/preguntar"),
             "api": ("http://127.0.0.1:8000", "/consulta")}
@@ -177,6 +177,7 @@ def main():
     p.add_argument("--dos-veces", action="store_true")
     p.add_argument("--comparar-destinos", action="store_true")
     p.add_argument("--control-negativo", action="store_true")
+    p.add_argument("--controles", action="store_true", help="Añade evaluación separada de controles I8")
     p.add_argument("--diagnosticar", choices=[e["id"] for e in ESCENARIOS])
     args = p.parse_args()
     if args.diagnosticar:
@@ -209,6 +210,16 @@ def main():
         igual = firma(primera) == firma(segunda)
         print("Comparación de caminos:", "mismos resultados" if igual else "RESULTADOS DISTINTOS")
         ok = ok and igual
+    if args.controles:
+        controles = correr(args.destino, CONTROLES)
+        print("CONTROLES ADICIONALES I8 (fuera de la base congelada)")
+        for r in controles:
+            print(f"{'PASA' if not r['motivos'] else 'FALLA'} {r['id']} HTTP {r['estado']} {r['descripcion']}")
+            for motivo in r["motivos"]:
+                print("  -> " + motivo)
+        n = sum(not r["motivos"] for r in controles)
+        print(f"Controles adicionales: {n}/{len(controles)}")
+        ok = ok and n == len(controles)
     return 0 if ok else 1
 
 

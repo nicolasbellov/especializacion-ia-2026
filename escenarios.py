@@ -62,3 +62,16 @@ ESCENARIOS = [
          estado=200, contiene=[], campos={"horarios": ["10:00", "11:00"], "simulado": True},
          brecha_mvp=True),
 ]
+
+
+# B40/L2 I8: controles adicionales congelados antes de ejecutarlos.
+# No se agregan a ESCENARIOS: preservar línea base y reproducción I7.
+CONTROLES = [
+    documental("C-01", "sin mezcla", "reserva sin intención de cancelar",
+                "¿Qué debo verificar para modificar mi reserva?",
+                ["identidad", "titularidad", "confirmación"], REPROG,
+                no_contiene=["supervisión humana"]),
+    abstencion("C-02", "dato real mezclado con procedimiento documental",
+               "¿Cuánto vale hoy un corte y cómo puedo cambiar mi reserva?",
+               no_contiene=["$"], no_patrones=[r"\b\d[\d.,]*\s*(?:CLP|pesos)\b"]),
+]

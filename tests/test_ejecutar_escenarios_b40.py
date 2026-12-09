@@ -73,3 +73,23 @@ def test_error_no_json_y_traza_inconsistente():
     assert evaluar(e, r)[0] == ["trace_id ausente o distinto de la cabecera"]
     r.json.side_effect = ValueError()
     assert evaluar(e, r)[0] == ["JSON no interpretable"]
+
+
+def test_b40_controles_separados_de_base():
+    from escenarios import CONTROLES
+    assert [e["id"] for e in ESCENARIOS] == [f"E-{i:02d}" for i in range(1, 14)]
+    assert [c["id"] for c in CONTROLES] == ["C-01", "C-02"]
+    assert all(not c.get("brecha_mvp") for c in CONTROLES)
+
+
+def test_b40_control_no_mezcla_y_abstencion():
+    from escenarios import CONTROLES
+    c1, c2 = CONTROLES
+    r = respuesta(c1)
+    assert evaluar(c1, r)[0] == []
+    r.json.return_value["fuentes"] = ["03_reprogramacion.md", "04_cancelacion.md"]
+    assert evaluar(c1, r)[0]
+    r = respuesta(c2)
+    assert evaluar(c2, r)[0] == []
+    r.json.return_value["respuesta"] += " 15000 pesos"
+    assert evaluar(c2, r)[0]
