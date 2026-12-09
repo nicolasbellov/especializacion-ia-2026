@@ -65,7 +65,9 @@ def _construir_motor(modo):
     logger = configurar_logger()
     if modo == "offline":
         from servicio_rag import generador_ensayo
-        return ServicioRAG(_recuperar_offline, generador_ensayo, logger=logger, k=3, simulado=True)
+        from gate2.prompt import prompt_offline_b40
+        return ServicioRAG(_recuperar_offline, generador_ensayo, logger=logger,
+                           k=3, simulado=True, proveedor_prompt=prompt_offline_b40)
 
     # Solo se ejecuta en la primera consulta del modo real explicito.
     from dotenv import load_dotenv

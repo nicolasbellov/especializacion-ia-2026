@@ -7,3 +7,8 @@ RUTA = Path(__file__).resolve().parents[1] / "prompts" / "booking_core_ai" / "re
 
 def prompt_activo():
     return cargar_registro(RUTA).por_version("booking_core_ai_gate2", "v3-gate2")
+
+
+def prompt_offline_b40():
+    """Variante explícita del laboratorio HTTP; no seleccionada en Gate 2 real."""
+    return cargar_registro(RUTA).por_version("booking_core_ai_gate2", "v4-b40-offline")

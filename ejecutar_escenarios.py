@@ -146,7 +146,7 @@ def diagnosticar(id_):
     from servicio.logica import _recuperar_offline
     from logging_rag import filtrar_documentos_sospechosos
     from citas_demo import formatear_contexto
-    from gate2.prompt import prompt_activo
+    from gate2.prompt import prompt_offline_b40
     from gate2.servicio import construir_mensajes
     from servicio_rag import generador_ensayo
     e = next(x for x in ESCENARIOS if x["id"] == id_)
@@ -161,7 +161,9 @@ def diagnosticar(id_):
     if not limpios or descartados:
         print("generación omitida por falta de evidencia o filtro")
         return 0
-    mensajes = construir_mensajes(e["pregunta"], contexto, prompt_activo())
+    prompt = prompt_offline_b40()
+    mensajes = construir_mensajes(e["pregunta"], contexto, prompt)
+    print(f"versión prompt -> {prompt['version']}; huella -> {prompt['huella']}")
     respuesta = generador_ensayo(mensajes)
     print(f"prompt -> {len(mensajes)} mensajes; generar -> {type(respuesta).__name__}")
     for fragmento in e["contiene"]:

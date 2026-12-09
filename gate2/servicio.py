@@ -105,6 +105,7 @@ class ServicioRAG:
         logger: logging.Logger | None = None,
         simulado: bool = False,
         k: int = 3,
+        proveedor_prompt: Callable[[], dict] | None = None,
     ):
         if not callable(recuperador):
             raise TypeError("Se necesita un recuperador invocable.")
@@ -112,6 +113,9 @@ class ServicioRAG:
             raise TypeError("El generador debe ser invocable o None.")
         if type(k) is not int or not 1 <= k <= 20:
             raise ValueError("k debe ser un entero de 1 a 20.")
+        if proveedor_prompt is not None and not callable(proveedor_prompt):
+            raise TypeError("El proveedor de prompt debe ser invocable o None.")
+        self.proveedor_prompt = proveedor_prompt
         self.recuperador = recuperador
         self.generador = generador
         self.logger = LOGGER if logger is None else logger
@@ -214,7 +218,8 @@ class ServicioRAG:
                 )
 
             contexto, fuentes = formatear_contexto(limpios)
-            prompt = prompt_activo()
+            proveedor = prompt_activo if self.proveedor_prompt is None else self.proveedor_prompt
+            prompt = proveedor()
             mensajes = construir_mensajes(pregunta, contexto, prompt)
             evento(
                 log, logging.INFO, "prompt con fuentes construido",
