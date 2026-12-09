@@ -44,3 +44,19 @@ Código evaluado: `f3ac0371f598287cdfcef09cd644abac2e966d05`; Python 3.12.8, pyt
 - config-extra: 1/4; ausencia/vacío.
 
 Comparación: clave ausente 39/39 y ficticia 39/39, con bloqueo de conexiones/DNS Python. Regresión Gate 2 y API: 33 passed, 9 subtests passed en 10,45 s. Git status inicial y final solo verificar_tuning.py sin seguimiento (preservado). Pendiente ejecución final del verificador y prueba con desconexión de red real; no se afirma que se hayan ejecutado. El 100% corresponde a estas mutaciones, no cobertura exhaustiva de defectos ni calidad semántica.
+
+## Verificación final — 08/12/2026
+
+En Windows, después del fast-forward a 116315289a2bf9bd14df7c1d34f0f03bda569681, se ejecutó dos veces `python verificar_parciales.py`, con resultado idéntico y código de salida 0 en ambas ocasiones:
+
+```text
+PASA PAR-1 -> 12 componentes y archivos
+PASA PAR-2 -> 12 archivos con 3+ pruebas y contrato
+PASA PAR-3 -> sin patrones prohibidos; bloqueo de red Python en ejecución
+PASA PAR-4 -> pasan 39/39 pruebas
+PASA PAR-5 -> 12 defectos documentados como detectados
+5 de 5 comprobaciones cumplidas
+Código de salida: 0
+```
+
+**Limitación explícita:** la desconexión física de red solicitada en la consigna se difiere por procesos laborales activos dependientes de la VPN. No se modifica VPN, firewall ni configuración de red. Evidencia alternativa: 39/39 con clave ausente y 39/39 con clave ficticia, bloqueo programático de conexiones/DNS Python. No equivale a desconexión física ni acredita aislamiento de llamadas nativas. Los cinco criterios del verificador adaptado están aprobados. Entrega académica pendiente de confirmación del estudiante.
