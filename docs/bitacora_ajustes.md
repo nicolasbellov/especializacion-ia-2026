@@ -4,7 +4,8 @@ Fuente Skillnest 23529. Línea base E2E congelada: 45befb30ec1867be4757d96031c84
 
 | Iteración | Qué falló | Palanca | Cambio | Antes | Después | Decisión |
 |---|---|---|---|---|---|---|
-| 1 | E-04: mover mi cita recupera 0 documentos | Configuración de recuperación offline | Probar reconocimiento de mover como sinónimo, conservando condición cita/reserva y exclusiones de datos reales | 8 de 12 (B40/L1) | pendiente | pendiente |
+| 1 | E-04: mover mi cita recupera 0 documentos | Configuración de recuperación offline | Probar reconocimiento de mover como sinónimo, conservando condición cita/reserva y exclusiones de datos reales | 8 de 12 (B40/L1) | 9 de 12 | conservar |
+| 2 | E-02: procedimiento de disponibilidad recupera 0 documentos | Configuración de recuperación offline | Incorporar regla documental de consulta de hora libre; preservar abstención ante horarios reales y agenda transaccional pendiente | 9 de 12 | pendiente | pendiente |
 
 ## Protocolo y criterios de decisión
 
@@ -24,3 +25,11 @@ Pendiente ejecución de `python -m pytest tests/parciales/test_recuperador.py -q
 Windows, HEAD 05e14b5908c477f6042e876bc0c76b4eca9033af: `python -m pytest tests/parciales/test_recuperador.py -q` reporta 1 failed, 3 passed en 2,00 s. Falla exclusivamente test_b40_mover_es_sinonimo_de_reprogramar por AssertionError: assert [] == ['03_reprogramacion.md']. Solo verificar_tuning.py sin seguimiento. Se confirma que la nueva prueba reproduce la ausencia de recuperación.
 
 Candidato: agregar exclusivamente "mover" a la tupla de sinónimos de reprogramación en servicio/logica.py; conservar las restricciones cita/reserva, exclusiones precio y horarios reales, corpus, prompt y escenarios. Pendiente GREEN local, regresión focal y medición HTTP con reconstrucción Docker. No marcar conservar antes de medir. Línea base 8/12 y agenda 0/1.
+
+### Iteración 1 — GREEN y decisión (08/12/2026)
+
+Candidato 334e09f0f281ee3f0480ac3afd35deeee3c875fe. Recuperador 4/4 en 0,21 s. El primer comando de regresión concatenó accidentalmente -q y la asignación $dc; pytest rechazó argumentos antes de ejecutar pruebas. Repetición correcta: 79 passed, 9 subtests passed en 3,21 s. Build Docker 27/27, ambos servicios healthy, API sin clave. E2E interfaz: 9/13 total, 9/12 documental/HTTP, agenda 0/1, exit 1 esperado. E-04 pasa y se conservan todos los ocho PASS originales; fallan E-02, E-05, E-07, E-13. Todos los códigos HTTP esperados. Mejora +1/12 (+8,33 puntos porcentuales). Decisión: conservar. Sin cambios en expectativas, Gemini ni índice. No se ejecutó suite global.
+
+### Iteración 2 — RED pendiente
+
+Se incorpora prueba de recuperación documental de E-02 sobre corpus temporal y prueba de control que exige abstención ante horarios reales, precio vigente y solicitud de horas de agenda ficticia CA-05/06 mientras no exista la implementación. Se conserva el fixture previo de reprogramación y se añade documento sintético de disponibilidad. Se espera exclusivamente un fallo de la nueva prueba positiva y cinco pruebas aprobadas. Todavía no se modifica código funcional; no se reconstruye Docker durante RED. La aplicación levantada corresponde al último candidato funcional validado. Agenda E-13 sigue separada. 

@@ -443,3 +443,8 @@ Siguiente punto: confirmar horas reales disponibles, revisar el archivo local in
 ### B40/L2 — iteración 1 RED confirmada y candidato GREEN
 
 - Fast-forward a 05e14b5; 3 passed, 1 failed en 2,00 s. Fallo esperado por lista vacía frente a fuente 03_reprogramacion.md, no error de infraestructura. Se aplica un único cambio: agregar mover a los sinónimos de reprogramación offline, sin cambiar escenarios ni otras reglas. Pendiente 4/4 en recuperador, regresión focal de 79 casos previstos y 9 subtests, reconstrucción de la composición académica offline y medición de los 13 escenarios congelados. Decisión pendiente; no se acredita mejora antes de salida local. Mantener VPN y archivo verificar_tuning.py.
+
+### B40/L2 — Iteración 1 conservada; iteración 2 RED (08/12/2026)
+
+- GREEN 4/4 (0,21 s), regresión focal 79/79 + 9 subtests (3,21 s). Error inicial de concatenación de comandos de terminal corregido sin cambios de código ni dependencias. Docker reconstruido 27/27, ambos healthy, API sin clave. E2E: 9/12 documental/HTTP, 9/13 total, agenda 0/1, exit 1 esperado. E-04 pasa, ningún PASS previo se rompe; decisión conservar 334e09f. Restan E-02/E-05/E-07/E-13.
+- Se registra iteración 1 completa en bitácora; se prepara RED iteración 2 con dos pruebas nuevas: procedimiento documental de disponibilidad y control de abstención ante precio, horarios reales y agenda pendiente. Esperado 5 PASS, 1 FAIL por recuperación vacía. No cambia lógica funcional ni escenarios; mantener composición levantada con versión GREEN anterior. 77 pruebas nuevas distintas aprobadas acumuladas (76+1), dos pendientes. Suite global diferida, VPN intacta. Tiempo efectivo no informado.

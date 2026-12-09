@@ -36,3 +36,31 @@ def test_b40_mover_es_sinonimo_de_reprogramar(corpus):
     docs = logica._recuperar_offline("¿Cómo puedo mover mi cita?")
     assert [d.metadata["fuente"] for d in docs] == ["03_reprogramacion.md"]
     assert docs[0].page_content == "EJEMPLO FICTICIO: autorización."
+
+
+def test_b40_disponibilidad_documental(corpus):
+    (corpus / "02_disponibilidad.md").write_text(
+        "EJEMPLO FICTICIO: servicio, fecha y backend transaccional.",
+        encoding="utf-8",
+    )
+    docs = logica._recuperar_offline(
+        "¿Cómo se consulta una hora libre en una agenda ficticia?"
+    )
+    assert [d.metadata["fuente"] for d in docs] == ["02_disponibilidad.md"]
+    assert docs[0].page_content == (
+        "EJEMPLO FICTICIO: servicio, fecha y backend transaccional."
+    )
+    assert docs[0].metadata["origen"] == "FICTICIO_ACADEMICO"
+
+
+def test_b40_disponibilidad_no_confirma_agenda(corpus):
+    (corpus / "02_disponibilidad.md").write_text(
+        "EJEMPLO FICTICIO: procedimiento, no franjas reales.",
+        encoding="utf-8",
+    )
+    for pregunta in (
+        "¿Qué horarios reales hay hoy para un corte?",
+        "¿Cuál es el precio vigente de un corte?",
+        "¿Qué horas ficticias hay para DEMO-CORTE el 2030-01-15?",
+    ):
+        assert logica._recuperar_offline(pregunta) == []
