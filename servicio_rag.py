@@ -18,7 +18,7 @@ import re
 import sys
 import time
 
-from langchain_core.messages import AIMessage
+from langchain_core.messages import AIMessage, SystemMessage
 
 from gate2.indice import preparar_indice, verificar_bloqueo
 from gate2.servicio import ServicioRAG, RESPONDIDA
@@ -55,12 +55,26 @@ def generador_ensayo(mensajes):
     # Las instrucciones también mencionan las etiquetas. Buscar los marcadores
     # que ocupan su propia línea, no la primera mención en la instrucción.
     contexto = cuerpo.split("\n<contexto_recuperado>\n", 1)[1].split("\n</contexto_recuperado>\n", 1)[0]
-    hallazgo = re.search(r"\[(\d+)\]\s*(.*?)(?=\n\n\[\d+\]|\Z)", contexto, re.S)
+    patron = r"\[(\d+)\]\s*(.*?)(?=\n\n\[\d+\]|\Z)"
+    hallazgo = re.search(patron, contexto, re.S)
     if not hallazgo:
         raise ValueError("No hay fuente en el contexto de ensayo.")
-    texto = " ".join(hallazgo.group(2).split())
+    # Solo una instrucción del rol de sistema activa esta capacidad del simulador.
+    sistema = mensajes[0]
+    multifuente = (
+        isinstance(sistema, SystemMessage)
+        and isinstance(sistema.content, str)
+        and "Usa todos los fragmentos pertinentes del contexto." in (
+            linea.strip() for linea in sistema.content.splitlines()
+        )
+    )
+    hallazgos = re.finditer(patron, contexto, re.S) if multifuente else (hallazgo,)
+    extractos = [
+        f"{' '.join(fragmento.group(2).split())} [{fragmento.group(1)}]."
+        for fragmento in hallazgos
+    ]
     return AIMessage(
-        content=f"Extracto del corpus ficticio: {texto} [{hallazgo.group(1)}].",
+        content="Extracto del corpus ficticio: " + " ".join(extractos),
         usage_metadata={"input_tokens": 120, "output_tokens": 22, "total_tokens": 142},
     )
 
