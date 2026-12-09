@@ -22,6 +22,9 @@ ARCHIVOS = (
     "src/versionado_supervision_b32.py", "src/rag_b24_booking_core.py",
     "prompts/booking_core_ai/registro_gate2.json",
     "prompts/booking_core_ai/sistema_gate2_v3.txt",
+    "prompts/booking_core_ai/sistema_b40_offline_v4.txt",
+    "data/corpus_b24_l3/03_reprogramacion.md",
+    "data/corpus_b24_l3/04_cancelacion.md",
 )
 # Audit hook impide conexiones y resolución DNS en Python; sin plugins externos.
 RUNNER = """
@@ -104,6 +107,7 @@ def main():
     grupo = p.add_mutually_exclusive_group()
     grupo.add_argument("--all", action="store_true")
     grupo.add_argument("--extra", action="store_true")
+    grupo.add_argument("--completo", action="store_true", help="12 defectos y extra en una corrida")
     p.add_argument("argumentos", nargs="*")
     args = p.parse_args()
     datos = cargar()
@@ -111,12 +115,14 @@ def main():
     rutas = list(dict.fromkeys([*ARCHIVOS, *pruebas]))
     antes = huellas(rutas)
     if args.argumentos:
-        if len(args.argumentos) != 4 or args.all or args.extra:
+        if len(args.argumentos) != 4 or args.all or args.extra or args.completo:
             p.error("ARCHIVO TEXTO_ACTUAL TEXTO_NUEVO PRUEBA")
         archivo, viejo, nuevo, prueba = args.argumentos
         mutaciones = [dict(id="manual", archivo=archivo, viejo=viejo, nuevo=nuevo, prueba=prueba)]
     else:
         mutaciones = [datos["extra"]] if args.extra else datos["defectos"]
+        if args.completo:
+            mutaciones = [*mutaciones, datos["extra"]]
     n, fallos = ejecutar_pytest(RAIZ, pruebas)
     print(f"BASE: {n-len(fallos)}/{n} PASS", flush=True)
     if fallos:

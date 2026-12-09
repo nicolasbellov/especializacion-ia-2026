@@ -19,8 +19,8 @@
       "salida": "list[Document] con fuente y origen",
       "doble": "Corpus temporal ficticio",
       "archivo": "servicio/logica.py",
-      "viejo": "\"fuente\": ruta.name",
-      "nuevo": "\"contenido\": ruta.name",
+      "viejo": "\"fuente\": nombre",
+      "nuevo": "\"contenido\": nombre",
       "defecto": "Renombra metadata.fuente",
       "prueba": "tests/parciales/test_recuperador.py"
     },
@@ -67,7 +67,7 @@
       "salida": "AIMessage con usage_metadata",
       "doble": "Mensajes manuales; se prueba generador real offline",
       "archivo": "servicio_rag.py",
-      "viejo": "[{hallazgo.group(1)}].",
+      "viejo": "[{fragmento.group(1)}].",
       "nuevo": "[1].",
       "defecto": "Cita siempre la fuente uno",
       "prueba": "tests/parciales/test_modelo.py"
