@@ -1,0 +1,20 @@
+name: booking-b39-l2
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: b39_l2/Dockerfile
+    image: booking-b39-l2:0.1
+    command: ["python", "-m", "uvicorn", "practicas.u3_4.b39_l2.api:app", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]
+    environment:
+      B39_MODO: "${B39_MODO:-guardia}"
+    ports:
+      - "127.0.0.1:8019:8000"
+  interfaz:
+    image: booking-b39-l2:0.1
+    command: ["python", "-m", "uvicorn", "practicas.u3_4.b39_l2.interfaz:app", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]
+    ports:
+      - "127.0.0.1:8089:8000"
+    depends_on:
+      api:
+        condition: service_healthy
