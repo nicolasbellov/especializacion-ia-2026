@@ -5,7 +5,8 @@ Fuente Skillnest 23529. Línea base E2E congelada: 45befb30ec1867be4757d96031c84
 | Iteración | Qué falló | Palanca | Cambio | Antes | Después | Decisión |
 |---|---|---|---|---|---|---|
 | 1 | E-04: mover mi cita recupera 0 documentos | Configuración de recuperación offline | Probar reconocimiento de mover como sinónimo, conservando condición cita/reserva y exclusiones de datos reales | 8 de 12 (B40/L1) | 9 de 12 | conservar |
-| 2 | E-02: procedimiento de disponibilidad recupera 0 documentos | Configuración de recuperación offline | Incorporar regla documental de consulta de hora libre; preservar abstención ante horarios reales y agenda transaccional pendiente | 9 de 12 | pendiente | pendiente |
+| 2 | E-02: procedimiento de disponibilidad recupera 0 documentos | Configuración de recuperación offline | Incorporar regla documental de consulta de hora libre; preservar abstención ante horarios reales y agenda transaccional pendiente | 9 de 12 | 10 de 12 | conservar |
+| 3 | E-05: privacidad y tenants recupera 0 documentos | Configuración de recuperación offline | Incorporar cobertura documental de privacidad y aislamiento sin afirmar autorización ni acceso real | 10 de 12 | pendiente | pendiente |
 
 ## Protocolo y criterios de decisión
 
@@ -39,3 +40,11 @@ Se incorpora prueba de recuperación documental de E-02 sobre corpus temporal y 
 Terminal Windows después del fast-forward a 0cff349dfe91941fb7eafa4a2908f7da48070590: 1 failed, 5 passed en 7,57 s. Único fallo test_b40_disponibilidad_documental, AssertionError: assert [] == ['02_disponibilidad.md']. El control de abstención ante precio vigente, horarios reales y consulta CA-05/06 permanece verde.
 
 Cambio candidato: agregar una única regla de selección documental después de la recuperación de reprogramación, conservando todas las reglas y exclusiones anteriores. Exige una expresión de procedimiento ("cómo", "como" o "procedimiento") junto con "hora libre", "horas libres" o "disponibilidad"; retorna únicamente el documento académico 02_disponibilidad.md con el mismo contrato Document/fuente/origen. No reconoce "agenda" como disparador aislado ni consulta franjas transaccionales. La regla es heurística offline acotada, no una clasificación general de intención. Pendiente GREEN 6/6, regresión focal de 81 casos y 9 subtests previstos, reconstrucción Docker y medición de escenarios congelados. Línea de partida medida 9/12, hipótesis 10/12 sin regresión; agenda 0/1. Decisión aún pendiente.
+
+### Iteración 2 — GREEN y decisión (08/12/2026)
+
+Candidato c0bb55bddb86800e1596b90267ad677bcca5b2b7. Recuperador 6/6 en 1,38 s; regresión focal 81 passed, 9 subtests passed en 7,57 s. Build 27/27 en 14,8 s (BuildKit), ambos servicios healthy. E2E interfaz: 10/13 total, 10/12 documental/HTTP, agenda 0/1, exit 1 esperado. E-02 pasa, conserva los nueve PASS anteriores. Fallan E-05, E-07 y E-13; todos los códigos HTTP esperados. Mejora +1/12 (+8,33 pp), acumulada +2/12 (+16,67 pp). Decisión: conservar. No se modifica corpus, prompt, escenarios o índice; no se acredita Gemini real ni suite global.
+
+### Iteración 3 — RED pendiente
+
+Prueba positiva sobre documento temporal 05_privacidad.md: exige recuperar fuente y contenido exactos ante E-05; control de exclusión ante consultas de precio y horarios reales que también mencionan privacidad. Esperado 7 PASS y 1 FAIL de aserción por recuperación vacía. No se modifica implementación todavía. Mantener versión GREEN en Docker. Esta cobertura es documental; no acredita aislamiento multi-tenant efectivo, autenticación o autorización. No leer datos reales.

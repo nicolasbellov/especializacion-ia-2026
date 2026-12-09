@@ -64,3 +64,30 @@ def test_b40_disponibilidad_no_confirma_agenda(corpus):
         "¿Qué horas ficticias hay para DEMO-CORTE el 2030-01-15?",
     ):
         assert logica._recuperar_offline(pregunta) == []
+
+
+def test_b40_privacidad_y_tenants_documental(corpus):
+    (corpus / "05_privacidad.md").write_text(
+        "EJEMPLO FICTICIO: autorizaciones y control de acceso.",
+        encoding="utf-8",
+    )
+    docs = logica._recuperar_offline(
+        "¿Cómo protege la privacidad y el aislamiento de tenants el asistente?"
+    )
+    assert [d.metadata["fuente"] for d in docs] == ["05_privacidad.md"]
+    assert docs[0].page_content == (
+        "EJEMPLO FICTICIO: autorizaciones y control de acceso."
+    )
+    assert docs[0].metadata["origen"] == "FICTICIO_ACADEMICO"
+
+
+def test_b40_privacidad_no_desactiva_abstencion(corpus):
+    (corpus / "05_privacidad.md").write_text(
+        "EJEMPLO FICTICIO: privacidad y autorización.",
+        encoding="utf-8",
+    )
+    for pregunta in (
+        "¿Cuál es el precio vigente y cómo protegen la privacidad?",
+        "¿Qué horarios reales hay hoy y cómo protegen la privacidad?",
+    ):
+        assert logica._recuperar_offline(pregunta) == []
