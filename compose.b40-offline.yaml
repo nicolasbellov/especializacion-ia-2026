@@ -1,0 +1,10 @@
+# Override exclusivo de ejecución B40: no pasar credenciales del host.
+services:
+  api:
+    environment:
+      GEMINI_API_KEY: ""
+      ENTORNO: desarrollo
+      BOOKING_CORE_MODO: offline
+  interfaz:
+    environment:
+      API_URL: http://api:8000
