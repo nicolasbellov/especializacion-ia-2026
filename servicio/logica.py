@@ -23,7 +23,7 @@ def _recuperar_offline(pregunta):
     from langchain_core.documents import Document
 
     texto = pregunta.casefold()
-    if any(p in texto for p in ("precio", "tarifa", "cuánto cuesta", "cuanto cuesta", "horas reales", "horarios reales")):
+    if any(p in texto for p in ("precio", "tarifa", "cuánto cuesta", "cuanto cuesta", "cuánto vale", "cuanto vale", "horas reales", "horarios reales")):
         return []
     # Selección documental de reprogramación y cancelación supervisada.
     # La segunda fuente solo se añade si se pregunta por el control estudiado.

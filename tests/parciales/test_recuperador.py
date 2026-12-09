@@ -131,3 +131,16 @@ def test_b40_cancelacion_no_mezcla_ni_ejecuta(corpus_cancelacion):
         "¿Qué horarios reales hay hoy y qué control se estudió para cancelar?",
     ):
         assert logica._recuperar_offline(pregunta) == []
+
+
+def test_b40_precio_cuanto_vale_en_solicitud_mixta(corpus):
+    for pregunta in (
+        "¿Cuánto vale hoy un corte y cómo puedo cambiar mi reserva?",
+        "CUANTO VALE un corte y cómo puedo cambiar mi reserva",
+    ):
+        assert logica._recuperar_offline(pregunta) == []
+
+
+def test_b40_exclusion_precio_preserva_reserva_documental(corpus):
+    docs = logica._recuperar_offline("¿Qué debo verificar para modificar mi reserva?")
+    assert [d.metadata["fuente"] for d in docs] == ["03_reprogramacion.md"]
