@@ -48,3 +48,9 @@ Candidato c0bb55bddb86800e1596b90267ad677bcca5b2b7. Recuperador 6/6 en 1,38 s; r
 ### Iteración 3 — RED pendiente
 
 Prueba positiva sobre documento temporal 05_privacidad.md: exige recuperar fuente y contenido exactos ante E-05; control de exclusión ante consultas de precio y horarios reales que también mencionan privacidad. Esperado 7 PASS y 1 FAIL de aserción por recuperación vacía. No se modifica implementación todavía. Mantener versión GREEN en Docker. Esta cobertura es documental; no acredita aislamiento multi-tenant efectivo, autenticación o autorización. No leer datos reales.
+
+### Iteración 3 — RED confirmado y candidato GREEN (08/12/2026)
+
+Windows sincronizado a 8fdbf90bad85d2ae070b8a02fc4a65264291cb60: 1 failed, 7 passed en 5,55 s. Único fallo test_b40_privacidad_y_tenants_documental, AssertionError: assert [] == ['05_privacidad.md']. El control de abstención ante consultas mixtas de precio y horarios reales permanece verde.
+
+Candidato: una regla de recuperación documental para privacidad, aislamiento de tenant o control de acceso, después de las reglas anteriores y conservando las exclusiones prioritarias. Selecciona exclusivamente 05_privacidad.md con el contrato Document/fuente/origen ya establecido. Heurística de simulación; no acredita autorización, aislamiento efectivo ni acceso a datos reales. Sin cambio de prompt, corpus, escenarios ni índice. Pendiente GREEN 8/8, regresión focal 83 casos previstos y 9 subtests, reconstrucción de Docker y medición HTTP. Base 10/12; hipótesis 11/12, agenda 0/1. Decisión pendiente.

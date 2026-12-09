@@ -38,6 +38,11 @@ def _recuperar_offline(pregunta):
         ruta = CORPUS / "02_disponibilidad.md"
         return [Document(page_content=ruta.read_text(encoding="utf-8"),
                          metadata={"fuente": ruta.name, "origen": "FICTICIO_ACADEMICO"})]
+    # Información documental: no concede permisos ni accede a datos de tenants.
+    if any(p in texto for p in ("privacidad", "aislamiento de tenant", "control de acceso")):
+        ruta = CORPUS / "05_privacidad.md"
+        return [Document(page_content=ruta.read_text(encoding="utf-8"),
+                         metadata={"fuente": ruta.name, "origen": "FICTICIO_ACADEMICO"})]
     return []
 
 

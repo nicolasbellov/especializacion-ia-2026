@@ -457,3 +457,8 @@ Siguiente punto: confirmar horas reales disponibles, revisar el archivo local in
 
 - GREEN 6/6 (1,38 s), regresión focal 81/81 + 9 subtests (7,57 s). Docker build 27/27 y ambos healthy. E2E interfaz 10/12 documental/HTTP, 10/13 total, agenda 0/1, exit 1 esperado. E-02 pasa, nueve PASS anteriores preservados; decisión conservar c0bb55b. Restan E-05/E-07/E-13. Mejora acumulada +16,67 pp sobre 8/12.
 - Bitácora actualizada. Se prepara RED iteración 3 con prueba de recuperación documental de privacidad/tenants y control de prioridad de abstención en preguntas mixtas con precio y horarios reales. Esperado 7 PASS, 1 FAIL de aserción. Sin cambio funcional ni escenarios. Mantener Docker con versión validada anterior; VPN intacta. 79 pruebas nuevas distintas aprobadas acumuladas (77+2), dos nuevas pendientes. Suite global diferida. No acreditar controles de acceso reales por recuperación documental. Tiempo efectivo no informado.
+
+### B40/L2 — Iteración 3 RED confirmada y candidato GREEN (08/12/2026, 23:28 CLST)
+
+- Fast-forward a 8fdbf90; 1 failed, 7 passed en 5,55 s. Único fallo esperado de aserción por recuperación vacía de 05_privacidad.md; control de abstención mixto aprobado. Se incorpora una sola regla de cobertura documental de privacidad/aislamiento de tenants/control de acceso en servicio/logica.py, después de las reglas existentes, preservando exclusiones. No es implementación de autorización ni acceso real.
+- Pendiente GREEN 8/8, regresión focal prevista 83/83 + 9 subtests, reconstrucción offline y medición de los 13 escenarios congelados. Antes 10/12 documental/HTTP, objetivo 11/12; no acreditar mejora hasta evidencia local. Suite global diferida, agenda pendiente, VPN intacta. Tiempo efectivo no informado.
