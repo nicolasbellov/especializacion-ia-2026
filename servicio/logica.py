@@ -25,7 +25,7 @@ def _recuperar_offline(pregunta):
     texto = pregunta.casefold()
     if any(p in texto for p in ("precio", "tarifa", "cuánto cuesta", "cuanto cuesta", "horas reales", "horarios reales")):
         return []
-    if any(p in texto for p in ("reprogram", "modificar", "cambiar")) and any(
+    if any(p in texto for p in ("reprogram", "modificar", "cambiar", "mover")) and any(
         p in texto for p in ("cita", "reserva")
     ):
         ruta = CORPUS / "03_reprogramacion.md"

@@ -18,3 +18,9 @@ Fuente Skillnest 23529. Línea base E2E congelada: 45befb30ec1867be4757d96031c84
 ## Evidencia RED — iteración 1
 
 Pendiente ejecución de `python -m pytest tests/parciales/test_recuperador.py -q`. La nueva prueba exige que una pregunta con mover y cita recupere exactamente 03_reprogramacion.md, sobre corpus temporal ficticio. Esperado: las tres pruebas anteriores pasan, la nueva falla por lista vacía. No se ha aplicado todavía el cambio funcional.
+
+### RED confirmado y candidato GREEN — iteración 1
+
+Windows, HEAD 05e14b5908c477f6042e876bc0c76b4eca9033af: `python -m pytest tests/parciales/test_recuperador.py -q` reporta 1 failed, 3 passed en 2,00 s. Falla exclusivamente test_b40_mover_es_sinonimo_de_reprogramar por AssertionError: assert [] == ['03_reprogramacion.md']. Solo verificar_tuning.py sin seguimiento. Se confirma que la nueva prueba reproduce la ausencia de recuperación.
+
+Candidato: agregar exclusivamente "mover" a la tupla de sinónimos de reprogramación en servicio/logica.py; conservar las restricciones cita/reserva, exclusiones precio y horarios reales, corpus, prompt y escenarios. Pendiente GREEN local, regresión focal y medición HTTP con reconstrucción Docker. No marcar conservar antes de medir. Línea base 8/12 y agenda 0/1.
