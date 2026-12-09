@@ -1,0 +1,156 @@
+{
+  "defectos": [
+    {
+      "id": "config",
+      "componente": "config.entorno / modelo_configurado / clave_modelo / logica.modo_actual",
+      "entrada": "Variables controladas",
+      "salida": "str, bool, str o excepción",
+      "doble": "monkeypatch",
+      "archivo": "servicio/config.py",
+      "viejo": "if not clave:",
+      "nuevo": "if False:",
+      "defecto": "No exige clave ausente",
+      "prueba": "tests/parciales/test_config.py"
+    },
+    {
+      "id": "recuperador",
+      "componente": "logica._recuperar_offline",
+      "entrada": "Pregunta str",
+      "salida": "list[Document] con fuente y origen",
+      "doble": "Corpus temporal ficticio",
+      "archivo": "servicio/logica.py",
+      "viejo": "\"fuente\": ruta.name",
+      "nuevo": "\"contenido\": ruta.name",
+      "defecto": "Renombra metadata.fuente",
+      "prueba": "tests/parciales/test_recuperador.py"
+    },
+    {
+      "id": "filtro",
+      "componente": "logging_rag.filtrar_documentos_sospechosos",
+      "entrada": "Document y logger",
+      "salida": "Tupla de limpios y descartados con patrones",
+      "doble": "Document y logger local",
+      "archivo": "logging_rag.py",
+      "viejo": "if coincidencias:",
+      "nuevo": "if False:",
+      "defecto": "Omite rechazo de inyección",
+      "prueba": "tests/parciales/test_filtro.py"
+    },
+    {
+      "id": "contexto",
+      "componente": "citas_demo.formatear_contexto",
+      "entrada": "Iterable de Document",
+      "salida": "str y dict[int, str]",
+      "doble": "Document manuales",
+      "archivo": "citas_demo.py",
+      "viejo": "enumerate(chunks_recuperados, start=1)",
+      "nuevo": "enumerate(chunks_recuperados, start=0)",
+      "defecto": "Citas empiezan en cero",
+      "prueba": "tests/parciales/test_contexto.py"
+    },
+    {
+      "id": "prompt",
+      "componente": "gate2.servicio.construir_mensajes / prompt_activo",
+      "entrada": "Pregunta, contexto, prompt versionado",
+      "salida": "list de SystemMessage y HumanMessage",
+      "doble": "Contexto y prompt manuales; registro académico",
+      "archivo": "gate2/servicio.py",
+      "viejo": "contexto=contexto, pregunta=pregunta",
+      "nuevo": "contexto='', pregunta=pregunta",
+      "defecto": "Elimina contexto del prompt",
+      "prueba": "tests/parciales/test_prompt.py"
+    },
+    {
+      "id": "modelo",
+      "componente": "servicio_rag.generador_ensayo",
+      "entrada": "Mensajes LangChain",
+      "salida": "AIMessage con usage_metadata",
+      "doble": "Mensajes manuales; se prueba generador real offline",
+      "archivo": "servicio_rag.py",
+      "viejo": "[{hallazgo.group(1)}].",
+      "nuevo": "[1].",
+      "defecto": "Cita siempre la fuente uno",
+      "prueba": "tests/parciales/test_modelo.py"
+    },
+    {
+      "id": "citas",
+      "componente": "citas_demo.mapear_citas",
+      "entrada": "Texto y mapa de fuentes",
+      "salida": "list de tuplas int, str",
+      "doble": "Texto y mapa manuales",
+      "archivo": "citas_demo.py",
+      "viejo": "citas.get(indice, CITA_INVALIDA)",
+      "nuevo": "citas.get(indice, 'fuente inventada')",
+      "defecto": "Acepta referencia desconocida",
+      "prueba": "tests/parciales/test_citas.py"
+    },
+    {
+      "id": "consumo",
+      "componente": "logging_rag.registrar_consumo",
+      "entrada": "AIMessage, logger y simulado",
+      "salida": "dict de tokens y estado",
+      "doble": "AIMessage y logger local",
+      "archivo": "logging_rag.py",
+      "viejo": "\"total_tokens\": uso.get(\"total_tokens\"),",
+      "nuevo": "\"total_tokens\": None,",
+      "defecto": "Pierde total observado",
+      "prueba": "tests/parciales/test_consumo.py"
+    },
+    {
+      "id": "costo",
+      "componente": "gate2.medicion.estimar_costo_generacion",
+      "entrada": "dict de uso o None",
+      "salida": "dict de costo ficticio o None",
+      "doble": "Uso manual",
+      "archivo": "gate2/medicion.py",
+      "viejo": "salida * TARIFA_SALIDA_X1000",
+      "nuevo": "salida * 0",
+      "defecto": "Omite costo de salida",
+      "prueba": "tests/parciales/test_costo.py"
+    },
+    {
+      "id": "orquestador",
+      "componente": "gate2.servicio.ServicioRAG.consultar",
+      "entrada": "Pregunta y dependencias",
+      "salida": "ResultadoGate2 con estado y traza",
+      "doble": "Recuperador, modelo, helpers y logger controlados",
+      "archivo": "gate2/servicio.py",
+      "viejo": "if descartados:",
+      "nuevo": "if False:",
+      "defecto": "No detiene generación ante descarte",
+      "prueba": "tests/parciales/test_orquestador.py"
+    },
+    {
+      "id": "empaquetar",
+      "componente": "servicio.logica.responder",
+      "entrada": "Pregunta; resultado del motor",
+      "salida": "dict estado, respuesta, fuentes, trace_id, modo",
+      "doble": "Motor espía y modo controlado",
+      "archivo": "servicio/logica.py",
+      "viejo": "list(dict.fromkeys(resultado.fuentes[n] for n in resultado.citas_utilizadas))",
+      "nuevo": "[resultado.fuentes[n] for n in resultado.citas_utilizadas]",
+      "defecto": "Duplica fuentes citadas",
+      "prueba": "tests/parciales/test_empaquetar.py"
+    },
+    {
+      "id": "motor",
+      "componente": "servicio.logica._obtener_motor",
+      "entrada": "Modo",
+      "salida": "Motor con consultar; cache por modo",
+      "doble": "Constructor espía y cache aislada",
+      "archivo": "servicio/logica.py",
+      "viejo": "if modo not in _motores:",
+      "nuevo": "if True:",
+      "defecto": "Reconstruye motor en cada consulta",
+      "prueba": "tests/parciales/test_motor.py"
+    }
+  ],
+  "extra": {
+    "id": "config-extra",
+    "archivo": "servicio/config.py",
+    "viejo": "return bool(os.environ.get(\"GEMINI_API_KEY\"))",
+    "nuevo": "return True",
+    "prueba": "tests/parciales/test_config.py",
+    "defecto": "Modelo configurado aun sin clave"
+  }
+}

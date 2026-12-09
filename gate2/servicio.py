@@ -76,6 +76,16 @@ class ResultadoGate2:
     simulado: bool
 
 
+def construir_mensajes(pregunta, contexto, prompt):
+    """Frontera de prompt: conserva exactamente roles y plantilla de Gate 2."""
+    return [
+        SystemMessage(content=prompt["texto"]),
+        HumanMessage(content=PLANTILLA_USUARIO.format(
+            contexto=contexto, pregunta=pregunta
+        )),
+    ]
+
+
 class ServicioRAG:
     """Inyección de dependencias: permite tests offline y ejecución real.
 
@@ -205,12 +215,7 @@ class ServicioRAG:
 
             contexto, fuentes = formatear_contexto(limpios)
             prompt = prompt_activo()
-            mensajes = [
-                SystemMessage(content=prompt["texto"]),
-                HumanMessage(content=PLANTILLA_USUARIO.format(
-                    contexto=contexto, pregunta=pregunta
-                )),
-            ]
+            mensajes = construir_mensajes(pregunta, contexto, prompt)
             evento(
                 log, logging.INFO, "prompt con fuentes construido",
                 evento="gate2_prompt",

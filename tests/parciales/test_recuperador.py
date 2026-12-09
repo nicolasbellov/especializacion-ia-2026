@@ -1,0 +1,33 @@
+import pytest
+from langchain_core.documents import Document
+from servicio import logica
+
+
+@pytest.fixture
+def corpus(monkeypatch, tmp_path):
+    (tmp_path / "03_reprogramacion.md").write_text("EJEMPLO FICTICIO: autorización.", encoding="utf-8")
+    monkeypatch.setattr(logica, "CORPUS", tmp_path)
+    return tmp_path
+
+
+def test_recupera_reprogramacion(corpus):
+    docs = logica._recuperar_offline("MODIFICAR una CITA")
+    assert len(docs) == 1
+    assert docs[0].page_content == "EJEMPLO FICTICIO: autorización."
+    assert docs[0].metadata["fuente"] == "03_reprogramacion.md"
+
+
+def test_se_abstiene_precio_y_desconocido(corpus):
+    for q in ("precio de cambiar cita", "horarios reales para cambiar cita", "otra pregunta", ""):
+        assert logica._recuperar_offline(q) == []
+
+
+def test_contrato_recuperacion(corpus):
+    for q in ("cambiar cita", "precio", ""):
+        docs = logica._recuperar_offline(q)
+        assert isinstance(docs, list)
+        for doc in docs:
+            assert isinstance(doc, Document)
+            assert isinstance(doc.page_content, str)
+            assert isinstance(doc.metadata["fuente"], str)
+            assert doc.metadata["origen"] == "FICTICIO_ACADEMICO"
