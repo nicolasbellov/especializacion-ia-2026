@@ -25,12 +25,24 @@ def _recuperar_offline(pregunta):
     texto = pregunta.casefold()
     if any(p in texto for p in ("precio", "tarifa", "cuánto cuesta", "cuanto cuesta", "horas reales", "horarios reales")):
         return []
+    # Selección documental de reprogramación y cancelación supervisada.
+    # La segunda fuente solo se añade si se pregunta por el control estudiado.
+    fuentes = []
     if any(p in texto for p in ("reprogram", "modificar", "cambiar", "mover")) and any(
         p in texto for p in ("cita", "reserva")
     ):
-        ruta = CORPUS / "03_reprogramacion.md"
-        return [Document(page_content=ruta.read_text(encoding="utf-8"),
-                         metadata={"fuente": ruta.name, "origen": "FICTICIO_ACADEMICO"})]
+        fuentes.append("03_reprogramacion.md")
+    if "cancel" in texto and any(p in texto for p in (
+        "control se estudió", "control se estudio", "supervisión humana",
+        "supervision humana", "cancelación supervisada", "cancelacion supervisada",
+    )):
+        fuentes.append("04_cancelacion.md")
+    if fuentes:
+        return [
+            Document(page_content=(CORPUS / nombre).read_text(encoding="utf-8"),
+                     metadata={"fuente": nombre, "origen": "FICTICIO_ACADEMICO"})
+            for nombre in fuentes
+        ]
     # Procedimiento documental, no consulta transaccional de horarios.
     if any(p in texto for p in ("cómo", "como", "procedimiento")) and any(
         p in texto for p in ("hora libre", "horas libres", "disponibilidad")
