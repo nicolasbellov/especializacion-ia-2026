@@ -31,6 +31,13 @@ def _recuperar_offline(pregunta):
         ruta = CORPUS / "03_reprogramacion.md"
         return [Document(page_content=ruta.read_text(encoding="utf-8"),
                          metadata={"fuente": ruta.name, "origen": "FICTICIO_ACADEMICO"})]
+    # Procedimiento documental, no consulta transaccional de horarios.
+    if any(p in texto for p in ("cómo", "como", "procedimiento")) and any(
+        p in texto for p in ("hora libre", "horas libres", "disponibilidad")
+    ):
+        ruta = CORPUS / "02_disponibilidad.md"
+        return [Document(page_content=ruta.read_text(encoding="utf-8"),
+                         metadata={"fuente": ruta.name, "origen": "FICTICIO_ACADEMICO"})]
     return []
 
 
