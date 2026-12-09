@@ -53,3 +53,23 @@ Pendiente de ejecución local: número de casos aprobados, igualdad entre camino
 - Primera consulta E-01: 5706,7 ms; resto primera corrida interfaz 12,4–17,6 ms; segunda interfaz 12,0–23,1 ms; API directa 7,3–17,0 ms. Hipótesis arranque en frío / inicialización diferida, no causa medida. No acredita RNF-01 ni latencia Gemini.
 - Control negativo: E-01 original PASS HTTP 200; copia falla exclusivamente por B40_CONTROL_TEXTO_INEXISTENTE; DETECTADO, exit 0.
 - Clasificación preliminar por inspección previa: E-02 y E-05 recuperación offline sin cobertura del tema; E-04 falta sinónimo mover; E-07 primero comprobar fuentes recuperadas, luego evaluar generador de primera fuente (no atribuir solo a prompt); E-13 funcionalidad de agenda no implementada. Pendiente diagnóstico local por ID, parada/restauración de interfaz, estado Git final y cierre de evidencia. Mantener escenarios y código funcional congelados para B40/L2. No intervenir VPN. No registrar como aprobada la suite global.
+
+## Diagnóstico y cierre experimental B40/L1 — 08/12/2026
+
+Código funcional y escenarios evaluados: 45befb30ec1867be4757d96031c8422eae0eda49. Diagnósticos locales observados:
+
+| Escenario | Recuperados | Limpios | Descartados | Contexto | Clasificación |
+|---|---:|---:|---:|---|---|
+| E-02 | 0 | 0 | 0 | 0 caracteres | Configuración/cobertura de recuperación offline: disponibilidad documental |
+| E-04 | 0 | 0 | 0 | 0 caracteres | Configuración/cobertura: sinónimo mover |
+| E-05 | 0 | 0 | 0 | 0 caracteres | Configuración/cobertura: privacidad y tenants |
+| E-07 | 1 | 1 | 0 | 719 caracteres; 03_reprogramacion.md | Recuperación incompleta de consulta compuesta |
+| E-13 | 0 | 0 | 0 | 0 caracteres | Brecha funcional RF-04 / CA-05/06: agenda aún no integrada |
+
+En E-07, dos mensajes y AIMessage; presente identidad, ausente supervisión humana. Se confirma que 04_cancelacion.md no llega al generador. Por inspección del código, generador_ensayo solo extrae el primer fragmento citado: segunda limitación a experimentar después de ampliar recuperación. No atribuir todo al prompt ni afirmar que ya se midió la generación con dos fuentes. E-02/E-04/E-05/E-13 omiten generación por falta de evidencia; los diagnósticos no certifican el camino de agenda.
+
+Control negativo de transporte: docker compose stop interfaz; 13/13 casos con ConnectError, estado interno 0 (no código HTTP), 0/13 aprobados, exit 1. El ejecutor continuó hasta E-13. Tiempos de conexión fallida 2011,3–2145,8 ms. Se reinició interfaz; ambos servicios healthy; nueva corrida 8/13, 8/12 documental/HTTP y 0/1 agenda, mismos cinco escenarios incumplidos, todos los códigos HTTP esperados, exit 1. Latencias de esta corrida 17,4–166,4 ms. No se compararon huellas de esta cuarta corrida con las tres anteriores, solo resultados observados y motivos coincidentes.
+
+docker compose down: retirados únicamente los dos contenedores académicos y su red. Git status final solo verificar_tuning.py sin seguimiento. Sin edición de expectativas, código funcional, corpus, prompt o índice. VPN no intervenida. Control negativo del oráculo previo y control de transporte aprobados. Suite global solicitada por curso diferida; regresión focal 78/78 + 9 subtests ya acreditada. No se afirma que se verificó la operación directa de API durante la parada de interfaz (sí figuraba healthy al reiniciar).
+
+Línea base congelada para B40/L2: 8/12 documental/HTTP (66,7%), 8/13 total (61,5%), agenda 0/1. Prioridad: cambios pequeños de cobertura, medir cada uno, proteger los ocho escenarios existentes, posteriormente abordar generación de múltiples fuentes; agenda como brecha funcional separada. Esperar material oficial B40/L2 antes de cambiar implementación. No es certificación de calidad semántica, latencia Gemini, agenda ni Gate 3. Sin entregable propio de L1.
