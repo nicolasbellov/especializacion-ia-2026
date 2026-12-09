@@ -31,3 +31,8 @@ def test_contrato_recuperacion(corpus):
             assert isinstance(doc.page_content, str)
             assert isinstance(doc.metadata["fuente"], str)
             assert doc.metadata["origen"] == "FICTICIO_ACADEMICO"
+
+def test_b40_mover_es_sinonimo_de_reprogramar(corpus):
+    docs = logica._recuperar_offline("¿Cómo puedo mover mi cita?")
+    assert [d.metadata["fuente"] for d in docs] == ["03_reprogramacion.md"]
+    assert docs[0].page_content == "EJEMPLO FICTICIO: autorización."

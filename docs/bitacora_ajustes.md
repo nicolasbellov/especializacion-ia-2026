@@ -1,0 +1,20 @@
+# Bitácora de ajustes — Booking Core AI (B40/L2)
+
+Fuente Skillnest 23529. Línea base E2E congelada: 45befb30ec1867be4757d96031c8422eae0eda49, evidencia consolidada en a6ef7a711ec36a6bcc007f916b6716258f60fca7 y docs/b40_linea_base.md. 8 de 12 escenarios documentales/HTTP; agenda E-13 0 de 1, total 8 de 13. Los ocho PASS iniciales son E-01, E-03, E-06, E-08, E-09, E-10, E-11 y E-12. Mantener exactamente estos escenarios y expectativas durante los ajustes; los controles nuevos se registran después y se separan de la serie base.
+
+| Iteración | Qué falló | Palanca | Cambio | Antes | Después | Decisión |
+|---|---|---|---|---|---|---|
+| 1 | E-04: mover mi cita recupera 0 documentos | Configuración de recuperación offline | Probar reconocimiento de mover como sinónimo, conservando condición cita/reserva y exclusiones de datos reales | 8 de 12 (B40/L1) | pendiente | pendiente |
+
+## Protocolo y criterios de decisión
+
+- Prueba de comportamiento nueva en RED antes de implementar (fallo esperado de aserción, no error de infraestructura). Después corregir una única palanca, probar GREEN y regresión, reconstruir composición con el override offline y ejecutar el mismo conjunto E2E. No acreditar un cambio hasta tener evidencia local. Conservar si mejora sin romper PASS previos; también se admiten preparaciones neutras justificadas que se midan antes y después. Si empeora, descartar y registrar la medición y restauración.
+- Iteración 1 inicia con un commit deliberadamente RED: solo prueba y documentación, sin modificar la implementación. No ejecutar ajustes siguientes ni fusionar a main hasta GREEN. El estado RED es transitorio y no significa que la línea base anterior haya sufrido una regresión.
+- Regresión focal anterior 78/78 + 9 subtests. La suite global pedida en el material sigue diferida: no afirmar que ha pasado; antes de ejecutarla fuera del alcance ya validado, verificar aislamiento y evitar credenciales/índice real. VPN y procesos laborales no se intervienen. No git add -A, reset, clean ni restauraciones indiscriminadas. Preservar verificar_tuning.py sin seguimiento.
+- Se separan ajustes de cobertura de la implementación pendiente de agenda; no ampliar ni debilitar el contrato HTTP para hacer pasar E-13. No usar Gemini real ni tocar el corpus/índice de trabajo. No alterar prompt real de Gate 2 sin decisión y medición específicas.
+- Plan provisional: sinónimo mover, cobertura de disponibilidad documental, privacidad/tenants, cancelación compuesta; habilitar generación de múltiples fragmentos de forma explícita y probar una instrucción aislada en simulación, con medición de preparaciones neutras; probar regla amplia y registrar si se descarta; añadir controles nuevos tras ajustes, medir y proteger abstenciones. No asumir resultados ni número final de iteraciones. Un control utilizado para ajustar deja de ser independiente.
+- Para cada corrida: mismo conjunto congelado, mismo modo offline, exit 1 legítimo mientras agenda no integrada u otros casos fallen; comparar también identidad de escenarios aprobados, no solo cantidad. No atribuir una mejora offline a calidad semántica de Gemini.
+
+## Evidencia RED — iteración 1
+
+Pendiente ejecución de `python -m pytest tests/parciales/test_recuperador.py -q`. La nueva prueba exige que una pregunta con mover y cita recupere exactamente 03_reprogramacion.md, sobre corpus temporal ficticio. Esperado: las tres pruebas anteriores pasan, la nueva falla por lista vacía. No se ha aplicado todavía el cambio funcional.
