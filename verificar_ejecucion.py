@@ -169,4 +169,7 @@ def ejecutar(escenarios=None, ruta=None):
 
 
 if __name__ == "__main__":
-    sys.exit(0 if ejecutar() else 1)
+    if sys.argv[1:] not in ([], ["--respaldo"]):
+        sys.exit("Uso: python verificar_ejecucion.py [--respaldo]")
+    seleccion = ee.escenarios_respaldo(ESCENARIOS_ENTREGA) if sys.argv[1:] else ESCENARIOS_ENTREGA
+    sys.exit(0 if ejecutar(escenarios=seleccion) else 1)
