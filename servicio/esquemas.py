@@ -40,7 +40,7 @@ class Salud(BaseModel):
         description="Proceso HTTP disponible; no certifica conectividad con Gemini ni el indice."
     )
 
-    modelo_activo: Literal["simulado", "real", "respaldo"]
+    modelo_activo: Literal["simulado", "real", "respaldo"] = Field(description="Cadena seleccionada por configuracion y prerrequisitos locales; no certifica Gemini.")
     entorno: Literal["desarrollo", "produccion"]
     modelo: Literal["configurado", "sin clave"] = Field(
         description="Presencia de variable de entorno; no acredita validez ni conexion al modelo."

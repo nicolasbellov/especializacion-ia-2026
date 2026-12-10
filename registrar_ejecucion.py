@@ -11,6 +11,7 @@ import tempfile
 from pathlib import Path
 
 from buscar_secretos import ASIGNACION, CLAVE_GOOGLE
+import httpx2
 import verificar_ejecucion as ve
 import ejecutar_escenarios as ee
 from escenarios import ESCENARIOS_ENTREGA, CA12
@@ -27,7 +28,6 @@ COMPONENTES = [
     ("Transporte", "real", "HTTP interfaz a API, loopback en el host"),
     ("Orquestación documental", "real", "ServicioRAG, filtro y citas de Gate 2"),
     ("Recuperación", "simulado", "Reglas deterministas, corpus académico ficticio"),
-    ("Modelo", "simulado", "generador_ensayo; sin invocación Gemini"),
     ("Agenda", "simulado", "Fixture inmutable de solo lectura"),
     ("Trazabilidad", "real", "Identificadores y eventos de aplicación"),
 ]
@@ -51,7 +51,8 @@ def huella(ruta):
     return hashlib.sha256(Path(ruta).read_bytes().replace(b"\\r\\n", b"\\n")).hexdigest()
 print(json.dumps({"huellas": {p: huella(p) for p in json.loads(sys.argv[1])},
  "python": platform.python_version(),
- "config_ok": (os.getenv("BOOKING_CORE_MODO") == "offline"
+ "config_ok": ((os.getenv("BOOKING_CORE_MODO") == "offline"
+                    or (os.getenv("BOOKING_CORE_MODO") == "real" and os.getenv("PERMITIR_RESPALDO") == "1"))
                and not os.getenv("GEMINI_API_KEY")
                if sys.argv[2] == "api" else os.getenv("API_URL") == "http://api:8000")}))
 '''
@@ -130,6 +131,18 @@ def imagenes(revision):
     return salida
 
 
+def modelo_activo():
+    with httpx2.Client(base_url=ee.DESTINOS["api"][0], timeout=5, trust_env=False,
+                       follow_redirects=False) as cliente:
+        r = cliente.get("/salud")
+        r.raise_for_status()
+        datos = r.json()
+    activo = datos.get("modelo_activo")
+    exigir(datos.get("modelo") == "sin clave" and activo in ("simulado", "respaldo"),
+           "Modelo no acreditable en laboratorio offline")
+    return activo
+
+
 def pruebas(revision):
     # La copia confirmada excluye archivo de registro y cualquier cambio local.
     r = subprocess.run([sys.executable, "verificar_suite_global.py", "--solo-commit"],
@@ -144,9 +157,9 @@ def pruebas(revision):
     red = re.search(r"Intentos externos Python bloqueados: (\d+)", texto)
     exigir(m is not None and red is not None, "Resumen automático incompleto")
     total, fallos, errores, omitidos = map(int, m.groups())
-    exigir(total > 0 and not (fallos or errores or omitidos or int(red.group(1))),
+    exigir(total > omitidos and not (fallos or errores or int(red.group(1))),
            "Suite global no aprobada")
-    return total, int(sub.group(1)) if sub else 0, fallos, errores, omitidos, int(red.group(1))
+    return total - omitidos, int(sub.group(1)) if sub else 0, fallos, errores, omitidos, int(red.group(1))
 
 
 def con_forma_de_secreto(texto):
@@ -185,7 +198,7 @@ def guardar(ruta, texto):
             temporal.unlink()
 
 
-def zona_automatica(estado, images, resultados, duracion, test, filas, ca12):
+def zona_automatica(estado, images, resultados, duracion, test, filas, ca12, activo):
     total, subtests, fallos, errores, omitidos, red = test
     ahora = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="microseconds")
     lineas = [
@@ -196,7 +209,7 @@ def zona_automatica(estado, images, resultados, duracion, test, filas, ca12):
         f"| Docker | {comando(['docker', 'version', '--format', '{{.Server.Version}}']).decode().strip()} |",
         f"| Compose | {comando(['docker', 'compose', 'version', '--short']).decode().strip()} |",
         "| Comando | python registrar_ejecucion.py |",
-        "| Composición | compose.yaml + compose.b40-offline.yaml; archivo de entorno académico B40 |",
+        "| Composición | compose.yaml + compose.b40-offline.yaml" + (" + compose.b41-respaldo.yaml; permiso explícito |" if activo == "respaldo" else " |"),
         "| Pruebas | Copia Git exacta del commit indicado; no incluye cambios locales ni registro generado |",
         "", "### Imágenes ejecutadas", "",
         "| Servicio | Imagen | ID de imagen | Python | Archivos cotejados | Salud |",
@@ -209,6 +222,8 @@ def zona_automatica(estado, images, resultados, duracion, test, filas, ca12):
         "", "## Componentes", "", "| Componente | Modo | Detalle |", "|---|---|---|",
     ]
     lineas += [f"| {c} | {m} | {d} |" for c, m, d in COMPONENTES]
+    detalle = "generador_ensayo; sin invocación Gemini" if activo == "simulado" else "Cadena determinista de respaldo; falta clave de Gemini en este laboratorio"
+    lineas.append(f"| Modelo | {activo} | {detalle} |")
     lineas += [
         "", "Gemini real y recuperación vectorial Chroma: no ejecutados en esta cadena HTTP.",
         "", "## Resultados", "",
@@ -235,23 +250,26 @@ def main():
         exigir(not con_forma_de_secreto(str(COMPONENTES)), "Declaración con forma de secreto")
         ok, _ = ve.solucion_responde()
         exigir(ok, "La solución no responde en modo offline: no se escribió")
+        activo = modelo_activo()
         estado = estado_git()
         imagenes_antes = imagenes(estado[0])
         filas = ve.filas_de_la_bitacora(ve.BITACORA)
         exigir(ve.bitacora_completa(filas)[0], "Bitácora inválida")
-        rs, duracion = ve.medir(ESCENARIOS_ENTREGA)
-        ca12 = ee.correr("interfaz", [CA12])[0]
+        escenarios = ee.escenarios_respaldo(ESCENARIOS_ENTREGA) if activo == "respaldo" else ESCENARIOS_ENTREGA
+        control = ee.escenarios_respaldo([CA12]) if activo == "respaldo" else [CA12]
+        rs, duracion = ve.medir(escenarios)
+        ca12 = ee.correr("interfaz", control)[0]
         exigir(all(r["estado"] != 0 for r in [*rs, ca12]), "Corrida sin respuesta HTTP")
         print("Midiendo suite global aislada del commit " + estado[0][:7], flush=True)
         test = pruebas(estado[0])
         exigir(estado_git() == estado, "Estado Git cambió durante la medición")
-        exigir(imagenes(estado[0]) == imagenes_antes and ve.solucion_responde()[0],
+        exigir(imagenes(estado[0]) == imagenes_antes and ve.solucion_responde()[0] and modelo_activo() == activo,
                "Composición cambió durante la medición")
-        zona = zona_automatica(estado, imagenes_antes, rs, duracion, test, filas, ca12)
+        zona = zona_automatica(estado, imagenes_antes, rs, duracion, test, filas, ca12, activo)
         guardar(REGISTRO, armar(zona, previo))
         print(f"Registro escrito: docs/registro_ejecucion.md; {sum(not r['motivos'] for r in rs)}/{len(rs)} escenarios; {test[0]} pruebas; {test[1]} subtests", flush=True)
         return 0
-    except (RuntimeError, OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
+    except (RuntimeError, OSError, ValueError, KeyError, subprocess.SubprocessError, httpx2.HTTPError) as error:
         # No publicar salida de procesos ni valores detectados.
         print("REGISTRO NO ESCRITO:", str(error) if isinstance(error, RuntimeError) else type(error).__name__, flush=True)
         return 1

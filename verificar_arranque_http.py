@@ -7,7 +7,7 @@ import subprocess
 import sys
 import tempfile
 import time
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 from urllib.request import urlopen
 
 RAIZ = Path(__file__).resolve().parent
@@ -22,6 +22,7 @@ def comprobar_arranque():
     for nombre in ("GEMINI_API_KEY", "GOOGLE_API_KEY", "GOOGLE_APPLICATION_CREDENTIALS"):
         env.pop(nombre, None)
     env["BOOKING_CORE_MODO"] = "real"
+    env["PERMITIR_RESPALDO"] = "0"
     # Evita que un eventual load_dotenv lea el archivo local en el hijo.
     env["PYTHON_DOTENV_DISABLED"] = "1"
     with tempfile.TemporaryFile(mode="w+b") as salida:
@@ -38,10 +39,13 @@ def comprobar_arranque():
                     with urlopen(base + "/salud", timeout=1) as r:
                         salud = (r.status, json.load(r))
                     break
+                except HTTPError as error:
+                    salud = (error.code, json.load(error))
+                    break
                 except (URLError, TimeoutError):
                     time.sleep(0.2)
-            if salud != (200, {"estado": "ok"}):
-                raise RuntimeError("Salud no disponible")
+            if not salud or salud[0] != 503 or salud[1].get("modelo_activo") != "ninguno":
+                raise RuntimeError("Se esperaba indisponibilidad visible de cadena real")
             with urlopen(base + "/docs", timeout=5) as r:
                 docs = r.status == 200 and b"swagger" in r.read().lower()
             with urlopen(base + "/openapi.json", timeout=5) as r:
@@ -50,7 +54,7 @@ def comprobar_arranque():
                 raise RuntimeError("Documentacion no disponible")
             print(f"ARRANQUE HTTP REAL: PASS, puerto {puerto}")
             print("Modo real configurado sin claves de entorno ni dotenv; no se ejecuto POST /consulta.")
-            print("GET /salud, /docs y /openapi.json: PASS")
+            print("GET /salud 503 esperado, /docs y /openapi.json 200: PASS")
         finally:
             if proceso.poll() is None:
                 proceso.terminate()

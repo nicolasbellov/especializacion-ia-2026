@@ -32,8 +32,8 @@ def comprobar_api(cliente):
         return False
     d = spec.json()
     if (d.get("info", {}).get("title") != "Booking Core AI"
-            or d.get("info", {}).get("version") != "0.3.0"):
-        print("API inesperada; se requiere Booking Core AI 0.3.0.")
+            or d.get("info", {}).get("version") != "0.4.0"):
+        print("API inesperada; se requiere Booking Core AI 0.4.0.")
         return False
     return True
 
