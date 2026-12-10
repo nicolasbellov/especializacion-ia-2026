@@ -1,0 +1,6 @@
+# Laboratorio B41: superponer a B40; clave vacía obligatoria.
+services:
+  api:
+    environment:
+      BOOKING_CORE_MODO: real
+      PERMITIR_RESPALDO: ${PERMITIR_RESPALDO:-0}

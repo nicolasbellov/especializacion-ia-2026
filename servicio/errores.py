@@ -6,6 +6,7 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from servicio.esquemas import ErrorRespuesta, CampoInvalido
+from servicio.respaldo import ModeloNoDisponible
 
 logger = logging.getLogger("booking_core_http")
 RUTAS = {"/salud", "/consulta", "/docs", "/redoc", "/openapi.json"}
@@ -77,7 +78,12 @@ async def error_interno(request, exc):
     return error(500, "error_interno", "Ocurrio un error inesperado.")
 
 
+async def modelo_no_disponible(request, exc):
+    return error(503, "modelo_no_disponible", "La cadena real no esta disponible; no hay respaldo autorizado.")
+
+
 def registrar(app):
+    app.add_exception_handler(ModeloNoDisponible, modelo_no_disponible)
     app.add_exception_handler(RequestValidationError, entrada_invalida)
     app.add_exception_handler(StarletteHTTPException, error_http)
     app.add_exception_handler(Exception, error_interno)

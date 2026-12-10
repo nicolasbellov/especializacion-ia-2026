@@ -3,18 +3,20 @@ import logging
 import time
 
 from fastapi import FastAPI, Request, Response
+from fastapi.responses import JSONResponse
 
-from servicio import config, logica
+from servicio import config, logica, respaldo
 from servicio.esquemas import Consulta, Respuesta, RespuestaAgenda, Salud, ErrorRespuesta
 from servicio.errores import registrar, error_interno, ruta_segura
 
-app = FastAPI(title="Booking Core AI", version="0.3.0",
+app = FastAPI(title="Booking Core AI", version="0.4.0",
               description="Servicio academico de consulta documental y agenda ficticia de solo lectura. No gestiona reservas reales. "
                           "Los errores HTTP de ruta 404 y metodo 405 usan el formato comun codigo/mensaje.")
 registrar(app)
 ERRORES = {
     422: {"model": ErrorRespuesta, "description": "Entrada invalida."},
     500: {"model": ErrorRespuesta, "description": "Fallo interno sin detalles sensibles."},
+    503: {"model": ErrorRespuesta, "description": "Modelo real no disponible; sin respaldo autorizado."},
 }
 log = logging.getLogger("booking_core_http")
 log.setLevel(logging.INFO)
@@ -41,11 +43,17 @@ async def auditoria_http(request: Request, call_next):
 
 
 @app.get("/salud", response_model=Salud, tags=["sistema"], summary="Comprobar el servicio",
-         responses={500: ERRORES[500]})
+         responses={500: ERRORES[500], 503: {"description": "Cadena no disponible"}})
 def salud():
-    """Comprueba el proceso HTTP sin inicializar modelos ni indice."""
-    return Salud(estado="ok", entorno=config.entorno(),
-                 modelo="configurado" if config.modelo_configurado() else "sin clave")
+    """Comprueba prerrequisitos locales, no conectividad ni calidad de Gemini."""
+    datos = {"entorno": config.entorno(),
+             "modelo": "configurado" if config.modelo_configurado() else "sin clave"}
+    try:
+        activo, motivo = respaldo.elegir_modelo(logica.modo_actual(), logica.INDICE)
+    except respaldo.ModeloNoDisponible as exc:
+        return JSONResponse(status_code=503, content={**datos, "estado": "error",
+                            "modelo_activo": "ninguno", "motivo": str(exc)})
+    return Salud(estado="ok", modelo_activo=activo, **datos)
 
 
 @app.post("/consulta", response_model=RespuestaAgenda | Respuesta, tags=["consultas"], summary="Consultar el corpus o la agenda ficticia", responses=ERRORES)

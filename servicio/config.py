@@ -22,3 +22,8 @@ def clave_modelo():
     if not clave:
         raise ConfiguracionIncompleta("Falta la variable de entorno GEMINI_API_KEY.")
     return clave
+
+
+def respaldo_permitido():
+    """Permiso explícito, apagado por omisión."""
+    return os.environ.get("PERMITIR_RESPALDO", "0") == "1"

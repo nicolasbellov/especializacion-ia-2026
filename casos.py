@@ -93,9 +93,10 @@ def ejecutar_caso(cliente, caso):
 
 
 def salud_valida(d):
-    """Contrato 0.3: tres campos exactos, sin exponer el valor de la clave."""
+    """Contrato 0.4: cuatro campos exactos, sin exponer el valor de la clave."""
     return (isinstance(d, dict)
-            and set(d) == {"estado", "entorno", "modelo"}
+            and set(d) == {"estado", "entorno", "modelo", "modelo_activo"}
+            and d.get("modelo_activo") in ("simulado", "real", "respaldo")
             and d.get("estado") == "ok"
             and d.get("entorno") in ("desarrollo", "produccion")
             and d.get("modelo") in ("configurado", "sin clave"))

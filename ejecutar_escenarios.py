@@ -49,8 +49,8 @@ def evaluar(e, r):
     # La agenda añade campos propios; el resto conserva exactamente cinco.
     if set(d) != CAMPOS | set(e.get("campos", {})):
         motivos.append("campos de respuesta distintos del contrato")
-    if d.get("modo") != "offline":
-        motivos.append("modo distinto de offline")
+    if d.get("modo") != e.get("modo_esperado", "offline"):
+        motivos.append("modo distinto del esperado")
     trace = d.get("trace_id")
     if not isinstance(trace, str) or not trace or r.headers.get("X-Trace-ID") != trace:
         motivos.append("trace_id ausente o distinto de la cabecera")
@@ -81,6 +81,11 @@ def evaluar(e, r):
         if type(valor) is not type(esperado) or valor != esperado:
             motivos.append(f"campo {campo} esperado {esperado!r}")
     return motivos, d
+
+
+def escenarios_respaldo(escenarios):
+    """Mismas expectativas funcionales, modo efectivo explícito y distinto."""
+    return [dict(e, modo_esperado="respaldo") for e in escenarios]
 
 
 def huella_estable(d):

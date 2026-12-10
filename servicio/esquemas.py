@@ -24,8 +24,8 @@ class Respuesta(BaseModel):
     respuesta: str = Field(description="Respuesta fundamentada o abstencion explicita.")
     fuentes: list[str] = Field(description="Solo documentos efectivamente citados; vacia si no hay.")
     trace_id: str = Field(description="Identificador de trazabilidad de esta consulta.")
-    modo: Literal["offline", "real"] = Field(
-        description="Offline usa dependencias deterministas; real usa Gemini e indice academico."
+    modo: Literal["offline", "real", "respaldo"] = Field(
+        description="Offline es simulacion deliberada; respaldo reemplaza la cadena real; real selecciona Gemini e indice academico."
     )
 
 
@@ -40,6 +40,7 @@ class Salud(BaseModel):
         description="Proceso HTTP disponible; no certifica conectividad con Gemini ni el indice."
     )
 
+    modelo_activo: Literal["simulado", "real", "respaldo"]
     entorno: Literal["desarrollo", "produccion"]
     modelo: Literal["configurado", "sin clave"] = Field(
         description="Presencia de variable de entorno; no acredita validez ni conexion al modelo."

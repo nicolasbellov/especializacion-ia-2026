@@ -5,6 +5,7 @@ services:
       GEMINI_API_KEY: ""
       ENTORNO: desarrollo
       BOOKING_CORE_MODO: offline
+      PERMITIR_RESPALDO: "0"
   interfaz:
     environment:
       API_URL: http://api:8000

@@ -3,11 +3,12 @@ name: booking-core-ai
 services:
   api:
     build: .
-    image: booking-core-ai:0.3
+    image: booking-core-ai:0.4
     environment:
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       ENTORNO: ${ENTORNO:-desarrollo}
-      BOOKING_CORE_MODO: offline
+      BOOKING_CORE_MODO: ${BOOKING_CORE_MODO:-offline}
+      PERMITIR_RESPALDO: ${PERMITIR_RESPALDO:-0}
     ports:
       - "127.0.0.1:8000:8000"
 

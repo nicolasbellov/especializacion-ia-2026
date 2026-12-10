@@ -3,7 +3,7 @@ from pathlib import Path
 import os
 from threading import Lock
 
-from servicio import agenda
+from servicio import agenda, respaldo
 
 RAIZ = Path(__file__).resolve().parents[1]
 CORPUS = RAIZ / "data" / "corpus_b24_l3"
@@ -142,11 +142,13 @@ def responder(pregunta):
     """Enruta agenda explícita o conserva el contrato documental de Gate 2."""
     from gate2.servicio import RESPONDIDA
 
-    modo = modo_actual()
+    solicitado = modo_actual()
+    activo, _ = respaldo.elegir_modelo(solicitado, INDICE)
+    modo = "offline" if activo == "simulado" else activo
     transaccional = _responder_agenda(pregunta, modo)
     if transaccional is not None:
         return transaccional
-    resultado = _obtener_motor(modo).consultar(pregunta)
+    resultado = _obtener_motor("offline" if modo == "respaldo" else modo).consultar(pregunta)
     fuentes = []
     respuesta = resultado.respuesta
     if resultado.estado == RESPONDIDA:

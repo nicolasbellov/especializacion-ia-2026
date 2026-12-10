@@ -20,6 +20,8 @@ def sin_rag(monkeypatch):
     espia = Mock(side_effect=AssertionError("No se debe invocar RAG"))
     monkeypatch.setattr(logica, "_obtener_motor", espia)
     monkeypatch.setenv("BOOKING_CORE_MODO", "offline")
+    # Agenda no invoca modelo tras superar disponibilidad global.
+    monkeypatch.setattr(logica.respaldo, "motivo_no_disponible", lambda _: None)
     return espia
 
 

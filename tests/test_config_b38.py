@@ -20,7 +20,7 @@ def test_sin_clave(limpio):
     with TestClient(app) as cliente:
         r = cliente.get("/salud")
     assert r.status_code == 200
-    assert r.json() == {"estado": "ok", "entorno": "desarrollo", "modelo": "sin clave"}
+    assert r.json() == {"estado": "ok", "entorno": "desarrollo", "modelo": "sin clave", "modelo_activo": "simulado"}
 
 
 def test_clave_falsa_no_revelada(limpio, monkeypatch):
@@ -31,7 +31,7 @@ def test_clave_falsa_no_revelada(limpio, monkeypatch):
     with TestClient(app) as cliente:
         r = cliente.get("/salud")
     assert r.status_code == 200
-    assert r.json() == {"estado": "ok", "entorno": "produccion", "modelo": "configurado"}
+    assert r.json() == {"estado": "ok", "entorno": "produccion", "modelo": "configurado", "modelo_activo": "simulado"}
     assert falsa not in r.text
 
 
