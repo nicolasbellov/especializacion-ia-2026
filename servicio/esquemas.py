@@ -16,13 +16,23 @@ class Consulta(BaseModel):
 
 
 class Respuesta(BaseModel):
-    estado: str = Field(description="Estado funcional del procesamiento, no codigo HTTP.")
+    model_config = ConfigDict(extra="forbid")
+
+    estado: Literal["RESPONDIDA", "SIN_EVIDENCIA", "CONTEXTO_LISTO", "REQUIERE_REVISION", "REVISAR_CITAS"] = Field(
+        description="Estado funcional documental del procesamiento, no codigo HTTP."
+    )
     respuesta: str = Field(description="Respuesta fundamentada o abstencion explicita.")
     fuentes: list[str] = Field(description="Solo documentos efectivamente citados; vacia si no hay.")
     trace_id: str = Field(description="Identificador de trazabilidad de esta consulta.")
     modo: Literal["offline", "real"] = Field(
         description="Offline usa dependencias deterministas; real usa Gemini e indice academico."
     )
+
+
+class RespuestaAgenda(Respuesta):
+    estado: Literal["AGENDA_SIMULADA"] = Field(description="Consulta de agenda ficticia de solo lectura.")
+    horarios: list[str] = Field(description="Franjas libres del fixture; nunca horarios reales.")
+    simulado: Literal[True] = Field(description="Identifica expresamente los datos como ficticios.")
 
 
 class Salud(BaseModel):

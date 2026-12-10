@@ -5,11 +5,11 @@ import time
 from fastapi import FastAPI, Request, Response
 
 from servicio import config, logica
-from servicio.esquemas import Consulta, Respuesta, Salud, ErrorRespuesta
+from servicio.esquemas import Consulta, Respuesta, RespuestaAgenda, Salud, ErrorRespuesta
 from servicio.errores import registrar, error_interno, ruta_segura
 
 app = FastAPI(title="Booking Core AI", version="0.3.0",
-              description="Servicio academico de consulta documental. No gestiona reservas reales. "
+              description="Servicio academico de consulta documental y agenda ficticia de solo lectura. No gestiona reservas reales. "
                           "Los errores HTTP de ruta 404 y metodo 405 usan el formato comun codigo/mensaje.")
 registrar(app)
 ERRORES = {
@@ -48,9 +48,9 @@ def salud():
                  modelo="configurado" if config.modelo_configurado() else "sin clave")
 
 
-@app.post("/consulta", response_model=Respuesta, tags=["consultas"], summary="Consultar el corpus", responses=ERRORES)
+@app.post("/consulta", response_model=RespuestaAgenda | Respuesta, tags=["consultas"], summary="Consultar el corpus o la agenda ficticia", responses=ERRORES)
 def consultar(consulta: Consulta, response: Response):
-    """Devuelve una respuesta documental o abstencion; no ejecuta reservas."""
+    """Devuelve respuesta documental, agenda ficticia o abstencion; no ejecuta reservas."""
     resultado = logica.responder(consulta.pregunta)
     response.headers["X-Trace-ID"] = resultado["trace_id"]
     return resultado

@@ -46,9 +46,8 @@ def evaluar(e, r):
             motivos.append("detalle de validación incorrecto")
         return motivos, d
 
-    # La agenda futura tiene campos propios que aún no están en Respuesta.
-    # En los escenarios documentales se conserva el contrato exacto actual.
-    if not e.get("brecha_mvp") and set(d) != CAMPOS:
+    # La agenda añade campos propios; el resto conserva exactamente cinco.
+    if set(d) != CAMPOS | set(e.get("campos", {})):
         motivos.append("campos de respuesta distintos del contrato")
     if d.get("modo") != "offline":
         motivos.append("modo distinto de offline")

@@ -15,7 +15,7 @@ MANIFIESTO = Path("practicas/u3_4/b39_mutaciones.json")
 # Lista cerrada de fuentes/fixtures académicos requeridos por las pruebas.
 ARCHIVOS = (
     "citas_demo.py", "logging_rag.py", "servicio_rag.py", "indexar_corpus.py",
-    "servicio/__init__.py", "servicio/config.py", "servicio/logica.py",
+    "servicio/__init__.py", "servicio/config.py", "servicio/logica.py", "servicio/agenda.py",
     "gate2/__init__.py", "gate2/servicio.py", "gate2/prompt.py", "gate2/medicion.py",
     "gate2/indice.py", "gate2/supervision.py",
     "src/mitigacion_inyeccion_b31_booking_core.py",

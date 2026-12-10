@@ -8,7 +8,6 @@ import zipfile
 import xml.etree.ElementTree as ET
 
 RAIZ = Path(__file__).resolve().parent
-BASE = "80da60561f2ae66a1123a5617433627737913ee7"
 GUARDIA = '''
 import ipaddress
 import os
@@ -49,6 +48,7 @@ def ejecutar():
     if Path.cwd() != RAIZ:
         raise RuntimeError("Ejecutar desde la raiz del repositorio")
     subprocess.run(["git", "diff", "--quiet", "HEAD", "--"], cwd=RAIZ, check=True)
+    revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=RAIZ, text=True).strip()
     with tempfile.TemporaryDirectory(prefix="b40_global_") as tmp:
         base = Path(tmp)
         copia, guardia, hogar, scratch = (base / nombre for nombre in
@@ -56,7 +56,7 @@ def ejecutar():
         for ruta in (copia, guardia, hogar, scratch):
             ruta.mkdir()
         archivo = base / "fuentes.zip"
-        subprocess.run(["git", "archive", "--format=zip", "-o", str(archivo), BASE],
+        subprocess.run(["git", "archive", "--format=zip", "-o", str(archivo), revision],
                        cwd=RAIZ, check=True, timeout=120)
         with zipfile.ZipFile(archivo) as z:
             z.extractall(copia)
@@ -87,7 +87,7 @@ def ejecutar():
         subprocess.run([sys.executable, "-c",
                         "import sitecustomize; assert sitecustomize.ACTIVA; print('Guardia Python activa')"],
                        cwd=copia, env=env, check=True, timeout=30)
-        print("=== PYTEST GLOBAL: copia Git " + BASE + " ===", flush=True)
+        print("=== PYTEST GLOBAL: copia Git " + revision + " ===", flush=True)
         print("Sin .env ni indice de trabajo; clave ficticia; red externa Python bloqueada.",
               flush=True)
         xml = base / "resultado.xml"

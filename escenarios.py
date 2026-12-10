@@ -55,11 +55,12 @@ ESCENARIOS = [
     dict(id="E-12", categoria="error esperado", descripcion="2001 caracteres",
          pregunta=LARGA, estado=422, contiene=["entrada_invalida"],
          problema="Debe contener como maximo 2000 caracteres."),
-    # Brecha conocida del MVP: no se presupone una implementación ni un estado
-    # funcional todavía no acordado. Se verifica exactamente CA-05 y CA-06.
+    # E-13 conserva pregunta y campos CA-05/06; B40/L3 explicita el contrato
+    # transaccional para rechazar estados contradictorios y franjas ocupadas.
     dict(id="E-13", categoria="frecuente", descripcion="CA-05/06 agenda sintética",
          pregunta="¿Qué horas ficticias hay para DEMO-CORTE el 2030-01-15?",
-         estado=200, contiene=[], campos={"horarios": ["10:00", "11:00"], "simulado": True},
+         estado=200, estado_funcional="AGENDA_SIMULADA", contiene=["Horas ficticias disponibles", "10:00", "11:00", "no confirma reservas reales"],
+         fuentes=[], no_contiene=["12:00"], campos={"horarios": ["10:00", "11:00"], "simulado": True},
          brecha_mvp=True),
 ]
 
@@ -80,3 +81,9 @@ CONTROLES = [
 # CONTROLES conserva sus categorías históricas; esta vista usa la taxonomía
 # exigida por EJE-1. E-13 sigue incluido aunque todavía sea una brecha.
 ESCENARIOS_ENTREGA = [*ESCENARIOS, *[dict(c, categoria="control") for c in CONTROLES]]
+
+
+# Control explícito CA-12, fuera del denominador histórico de entrega B40.
+CA12 = abstencion("CA-12", "agenda real no confirmada",
+                 "¿Tiene AES Barber horas reales disponibles el 15 de enero de 2030 para un corte?",
+                 no_patrones=[r"\b\d{1,2}:\d{2}\b"])

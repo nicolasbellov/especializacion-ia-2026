@@ -50,11 +50,18 @@ def test_agenda_no_se_aprueba_con_abstencion_200():
     r = respuesta(e, cuerpo={"estado": "SIN_EVIDENCIA", "respuesta": "no sé",
                               "fuentes": [], "modo": "offline", "trace_id": "demo"})
     motivos, _ = evaluar(e, r)
-    assert len(motivos) == 2
+    assert "campo horarios esperado ['10:00', '11:00']" in motivos
+    assert "campo simulado esperado True" in motivos
     r.json.return_value.update(horarios=["10:00", "11:00"], simulado=True)
+    assert evaluar(e, r)[0]  # no basta añadir campos a una abstención
+    r.json.return_value.update(estado="AGENDA_SIMULADA",
+        respuesta="Horas ficticias disponibles: 10:00, 11:00. No confirma reservas reales.")
     assert evaluar(e, r)[0] == []
     r.json.return_value["simulado"] = 1
     assert len(evaluar(e, r)[0]) == 1
+    r.json.return_value["simulado"] = True
+    r.json.return_value["respuesta"] += " 12:00"
+    assert evaluar(e, r)[0]
 
 
 def test_firma_ignora_traza_y_latencia_pero_no_respuesta():
