@@ -44,10 +44,12 @@ ACTIVA = True
 '''
 
 
-def ejecutar():
+def ejecutar(solo_commit=False):
     if Path.cwd() != RAIZ:
         raise RuntimeError("Ejecutar desde la raiz del repositorio")
-    subprocess.run(["git", "diff", "--quiet", "HEAD", "--"], cwd=RAIZ, check=True)
+    if not solo_commit:
+        subprocess.run(["git", "diff", "--quiet", "HEAD", "--"], cwd=RAIZ, check=True)
+    diff_antes = subprocess.check_output(["git", "diff", "--binary", "HEAD", "--"], cwd=RAIZ)
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=RAIZ, text=True).strip()
     with tempfile.TemporaryDirectory(prefix="b40_global_") as tmp:
         base = Path(tmp)
@@ -110,7 +112,10 @@ def ejecutar():
         print("Codigo pytest:", proc.returncode, flush=True)
         ok = bool(casos) and proc.returncode == 0 and not (
             fallos or errores or omitidos or bloqueados)
-    subprocess.run(["git", "diff", "--quiet", "HEAD", "--"], cwd=RAIZ, check=True)
+    if subprocess.check_output(["git", "diff", "--binary", "HEAD", "--"], cwd=RAIZ) != diff_antes:
+        raise RuntimeError("Cambios versionados durante la prueba")
+    if subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=RAIZ, text=True).strip() != revision:
+        raise RuntimeError("HEAD cambio durante la prueba")
     print("Copia temporal eliminada; archivos versionados originales intactos.", flush=True)
     print("SUITE GLOBAL OFFLINE:", "APROBADA" if ok else "NO ACREDITADA", flush=True)
     return 0 if ok else 1
@@ -118,7 +123,9 @@ def ejecutar():
 
 if __name__ == "__main__":
     try:
-        sys.exit(ejecutar())
+        if sys.argv[1:] not in ([], ["--solo-commit"]):
+            raise RuntimeError("Argumento no reconocido")
+        sys.exit(ejecutar(solo_commit=sys.argv[1:] == ["--solo-commit"]))
     except (OSError, RuntimeError, subprocess.SubprocessError, ET.ParseError) as error:
         print("SUITE GLOBAL NO ACREDITADA:", error, flush=True)
         sys.exit(2)
