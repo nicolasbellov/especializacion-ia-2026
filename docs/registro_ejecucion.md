@@ -5,8 +5,8 @@
 
 | Campo | Valor |
 |---|---|
-| Fecha (UTC) | 2026-12-10T01:26:33.708960+00:00 |
-| Commit del código | 853bfdcbf27e5aede5947201693f1acff060e7fd (sin cambios versionados; 0 cambios versionados; 1 archivos no seguidos; registro excluido) |
+| Fecha (UTC) | 2026-12-10T02:19:00.496846+00:00 |
+| Commit del código | 324215efcf8cb6c351afe232eda35e00510e333c (sin cambios versionados; 0 cambios versionados; 1 archivos no seguidos; registro excluido) |
 | Python (host) | 3.12.8 |
 | Docker | 29.10.1 |
 | Compose | 5.8.1 |
@@ -41,8 +41,8 @@ Gemini real y recuperación vectorial Chroma: no ejecutados en esta cadena HTTP.
 ## Resultados
 
 - Escenarios: 15 de 15 cumplidos (por la interfaz).
-- Duración de corrida completa: 0.775 s.
-- Pruebas automáticas: 574 pasan, 0 fallan; 92 subtests pasan, 0 errores, 3 omitidos.
+- Duración de corrida completa: 0.364 s.
+- Pruebas automáticas: 584 pasan, 0 fallan; 92 subtests pasan, 0 errores, 3 omitidos.
 - Intentos externos bloqueados por auditoría Python: 0. No equivale a aislamiento nativo.
 - Ajustes: 11 filas, 10 conservadas (incluye preparaciones y cambios de alcance).
 - CA-12 adicional: pasa; fuera del denominador de entrega.
@@ -65,15 +65,19 @@ Gemini real y recuperación vectorial Chroma: no ejecutados en esta cadena HTTP.
 | C-01 | control | 200 | pasa |
 | C-02 | control | 200 | pasa |
 <!-- AUTO:FIN -->
-
 ## Qué se observó
-
-En B40 se comprobó que un HTTP 200 y contenedores saludables no garantizan corrección funcional: el mutante de agenda publicó una franja ocupada y EJE-4 lo detectó. La recuperación offline depende de reglas léxicas y el acceso a la agenda exige una consulta ficticia explícita. Se preservaron los archivos originales después de los experimentos.
-
+La ejecución final con respaldo autorizado conserva los quince escenarios funcionales.
+En B41/L2 se comprobó que, sin autorización de respaldo y sin clave disponible,
+las consultas válidas reciben HTTP 503, mientras que las entradas inválidas
+conservan HTTP 422. La recuperación depende de reglas léxicas y la agenda
+utiliza una gramática explícita y datos ficticios.
 ## Qué no se probó
-
-Las 15 comprobaciones se ejecutaron con la cadena de respaldo autorizada; no acreditan el modelo real. Esta ejecución no acredita Gemini real, búsqueda semántica vectorial por HTTP, concurrencia, auditoría integral de privacidad y trazas, instalación limpia cronometrada ni conexión a sistemas productivos. La auditoría Python no equivale a una desconexión física.
-
+El modelo real Gemini no fue ejecutado en esta cadena HTTP. Se utilizó el
+componente de respaldo determinista y recuperación documental simulada.
+Los tres contratos reales permanecen omitidos deliberadamente.
+Esta ejecución no acredita relevancia semántica vectorial, concurrencia,
+auditoría integral de privacidad y trazas, instalación limpia cronometrada
+ni conexión a sistemas productivos.
 ## Siguiente paso
-Completar B41/L3: verificar y consolidar la evidencia del core de Booking Core AI.
-La infraestructura fue restaurada al modo offline normal.
+Construir la matriz de pruebas válidas, inválidas y de borde de U3.5,
+Bloque 42, reutilizando los escenarios y criterios de aceptación existentes.
