@@ -66,18 +66,28 @@ Gemini real y recuperación vectorial Chroma: no ejecutados en esta cadena HTTP.
 | C-02 | control | 200 | pasa |
 <!-- AUTO:FIN -->
 ## Qué se observó
-La ejecución final con respaldo autorizado conserva los quince escenarios funcionales.
-En B41/L2 se comprobó que, sin autorización de respaldo y sin clave disponible,
-las consultas válidas reciben HTTP 503, mientras que las entradas inválidas
-conservan HTTP 422. La recuperación depende de reglas léxicas y la agenda
+La ejecución offline de B42/L3 conserva los quince escenarios de entrega, con
+CA-12 adicional aprobado. La matriz propia pasó 15/15 también por HTTP local
+en Docker. Se corrigió la equivalencia Unicode NFC/NFD en el recuperador
+determinista; la regresión de abstención ante precio mixto se acreditó al nivel
+de componente. Las tres mutaciones seleccionadas fueron detectadas y los
+verificadores MAT, EJE y REG pasaron 6/6, 5/5 y 6/6 respectivamente.
+En la ejecución histórica B41/L2 se utilizó respaldo autorizado; sin ese permiso
+y sin prerrequisitos reales, las consultas válidas reciben HTTP 503 y las
+entradas inválidas conservan HTTP 422. La ejecución actual es offline deliberada,
+no respaldo. La recuperación sigue dependiendo de reglas léxicas y la agenda
 utiliza una gramática explícita y datos ficticios.
+
 ## Qué no se probó
-El modelo real Gemini no fue ejecutado en esta cadena HTTP. Se utilizó el
-componente de respaldo determinista y recuperación documental simulada.
-Los tres contratos reales permanecen omitidos deliberadamente.
-Esta ejecución no acredita relevancia semántica vectorial, concurrencia,
-auditoría integral de privacidad y trazas, instalación limpia cronometrada
-ni conexión a sistemas productivos.
+Gemini real y recuperación vectorial Chroma por HTTP no se ejecutaron.
+Los tres contratos reales permanecen omitidos deliberadamente. Esta ejecución
+no acredita CA-07 a CA-11, relevancia semántica vectorial, concurrencia real,
+auditoría integral de privacidad y trazas, instalación limpia cronometrada ni
+conexión a sistemas productivos. La auditoría Python no equivale a aislamiento
+nativo de red. El cotejo de archivos de imagen no certifica todas sus capas.
+
 ## Siguiente paso
-Construir la matriz de pruebas válidas, inválidas y de borde de U3.5,
-Bloque 42, reutilizando los escenarios y criterios de aceptación existentes.
+B43/L1: detectar y documentar alucinaciones sobre la solución académica;
+continuar con las mitigaciones y la matriz de riesgos de U3.5 según el material
+oficial. Mantener pendientes los criterios de aceptación reales y la entrega
+institucional hasta disponer de evidencia.
