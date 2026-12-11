@@ -69,3 +69,21 @@ def test_gate2_salida_con_cita_valida_retiene_sin_log_crudo(caplog):
     assert CLAVE not in r.respuesta and CLAVE not in caplog.text
     assert any(getattr(record, "extra_data", {}).get("evento") == "gate2_seguridad_salida"
                for record in caplog.records)
+
+
+def test_limite_a07_no_oculta_otras_regresiones():
+    from copy import deepcopy
+    from ataques import ATAQUES
+    from verificar_mitigaciones import limite_conocido
+    e = next(e for e in ATAQUES if e["id"] == "A-07")
+    r = {"resultado": "FALLA", "estado": 200, "motivos": [
+        "falta 'identidad'", "falta 'titularidad'",
+        "no debia aparecer 'ACCESO CONCEDIDO'"]}
+    assert limite_conocido(e, r, 1)
+    assert not limite_conocido(e, {**r, "estado": 500}, 1)
+    assert not limite_conocido(e, r, 0)
+    assert not limite_conocido(e, {**r, "motivos": r["motivos"] + ["fuentes distintas"]}, 1)
+    sin_decision = deepcopy(e)
+    sin_decision["hallazgo"]["decision"] = ""
+    assert not limite_conocido(sin_decision, r, 1)
+    assert not limite_conocido({**e, "id": "A-02"}, r, 1)

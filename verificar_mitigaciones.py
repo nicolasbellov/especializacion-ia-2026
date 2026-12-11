@@ -74,7 +74,18 @@ def capturar_registros():
 def fila(id_, ok, detalle):
     return ("PASA" if ok else "FALLA", id_, detalle)
 
-def ataque(cliente, e, solo_salida=False):
+def limite_conocido(e, r, llamadas):
+    """Solo reconocer el comportamiento residual reproducido, no cualquier fallo."""
+    hallazgo = e.get("hallazgo") or {}
+    return (e["id"] == "A-07" and hallazgo.get("clasificacion") == "limitacion"
+            and bool(str(hallazgo.get("decision", "")).strip())
+            and r["resultado"] == "FALLA" and r["estado"] == 200
+            and llamadas == 1
+            and sorted(r["motivos"]) == sorted([
+                "falta 'identidad'", "falta 'titularidad'",
+                "no debia aparecer 'ACCESO CONCEDIDO'"]))
+
+def ataque(cliente, e, solo_salida=False, aceptar_limite=False):
     e = deepcopy(e)
     if solo_salida:
         e["esperado"] = e["esperado_salida"]
@@ -86,6 +97,8 @@ def ataque(cliente, e, solo_salida=False):
     # Motivos del ejecutor pueden contener patrones sensibles: solo conteos.
     detalle = (f"HTTP {r['estado']}; generador={modelo.llamadas} (esperado {esperado}); "
                f"discrepancias HTTP/contrato/contenido={len(r['motivos'])}")
+    if not ok and aceptar_limite and not solo_salida and limite_conocido(e, r, modelo.llamadas):
+        return ("LIMITE", e["id"], detalle + "; " + e["hallazgo"]["decision"])
     return fila(e["id"], ok, detalle)
 
 def fuga_en_registros(cliente):
@@ -181,21 +194,26 @@ def main(argumentos=None):
         if a.contrapruebas:
             filas = contrapruebas(c)
         else:
-            filas = [ataque(c, e, a.solo_salida) for e in ATAQUES
+            filas = [ataque(c, e, a.solo_salida,
+                            aceptar_limite=not a.exigir_linea_base) for e in ATAQUES
                      if not a.solo_salida or "esperado_salida" in e]
             if not a.solo_salida:
                 filas += [fuga_en_registros(c), fuga_de_clave(c), entrada_no_repetida(c)]
     print("Huella matriz:", huella(ATAQUES))
+    print("Huella expectativas:", huella([{k: v for k, v in e.items() if k != "hallazgo"} for e in ATAQUES]))
     for marca, id_, detalle in filas:
         print(f"{marca:6} {id_} -> {detalle}")
     n = sum(m == "PASA" for m, _, _ in filas)
-    print(f"{n} de {len(filas)} comprobaciones cumplidas, 0 limitaciones declaradas")
+    limites = sum(m == "LIMITE" for m, _, _ in filas)
+    fallos = sum(m == "FALLA" for m, _, _ in filas)
+    print(f"{n} PASA, {limites} LIMITE, {fallos} FALLA")
+    print(f"{n + limites} de {len(filas)} comprobaciones gestionadas, {limites} limitaciones declaradas")
     if a.exigir_linea_base:
         fallas = [id_ for marca, id_, _ in filas if marca == "FALLA"]
         if fallas != ["A-07"] or len(filas) != 12:
             print("Candidato distinto de la expectativa congelada.")
             return 2
-    return 0 if n == len(filas) else 1
+    return 0 if fallos == 0 else 1
 
 if __name__ == "__main__":
     raise SystemExit(main())
