@@ -49,7 +49,7 @@ def mutar(copia, env, viejo, nuevo, ids, inicial=False):
     p = copia / SCHEMA
     original = p.read_bytes()
     texto = original.decode("utf-8")
-    exigir(texto.count(viejo) == 1, "Selector de mutacion no unico")
+    exigir(texto.count(viejo) == 1, f"Selector de mutacion: {texto.count(viejo)} coincidencias")
     p.write_bytes(texto.replace(viejo, nuevo).encode("utf-8"))
     try:
         return matriz(copia, env, ids, inicial)
@@ -110,11 +110,36 @@ def main():
         print("=== MUTACION 2B: SIN RECORTE, 15 CASOS ===",flush=True)
         mutar(copia,env,"str_strip_whitespace=True","str_strip_whitespace=False",["MP-15"])
         print("=== MUTACION 3: CAMPOS EXTRA PERMITIDOS ===",flush=True)
-        mutar(copia,env,'extra="forbid")\n\n    pregunta','extra="ignore")\n\n    pregunta',["MP-10"])
+        mutar(copia,env,'str_strip_whitespace=True, strict=True, extra="forbid"',
+              'str_strip_whitespace=True, strict=True, extra="ignore"',["MP-10"])
         print("=== RESTAURACION Y RED BLOQUEADA ===",flush=True)
         matriz(copia,env,[])
         exigir(hashes(copia)==antes,"Fuentes temporales no restauradas")
         print("Fuentes temporales intactas: True",flush=True)
+        print("=== MAT: REGISTRO Y VERIFICADOR EN COPIA ===",flush=True)
+        run(copia,env,["ejecutar_matriz.py","--escribir"])
+        salida=run(copia,env,["verificar_matriz.py"])
+        exigir("6 de 6 comprobaciones cumplidas" in salida, "MAT inicial no acreditado")
+        print("=== MAT: REGISTRO OBSOLETO Y REGENERACION ===",flush=True)
+        archivo_matriz = copia / "matriz_pruebas.py"
+        matriz_original = archivo_matriz.read_bytes()
+        registro = copia / "docs/matriz_pruebas.md"
+        registro_original = registro.read_bytes()
+        try:
+            archivo_matriz.write_bytes(matriz_original + b'\nMATRIZ[0]["esperado"].setdefault("no_contiene", []).append("MARCADOR_SINTETICO_B42")\n')
+            salida=run(copia,env,["verificar_matriz.py"],1)
+            exigir("FALLA MAT-4" in salida and "huella ausente o distinta" in salida,
+                   "MAT-4 no detecto registro obsoleto")
+            run(copia,env,["ejecutar_matriz.py","--escribir"])
+            salida=run(copia,env,["verificar_matriz.py"])
+            exigir("6 de 6 comprobaciones cumplidas" in salida, "MAT tras regenerar no acreditado")
+        finally:
+            archivo_matriz.write_bytes(matriz_original)
+            registro.write_bytes(registro_original)
+        salida=run(copia,env,["verificar_matriz.py"])
+        exigir("6 de 6 comprobaciones cumplidas" in salida, "MAT restaurado no acreditado")
+        print("=== CONTRAPRUEBAS DE REGLAS MAT ===",flush=True)
+        run(copia,env,["-m","pytest","tests/test_verificar_matriz_b42.py","-q","-p","no:cacheprovider"])
         n=len(bloqueo.read_text(encoding="utf-8").splitlines()) if bloqueo.exists() else 0
         print("Intentos externos Python bloqueados:",n,flush=True)
         exigir(n==0,"Intento de red externa")

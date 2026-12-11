@@ -69,7 +69,7 @@ MATRIZ = [
 # Hallazgo real de la primera corrida: no cambia el oraculo original.
 next(e for e in MATRIZ if e["id"] == "MP-12")["hallazgo"] = {
     "clasificacion": "defecto",
-    "decision": "Correccion candidata NFC en recuperacion offline; conserva acentos y expectativa original. RED confirmado en 9be6d1e; validar GREEN.",
+    "decision": "Corregido: NFC en recuperacion offline conserva acentos y expectativa original; RED 9be6d1e, GREEN af983aa (MP-12).",
 }
 
 # Ampliacion de contrato para comprobar el mutante de recorte de espacios.

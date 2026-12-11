@@ -121,15 +121,17 @@ def main(argumentos=None):
     a = p.parse_args(argumentos)
     matriz = cargar(a.matriz)
     est = estructura(matriz)
-    if est[0]:
+    esperado = esperado_verificable(matriz) if est[0] else (False, "estructura invalida")
+    traza = trazabilidad(matriz) if est[0] else (False, "estructura invalida")
+    if est[0] and esperado[0] and traza[0]:
         with patch.dict(os.environ, {"BOOKING_CORE_MODO": "offline", "PYTHON_DOTENV_DISABLED": "1"}):
             with abrir_cliente() as c:
                 resultados = ejecutar(c, matriz)
-        checks = [est, esperado_verificable(matriz), trazabilidad(matriz),
+        checks = [est, esperado, traza,
                   registro_vigente(matriz, registro_de(a.matriz), resultados),
                   clasificadas(resultados), sin_errores_5xx(resultados)]
     else:
-        checks = [est] + [(False, "no evaluado: estructura invalida")] * 5
+        checks = [est, esperado, traza] + [(False, "no evaluado: precondiciones MAT invalidas")] * 3
     nombres = ("estructura", "esperado claro", "trazabilidad", "registro vigente",
                "fallas clasificadas", "sin errores 5xx")
     for i, (nombre, (ok, evidencia)) in enumerate(zip(nombres, checks), 1):
