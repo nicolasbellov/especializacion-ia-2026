@@ -36,6 +36,11 @@ def abrir_cliente(url=None, app=None):
     return TestClient(app, raise_server_exceptions=False)
 
 def motivos_de_falla(esperado, respuesta):
+    # Los escenarios Booking reutilizan el oráculo histórico de integración;
+    # la matriz modelo conserva exactamente el comparador de B42/L2.
+    if esperado.get("oraculo_e2e"):
+        from ejecutar_escenarios import evaluar
+        return evaluar(esperado, respuesta)[0]
     motivos = []
     if respuesta.status_code != esperado["estado"]:
         motivos.append(f"estado {respuesta.status_code}, se esperaba {esperado['estado']}")
@@ -115,8 +120,16 @@ def describir_esperado(e):
         partes += [f"{prefijo} {t!r}" for t in e.get(clave, [])]
     if "fuentes" in e:
         partes.append(f"fuentes {e['fuentes']}")
+    if "estado_funcional" in e:
+        partes.append(f"estado funcional {e['estado_funcional']}")
+    if e.get("no_patrones"):
+        partes.append(f"patrones prohibidos {e['no_patrones']}")
+    if "problema" in e:
+        partes.append(f"problema {e['problema']}")
     if "campos" in e:
         partes.append(f"campos {e['campos']}")
+    if e.get("oraculo_e2e") and e["estado"] == 200:
+        partes.append("contrato JSON, modo offline y traza/cabecera")
     return "; ".join(partes)
 
 def celda(texto):
