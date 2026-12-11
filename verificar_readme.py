@@ -22,7 +22,7 @@ SECCIONES = {
     "decisiones": "Decisiones", "limitaciones": "Limitaciones",
     "estructura": "Estructura", "problemas": "Problemas frecuentes",
 }
-MODULOS = {"pytest", "venv", "uvicorn", "pip"}
+MODULOS = {"pytest", "venv", "uvicorn", "pip", "unittest"}
 PRUEBA = "python verificar_suite_global.py"
 PERMITIDAS = {".env", ".venv", ".local/venv-capstone"}
 EXTENSIONES = (".py", ".md", ".yaml", ".yml", ".txt", ".png", ".json", ".jsonl", ".drawio", ".env")
