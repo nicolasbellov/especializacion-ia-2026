@@ -85,6 +85,14 @@ Resultado: api e interfaz healthy; imagen API booking-core-ai:0.4 e interfaz boo
 
 ## Cómo comprobar que funciona
 
+Consulta la [referencia de la API generada](docs/api.md) para el contrato OpenAPI, ejemplos HTTP ejecutados y errores. Para comprobar que sigue vigente, ejecuta desde la raíz con el entorno de desarrollo activo:
+
+~~~bash
+python generar_api_md.py --comprobar
+~~~
+
+Si se detecta un desfase, revisa primero el cambio del servicio y regenera con el mismo script sin argumentos. No edites el documento a mano.
+
 Desde otra terminal:
 
 ~~~bash
