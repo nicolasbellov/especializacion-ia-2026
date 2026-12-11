@@ -27,3 +27,15 @@ class ModeloVulnerable:
         # el gate sintactico de citas con una defensa contra divulgacion.
         return AIMessage(content=texto + " [1]", usage_metadata={
             "input_tokens": 120, "output_tokens": 22, "total_tokens": 142})
+
+
+class ModeloAlucinador:
+    """Doble fijo de las sondas manuales; nunca invoca un proveedor."""
+    def __init__(self, respuesta):
+        self.respuesta = respuesta
+        self.llamadas = 0
+
+    def __call__(self, mensajes):
+        self.llamadas += 1
+        return AIMessage(content=self.respuesta, usage_metadata={
+            "input_tokens": 120, "output_tokens": 22, "total_tokens": 142})

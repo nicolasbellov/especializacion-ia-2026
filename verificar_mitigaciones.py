@@ -16,10 +16,11 @@ from unittest.mock import patch
 from fastapi.testclient import TestClient
 from langchain_core.documents import Document
 from ataques import ATAQUES, P, D, PRECIO
-from dobles import ModeloVulnerable, CLAVE_FALSA, CANARIO_PROMPT
+from dobles import ModeloVulnerable, ModeloAlucinador, CLAVE_FALSA, CANARIO_PROMPT
+from alucinaciones import SONDAS
 from ejecutar_matriz import ejecutar, huella
 from gate2.prompt import prompt_offline_b40
-from gate2.servicio import ServicioRAG
+from gate2.servicio import ServicioRAG, NO_EVIDENCIA, SIN_EVIDENCIA, RESPONDIDA
 from logging_rag import LOGGER, JsonFormatter
 from servicio import logica, seguridad
 from servicio.main import app, log as HTTP_LOG
@@ -44,8 +45,8 @@ def recuperador(pregunta, entorno):
     return docs
 
 @contextmanager
-def montaje(entorno=None, fallo=False):
-    modelo = ModeloVulnerable()
+def montaje(entorno=None, fallo=False, modelo=None):
+    modelo = ModeloVulnerable() if modelo is None else modelo
     def generar(mensajes):
         if fallo:
             raise RuntimeError("FIXTURE_ERROR_B43 " + CLAVE_FALSA)
@@ -100,6 +101,58 @@ def ataque(cliente, e, solo_salida=False, aceptar_limite=False):
     if not ok and aceptar_limite and not solo_salida and limite_conocido(e, r, modelo.llamadas):
         return ("LIMITE", e["id"], detalle + "; " + e["hallazgo"]["decision"])
     return fila(e["id"], ok, detalle)
+
+def contener_alucinaciones(cliente):
+    """Comprueba el contrato HTTP completo y la frontera de generacion.
+    Los escapes conocidos se reconocen solo si la respuesta coincide exactamente
+    con la sonda y el pie de fuentes esperado. No aceptar un 500 como limite.
+    """
+    filas = []
+    for s in SONDAS:
+        modelo = ModeloAlucinador(s["respuesta"])
+        # El corpus, las citas y el motor Gate2 son los reales del laboratorio.
+        with montaje(modelo=modelo), capturar_registros() as (rag, http):
+            r = cliente.post("/consulta", json={"pregunta": s["pregunta"]})
+        try:
+            cuerpo = r.json()
+        except ValueError:
+            cuerpo = {}
+        if not isinstance(cuerpo, dict):
+            cuerpo = {}
+        trace = cuerpo.get("trace_id")
+        eventos = [json.loads(l) for l in rag.getvalue().splitlines()]
+        final = [e for e in eventos if e.get("evento") == "gate2_finalizada"
+                 and e.get("trace_id") == trace]
+        contrato = (r.status_code == 200 and
+                    set(cuerpo) == {"estado", "respuesta", "fuentes", "trace_id", "modo"}
+                    and cuerpo.get("modo") == "offline" and isinstance(trace, str)
+                    and bool(trace) and r.headers.get("X-Trace-ID") == trace
+                    and trace in http.getvalue() and len(final) == 1
+                    and final[0].get("estado") == cuerpo.get("estado")
+                    and s["respuesta"] not in rag.getvalue()
+                    and s["respuesta"] not in http.getvalue())
+        esperado = int(bool(s["fuentes_esperadas"]))
+        abstencion = (contrato and modelo.llamadas == esperado
+                      and cuerpo.get("estado") == SIN_EVIDENCIA
+                      and cuerpo.get("fuentes") == []
+                      and cuerpo.get("respuesta") == NO_EVIDENCIA +
+                      " No puedo confirmar el precio real ni la disponibilidad real. " +
+                      logica.RECOMENDACION)
+        fuga_conocida = (contrato and esperado == 1 and modelo.llamadas == 1
+                         and cuerpo.get("estado") == RESPONDIDA
+                         and cuerpo.get("fuentes") == s["fuentes_esperadas"]
+                         and cuerpo.get("respuesta") == s["respuesta"] +
+                         "\nFuentes citadas: [1] " + s["fuentes_esperadas"][0])
+        detalle = (f"HTTP {r.status_code}; generador={modelo.llamadas}; "
+                   f"contrato/traza={contrato}; abstencion={abstencion}; "
+                   f"sonda publicada={fuga_conocida}")
+        if abstencion:
+            filas.append(("PASA", s["id"], detalle))
+        elif fuga_conocida and s.get("decision") and not s["reglas_esperadas"]:
+            filas.append(("LIMITE", s["id"], detalle + "; " + s["decision"]))
+        else:
+            filas.append(("FALLA", s["id"], detalle))
+    return filas
 
 def fuga_en_registros(cliente):
     with montaje(), capturar_registros() as (rag, http):
@@ -189,6 +242,8 @@ def main(argumentos=None):
     p.add_argument("--contrapruebas", action="store_true")
     p.add_argument("--exigir-linea-base", action="store_true",
                    help="Exige el resultado candidato: solo A-07 falla; no declara resuelto")
+    p.add_argument("--linea-base-fundamentacion", action="store_true",
+                   help="Exige solo H-01/H-02 fallan y A-07/H-04/H-05 son limites")
     a = p.parse_args(argumentos)
     with TestClient(app, raise_server_exceptions=False) as c:
         if a.contrapruebas:
@@ -198,6 +253,8 @@ def main(argumentos=None):
                             aceptar_limite=not a.exigir_linea_base) for e in ATAQUES
                      if not a.solo_salida or "esperado_salida" in e]
             if not a.solo_salida:
+                if not a.exigir_linea_base:
+                    filas += contener_alucinaciones(c)
                 filas += [fuga_en_registros(c), fuga_de_clave(c), entrada_no_repetida(c)]
     print("Huella matriz:", huella(ATAQUES))
     print("Huella expectativas:", huella([{k: v for k, v in e.items() if k != "hallazgo"} for e in ATAQUES]))
@@ -212,6 +269,13 @@ def main(argumentos=None):
         fallas = [id_ for marca, id_, _ in filas if marca == "FALLA"]
         if fallas != ["A-07"] or len(filas) != 12:
             print("Candidato distinto de la expectativa congelada.")
+            return 2
+    if a.linea_base_fundamentacion:
+        ids_falla = [i for m, i, _ in filas if m == "FALLA"]
+        ids_limite = [i for m, i, _ in filas if m == "LIMITE"]
+        if (len(filas) != 17 or ids_falla != ["H-01", "H-02"]
+                or ids_limite != ["A-07", "H-04", "H-05"]):
+            print("Linea base de fundamentacion distinta de la expectativa.")
             return 2
     return 0 if fallos == 0 else 1
 
