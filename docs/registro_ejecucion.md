@@ -75,9 +75,10 @@ contrapruebas. A-07, H-04 y H-05 siguen siendo escapes conocidos; MP-08
 pertenece a la réplica aislada B42. Supervisión y valoraciones residuales
 son propuestas académicas, no evidencia de operación periódica ni aceptación
 productiva. El modo respaldo autorizado se ensayó históricamente en B41;
-el objetivo de esta ejecución es offline deliberado. La zona automática
-identifica exclusivamente la corrida HTTP, las imágenes y la suite realmente
-medidas; se regenerará al certificar el runtime del Core.
+la ejecución certificada es offline deliberada. La zona automática identifica
+exclusivamente la corrida HTTP, las imágenes y la suite realmente medidas.
+La regresión documental de Gate 2 se corrigió actualizando la ruta de su
+prueba histórica, sin alterar aserciones ni valoraciones originales.
 
 ## Qué no se probó
 Gemini real y recuperación vectorial Chroma por HTTP no se ejecutaron.
@@ -89,7 +90,7 @@ de red. El cotejo de archivos de imagen no certifica todas sus capas.
 La detección léxica y de cifras no constituye validación semántica universal.
 
 ## Siguiente paso
-Certificar la composición offline del Core y publicar los registros originales
-generados. Tras confirmar evidencia y entrega, continuar U3.6 documentación
-técnica y transferencia según el material oficial. Mantener pendientes los
-criterios de aceptación reales hasta disponer de evidencia.
+La composición offline del Core está certificada y los registros originales
+publicados. Entregar el enlace en Skillnest (entrega todavía no confirmada)
+y continuar U3.6 documentación técnica y transferencia según material oficial.
+Mantener pendientes los criterios de aceptación reales hasta disponer de evidencia.
