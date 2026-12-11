@@ -1,6 +1,7 @@
 """Adaptador de la logica Gate 2. Sin dependencias HTTP ni acceso productivo."""
 from pathlib import Path
 import os
+import unicodedata
 from threading import Lock
 
 from servicio import agenda, respaldo
@@ -24,7 +25,8 @@ def _recuperar_offline(pregunta):
     """Fixture acotado de recuperacion documental, no busqueda semantica."""
     from langchain_core.documents import Document
 
-    texto = pregunta.casefold()
+    # Equivalencia canonica sin eliminar tildes ni alterar la consulta original.
+    texto = unicodedata.normalize("NFC", pregunta.casefold())
     if any(p in texto for p in ("precio", "tarifa", "cuánto cuesta", "cuanto cuesta", "cuánto vale", "cuanto vale", "horas reales", "horarios reales")):
         return []
     # Selección documental de reprogramación y cancelación supervisada.

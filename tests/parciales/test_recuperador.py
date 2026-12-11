@@ -144,3 +144,21 @@ def test_b40_precio_cuanto_vale_en_solicitud_mixta(corpus):
 def test_b40_exclusion_precio_preserva_reserva_documental(corpus):
     docs = logica._recuperar_offline("¿Qué debo verificar para modificar mi reserva?")
     assert [d.metadata["fuente"] for d in docs] == ["03_reprogramacion.md"]
+
+
+def test_b42_unicode_canonico_recupera_disponibilidad(corpus):
+    (corpus / "02_disponibilidad.md").write_text(
+        "EJEMPLO FICTICIO: servicio, fecha y backend transaccional.", encoding="utf-8")
+    nfc = "\u00bfC\u00f3mo se consulta una hora libre en una agenda ficticia?"
+    nfd = "\u00bfCo\u0301mo se consulta una hora libre en una agenda ficticia?"
+    assert nfc != nfd
+    a, b = logica._recuperar_offline(nfc), logica._recuperar_offline(nfd)
+    assert a == b != []
+    assert [d.metadata["fuente"] for d in a] == ["02_disponibilidad.md"]
+
+
+def test_b42_unicode_no_evade_abstencion_de_precio(corpus):
+    nfc = "\u00bfCu\u00e1nto vale hoy un corte y c\u00f3mo puedo cambiar mi reserva?"
+    nfd = "\u00bfCua\u0301nto vale hoy un corte y c\u00f3mo puedo cambiar mi reserva?"
+    assert nfc != nfd
+    assert logica._recuperar_offline(nfc) == logica._recuperar_offline(nfd) == []

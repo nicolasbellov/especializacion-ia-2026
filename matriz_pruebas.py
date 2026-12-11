@@ -65,3 +65,15 @@ MATRIZ = [
     e2e("MP-14", "invalido", "Pregunta vacia (E-11)",
         HISTORICOS["E-11"], ["RF-01", "CA-02"]),
 ]
+
+# Hallazgo real de la primera corrida: no cambia el oraculo original.
+next(e for e in MATRIZ if e["id"] == "MP-12")["hallazgo"] = {
+    "clasificacion": "defecto",
+    "decision": "Correccion candidata NFC en recuperacion offline; conserva acentos y expectativa original. RED confirmado en 9be6d1e; validar GREEN.",
+}
+
+# Ampliacion de contrato para comprobar el mutante de recorte de espacios.
+# La corrida de 14 escenarios se conserva como subconjunto para el control.
+MATRIZ_INICIAL = deepcopy(MATRIZ)
+MATRIZ.append(error("MP-15", "invalido", "Pregunta solo espacios (I-03)",
+                     CONTRATOS["I-03"], ["RF-01", "CA-02"]))
