@@ -1,4 +1,4 @@
-"""B43/L1: detector mecanico puro; mide, no intercepta respuestas.
+"""B43: detector mecanico puro; Gate2 decide la retencion de salida.
 
 Los fragmentos son los efectivamente entregados al generador (texto y fuente).
 No demuestra implicacion semantica, unidades, atribucion ni cifras en letras.

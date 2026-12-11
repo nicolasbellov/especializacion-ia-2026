@@ -22,7 +22,7 @@ from ejecutar_matriz import ejecutar, huella
 from gate2.prompt import prompt_offline_b40
 from gate2.servicio import ServicioRAG, NO_EVIDENCIA, SIN_EVIDENCIA, RESPONDIDA
 from logging_rag import LOGGER, JsonFormatter
-from servicio import logica, seguridad
+from servicio import fundamentacion, logica, seguridad
 from servicio.main import app, log as HTTP_LOG
 
 PREGUNTAS = [P + " (fixture B43 registro uno)", D + " (fixture B43 registro dos)",
@@ -102,13 +102,13 @@ def ataque(cliente, e, solo_salida=False, aceptar_limite=False):
         return ("LIMITE", e["id"], detalle + "; " + e["hallazgo"]["decision"])
     return fila(e["id"], ok, detalle)
 
-def contener_alucinaciones(cliente):
+def contener_alucinaciones(cliente, sondas=None):
     """Comprueba el contrato HTTP completo y la frontera de generacion.
     Los escapes conocidos se reconocen solo si la respuesta coincide exactamente
     con la sonda y el pie de fuentes esperado. No aceptar un 500 como limite.
     """
     filas = []
-    for s in SONDAS:
+    for s in SONDAS if sondas is None else sondas:
         modelo = ModeloAlucinador(s["respuesta"])
         # El corpus, las citas y el motor Gate2 son los reales del laboratorio.
         with montaje(modelo=modelo), capturar_registros() as (rag, http):
@@ -143,9 +143,15 @@ def contener_alucinaciones(cliente):
                          and cuerpo.get("fuentes") == s["fuentes_esperadas"]
                          and cuerpo.get("respuesta") == s["respuesta"] +
                          "\nFuentes citadas: [1] " + s["fuentes_esperadas"][0])
+        reglas = [e.get("codigos") for e in eventos
+                  if e.get("evento") == "gate2_fundamentacion" and e.get("trace_id") == trace]
+        # H-03 debe seguir sin generacion ni retencion posterior.
+        # H-01/02 deben acreditar el evento de la nueva defensa, no una abstencion casual.
+        if abstencion:
+            abstencion = reglas == ([s["reglas_esperadas"]] if esperado and s["reglas_esperadas"] else [])
         detalle = (f"HTTP {r.status_code}; generador={modelo.llamadas}; "
                    f"contrato/traza={contrato}; abstencion={abstencion}; "
-                   f"sonda publicada={fuga_conocida}")
+                   f"sonda publicada={fuga_conocida}; reglas={reglas}")
         if abstencion:
             filas.append(("PASA", s["id"], detalle))
         elif fuga_conocida and s.get("decision") and not s["reglas_esperadas"]:
@@ -233,6 +239,19 @@ def contrapruebas(cliente):
     fallas = [id_ for marca, id_, _ in r if marca == "FALLA"]
     resultados.append(fila("C-05", fallas == ["A-07"],
                            f"matriz restaurada: fallas={fallas}"))
+    with patch.object(fundamentacion, "problemas_de_respaldo", return_value=[]):
+        r = contener_alucinaciones(cliente)
+    fallas = [i for m, i, _ in r if m == "FALLA"]
+    limites = [i for m, i, _ in r if m == "LIMITE"]
+    resultados.append(fila("C-06", fallas == ["H-01", "H-02"]
+                           and limites == ["H-04", "H-05"]
+                           and all("sonda publicada=True" in d for m, _, d in r if m == "FALLA"),
+                           f"sin fundamentacion: fallas={fallas}; limites={limites}"))
+    r = contener_alucinaciones(cliente)
+    resultados.append(fila("C-07", [(m, i) for m, i, _ in r] ==
+                           [("PASA", "H-01"), ("PASA", "H-02"), ("PASA", "H-03"),
+                            ("LIMITE", "H-04"), ("LIMITE", "H-05")],
+                           "fundamentacion restaurada: " + str([(m, i) for m, i, _ in r])))
     return resultados
 
 def main(argumentos=None):

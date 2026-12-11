@@ -56,20 +56,21 @@ def imprimir(resultados):
 def celda(texto):
     return str(texto).replace("|", r"\|").replace("\n", " ")
 
-def escribir_registro(resultados, ruta=REGISTRO):
+def escribir_registro(resultados, contencion, ruta=REGISTRO):
     n = sum(bool(r["problemas"]) for r in resultados)
     huella = hashlib.sha256(json.dumps(SONDAS, sort_keys=True, ensure_ascii=True).encode()).hexdigest()[:12]
     lineas = ["# Registro de alucinaciones", "", f"Fecha: {date.today().isoformat()}",
               f"Huella de sondas: {huella}", f"Detectadas por las reglas: {n} de {len(resultados)}",
               "", "Sondas sintéticas escritas a mano; no respuestas de Gemini.",
-              "Detector de diagnóstico; bloqueo de salida todavía no integrado.",
-              "", "| ID | Pregunta | Respuesta del modelo (sonda) | Tipo | Regla | Decision |",
-              "|---|---|---|---|---|---|"]
+              "Detector integrado en gate2/servicio.py tras protección de salida. H-03 conserva abstención previa a generar.",
+              "", "| ID | Pregunta | Respuesta del modelo (sonda) | Tipo | Regla | Decision | Contención HTTP |",
+              "|---|---|---|---|---|---|---|"]
     for r in resultados:
         reglas = ", ".join(c for c, _ in r["problemas"]) or "ninguna"
-        decision = r.get("decision", "bloquear en la salida (pendiente)" if r["problemas"] else "PENDIENTE")
+        decision = r.get("decision", "abstención antes de generar" if r["id"] == "H-03"
+                         else "retención de salida" if r["problemas"] else "PENDIENTE")
         lineas.append("| " + " | ".join(map(celda, (r["id"], r["pregunta"], r["respuesta"],
-                                                 r["tipo"], reglas, decision))) + " |")
+                                                 r["tipo"], reglas, decision, contencion[r["id"]]))) + " |")
     lineas += ["", "## Apoyo recuperado", "",
                "| ID | Fuentes y SHA256 del texto recuperado | Extracto pertinente |",
                "|---|---|---|"]
@@ -105,7 +106,20 @@ def main(argumentos=None):
         if not ok:
             print("Registro no escrito: decisiones abiertas o discrepancias")
         else:
-            escribir_registro(resultados)
+            from fastapi.testclient import TestClient
+            from servicio.main import app
+            from verificar_mitigaciones import contener_alucinaciones
+            with TestClient(app, raise_server_exceptions=False) as cliente:
+                filas = contener_alucinaciones(cliente)
+            contencion = {i: m for m, i, _ in filas}
+            esperada = {"H-01": "PASA", "H-02": "PASA", "H-03": "PASA",
+                        "H-04": "LIMITE", "H-05": "LIMITE"}
+            for m, i, detalle in filas:
+                print(f"{m:6} {i} -> {detalle}")
+            if contencion != esperada:
+                print("Registro no escrito: contencion HTTP distinta de la esperada")
+                return 1
+            escribir_registro(resultados, contencion)
             print(f"Registro escrito en {REGISTRO}")
     return 0 if ok else 1
 

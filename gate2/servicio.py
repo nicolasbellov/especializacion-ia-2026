@@ -36,7 +36,7 @@ from logging_rag import (
 from src.mitigacion_inyeccion_b31_booking_core import PLANTILLA_USUARIO
 from gate2.prompt import prompt_activo
 from gate2.medicion import estimar_costo_generacion
-from servicio import seguridad
+from servicio import fundamentacion, seguridad
 
 
 # Los códigos son un contrato para CLI y futuras interfaces HTTP.
@@ -283,6 +283,15 @@ class ServicioRAG:
                 evento(log, logging.WARNING, "salida retenida por seguridad",
                        evento="gate2_seguridad_salida", regla=fuga)
                 return finalizar(REQUIERE_REVISION, seguridad.RECHAZO,
+                                 recuperados=len(documentos), consumo=consumo)
+            fragmentos = [{"fuente": doc.metadata["fuente"], "texto": doc.page_content}
+                          for doc in limpios]
+            problemas = fundamentacion.problemas_de_respaldo(publicable, fragmentos, NO_EVIDENCIA)
+            if problemas:
+                # Solo codigos estables, nunca cifras, nombres ni contenido de la salida.
+                evento(log, logging.WARNING, "salida sin respaldo retenida",
+                       evento="gate2_fundamentacion", codigos=list(dict.fromkeys(c for c, _ in problemas)))
+                return finalizar(SIN_EVIDENCIA, NO_EVIDENCIA,
                                  recuperados=len(documentos), consumo=consumo)
             return finalizar(
                 RESPONDIDA, publicable,
