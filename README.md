@@ -93,13 +93,7 @@ curl http://127.0.0.1:8000/salud
 
 En Windows PowerShell usa curl.exe en lugar de curl. Espera HTTP 200 y los campos estado ok, modelo_activo simulado, entorno desarrollo y modelo sin clave. Sin clave es normal en offline; salud no certifica conexión con Gemini.
 
-Prueba la consulta documental en Swagger o ejecuta desde raíz con el entorno de desarrollo:
-
-~~~bash
-python -m pytest tests/parciales/test_readme.py -q
-~~~
-
-Para una comprobación HTTP manual, abre Swagger, POST /consulta, y usa el cuerpo:
+Para comprobar una consulta documental por HTTP, abre Swagger en http://127.0.0.1:8000/docs, selecciona POST /consulta, pulsa Try it out y usa el cuerpo:
 
 ~~~json
 {"pregunta":"¿Qué verificaciones y confirmación se requieren para modificar una cita?"}
