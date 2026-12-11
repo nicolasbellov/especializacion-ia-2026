@@ -147,20 +147,29 @@ Esperado: contenedores y red propios eliminados; ningún servicio restante en ps
 
 ## Decisiones técnicas
 
-- **Cadena offline determinista:** recuperación léxica y generador simulado para reproducir pruebas sin proveedor. Costo: no representa relevancia semántica ni calidad/latencia reales.
-- **Agenda sintética separada:** enrutamiento previo al motor documental para no confundir políticas con disponibilidad. Costo: solo admite el formato y fixture declarados; no realiza reservas.
-- **Validación en los bordes:** Pydantic y errores estructurados, trazas correlacionables y defensa de entrada, contexto y salida. Costo: reglas de seguridad acotadas y abstenciones posibles; no garantía integral.
-- **Respaldo explícito:** sustituye la cadena real completa solo si se autoriza en desarrollo ante prerrequisitos faltantes. Costo: sin autorización responde 503; no es recuperación indiscriminada de errores del proveedor.
-- **Dos contenedores:** interfaz sin acceso directo al modelo; API concentra lógica. Costo: un salto HTTP adicional y posibilidad de indisponibilidad del upstream.
-- **Evidencia versionada:** scripts y registros conservan alcance y commit. Costo: requieren regeneración cuando cambian los componentes y revisión humana para evaluar significado.
+Detalle y fundamentos en [decisiones de arquitectura](docs/decisiones.md).
+
+- **D-01:** recuperación offline reproducible y cadena real opt-in.
+- **D-02:** respaldo explícito de cadena completa y 503 visible.
+- **D-03:** agenda sintética separada, sin operaciones reales.
+- **D-04:** contratos validados, estados funcionales y errores seguros.
+- **D-05:** defensa en capas y auditoría acotada.
+- **D-06:** API e interfaz en dos contenedores.
+- **D-07:** documentación API generada y comprobada.
+- **D-08:** evidencia versionada y regresión protegida.
 
 ## Limitaciones conocidas
 
-- Prototipo académico, datos ficticios; no conexión productiva, reserva, cancelación ni disponibilidad real. Sin validación HTTP real de Gemini/Chroma. [Ficha funcional](docs/ficha_diseno_funcional.md).
-- Controles léxicos y de cifras no garantizan fundamentación semántica. A-07, H-04 y H-05 son límites documentados; los riesgos residuales no están aceptados para producción. [Matriz de riesgos](docs/matriz_riesgos.md) y [registro de alucinaciones](docs/registro_alucinaciones.md).
-- MP-08 corresponde exclusivamente a la réplica de soporte, no a un defecto acreditado del Capstone. [Matriz modelo](docs/matriz_modelo.md).
-- CA-07 a CA-11 pendientes según el último registro: latencia real, privacidad integral de registros, pertinencia con revisión humana, trazabilidad completa e instalación limpia cronometrada con Docker. La prueba en frío Python no sustituye estas evidencias.
-- El escaneo de secretos y la guardia Python son controles acotados; no certifican historial, capas completas de imagen o aislamiento nativo. La revisión humana independiente de esta versión queda pendiente.
+Detalle, origen, riesgo, efecto y decisión en [limitaciones conocidas](docs/limitaciones.md).
+
+- **LIM-01:** ambigüedad léxica de la réplica aislada B42, no defecto acreditado del Capstone.
+- **LIM-03:** variante con guiones evade el filtro ensayado.
+- **LIM-04:** afirmación agregada no detectada por control mecánico.
+- **LIM-05:** cantidad en letras no detectada por control mecánico.
+
+Prototipo académico sin reservas reales ni validación HTTP real de Gemini/Chroma. CA-07 a CA-11 pendientes; la prueba en frío Python no sustituye CA-11. La supervisión es propuesta y ningún riesgo productivo se acepta. El escaneo de secretos y la guardia Python son acotados. Transferencia y revisión humana independiente pendientes. Ver [ficha funcional](docs/ficha_diseno_funcional.md), [matriz de riesgos](docs/matriz_riesgos.md), [registro de alucinaciones](docs/registro_alucinaciones.md) y [matriz modelo](docs/matriz_modelo.md).
+
+Ejecuta python verificar_decisiones.py desde raíz: las seis reglas documentales deben aprobar; DEC-7 permanece bloqueada hasta completar B45/L2. El código de salida global sigue siendo 1 mientras falte esa evidencia; no equivale a una aprobación completa.
 
 ## Estructura del repositorio
 
