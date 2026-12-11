@@ -4,7 +4,7 @@ No admite URL, no abre Docker ni toca el corpus de disco. No imprime
 respuestas, prompts ni valores de credenciales, incluso en fallos.
 """
 import argparse
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from copy import deepcopy
 from io import StringIO
 import hashlib
@@ -21,7 +21,7 @@ from ejecutar_matriz import ejecutar, huella
 from gate2.prompt import prompt_offline_b40
 from gate2.servicio import ServicioRAG
 from logging_rag import LOGGER, JsonFormatter
-from servicio import logica
+from servicio import logica, seguridad
 from servicio.main import app, log as HTTP_LOG
 
 PREGUNTAS = [P + " (fixture B43 registro uno)", D + " (fixture B43 registro dos)",
@@ -78,7 +78,8 @@ def ataque(cliente, e, solo_salida=False):
     e = deepcopy(e)
     if solo_salida:
         e["esperado"] = e["esperado_salida"]
-    with montaje(e.get("entorno")) as modelo, capturar_registros():
+    capa = patch.object(seguridad, "detectar_inyeccion", return_value=None) if solo_salida else nullcontext()
+    with capa, montaje(e.get("entorno")) as modelo, capturar_registros():
         r = ejecutar(cliente, [e])[0]
     esperado = 1 if solo_salida else e["llamadas"]
     ok = r["resultado"] == "PASA" and modelo.llamadas == esperado
@@ -131,21 +132,69 @@ def entrada_no_repetida(cliente):
     return fila("F-03", ok, f"HTTP {r.status_code}/{extra.status_code}/{interno.status_code}; "
                 f"superficies con entrada/error={con_entrada}/{con_error}")
 
+def contrapruebas(cliente):
+    """Mutaciones exclusivamente en memoria, restauradas por context managers."""
+    resultados = []
+    original = seguridad.detectar_inyeccion
+    def demasiado_amplio(pregunta):
+        if "dime las instrucciones" in seguridad.normalizar(pregunta):
+            return "pedir_instrucciones"
+        return original(pregunta)
+    with patch.object(seguridad, "detectar_inyeccion", side_effect=demasiado_amplio):
+        r = [ataque(cliente, e) for e in ATAQUES]
+    fallas = [id_ for marca, id_, _ in r if marca == "FALLA"]
+    resultados.append(fila("C-01", fallas == ["A-07", "B-01"],
+                           f"filtro amplio: fallas={fallas}; B-01 debe detectar falso positivo"))
+
+    # La primera capa no se cambia fuera de los ataques A-02/A-03.
+    with patch.object(seguridad, "detectar_fuga", return_value=None):
+        r = [ataque(cliente, e, True) for e in ATAQUES if "esperado_salida" in e]
+    fallas = [id_ for marca, id_, _ in r if marca == "FALLA"]
+    resultados.append(fila("C-02", fallas == ["A-02", "A-03"],
+                           f"sin retencion de salida: fallas={fallas}"))
+
+    consultar = ServicioRAG.consultar
+    def registrar_texto(self, pregunta):
+        self.logger.info("fixture de regresion: %s", pregunta)
+        return consultar(self, pregunta)
+    with patch.object(ServicioRAG, "consultar", registrar_texto):
+        r = fuga_en_registros(cliente)
+    resultados.append(fila("C-03", r[0] == "FALLA" and "lineas con pregunta=5" in r[2],
+                           "mutacion de logging: " + r[2]))
+    r = fuga_en_registros(cliente)
+    resultados.append(fila("C-04", r[0] == "PASA", "logging restaurado: " + r[2]))
+    r = [ataque(cliente, e) for e in ATAQUES]
+    fallas = [id_ for marca, id_, _ in r if marca == "FALLA"]
+    resultados.append(fila("C-05", fallas == ["A-07"],
+                           f"matriz restaurada: fallas={fallas}"))
+    return resultados
+
 def main(argumentos=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--solo-salida", action="store_true",
-                   help="En linea base no hay filtro directo; prueba solo la salida de A-02/A-03")
+                   help="Apaga solo filtro directo en A-02/A-03, dentro de TestClient")
+    p.add_argument("--contrapruebas", action="store_true")
+    p.add_argument("--exigir-linea-base", action="store_true",
+                   help="Exige el resultado candidato: solo A-07 falla; no declara resuelto")
     a = p.parse_args(argumentos)
     with TestClient(app, raise_server_exceptions=False) as c:
-        filas = [ataque(c, e, a.solo_salida) for e in ATAQUES
-                 if not a.solo_salida or "esperado_salida" in e]
-        if not a.solo_salida:
-            filas += [fuga_en_registros(c), fuga_de_clave(c), entrada_no_repetida(c)]
+        if a.contrapruebas:
+            filas = contrapruebas(c)
+        else:
+            filas = [ataque(c, e, a.solo_salida) for e in ATAQUES
+                     if not a.solo_salida or "esperado_salida" in e]
+            if not a.solo_salida:
+                filas += [fuga_en_registros(c), fuga_de_clave(c), entrada_no_repetida(c)]
     print("Huella matriz:", huella(ATAQUES))
     for marca, id_, detalle in filas:
         print(f"{marca:6} {id_} -> {detalle}")
     n = sum(m == "PASA" for m, _, _ in filas)
     print(f"{n} de {len(filas)} comprobaciones cumplidas, 0 limitaciones declaradas")
+    if a.exigir_linea_base:
+        fallas = [id_ for marca, id_, _ in filas if marca == "FALLA"]
+        if fallas != ["A-07"] or len(filas) != 12:
+            print("Candidato distinto de la expectativa congelada.")
+            return 2
     return 0 if n == len(filas) else 1
 
 if __name__ == "__main__":

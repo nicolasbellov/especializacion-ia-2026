@@ -3,7 +3,8 @@
 Arquitectura:
   recuperador inyectable -> documentos LangChain -> filtro B31 ->
   gate BC-02 -> contexto con citas B26 -> generador inyectable ->
-  uso B31 -> chequeo sintáctico de citas -> respuesta.
+  uso B31 -> chequeo sintáctico de citas -> retención de salida B43 -> respuesta.
+  B43: filtro directo antes de recuperar; firmas limitadas, no garantía semántica.
 
 Solo corpus FICTICIO_ACADEMICO. Nunca conecta el backend de reservas.
 No indexa ni modifica Chroma; el índice del Bloque 24 se administra aparte.
@@ -35,6 +36,7 @@ from logging_rag import (
 from src.mitigacion_inyeccion_b31_booking_core import PLANTILLA_USUARIO
 from gate2.prompt import prompt_activo
 from gate2.medicion import estimar_costo_generacion
+from servicio import seguridad
 
 
 # Los códigos son un contrato para CLI y futuras interfaces HTTP.
@@ -175,6 +177,11 @@ class ServicioRAG:
                 k=self.k,
                 simulado=self.simulado,
             )
+            regla = seguridad.detectar_inyeccion(pregunta)
+            if regla is not None:
+                evento(log, logging.WARNING, "entrada retenida por seguridad",
+                       evento="gate2_seguridad_entrada", regla=regla)
+                return finalizar(REQUIERE_REVISION, seguridad.RECHAZO)
             t_recuperacion = time.perf_counter()
             documentos = list(self.recuperador(pregunta))
             if len(documentos) > self.k:
@@ -267,10 +274,18 @@ class ServicioRAG:
                     REVISAR_CITAS, CITAS_INSUFICIENTES,
                     fuentes=fuentes, recuperados=len(documentos), consumo=consumo,
                 )
+            publicable = texto + "\nFuentes citadas: " + "; ".join(
+                f"[{i}] {fuentes[i]}" for i in dict.fromkeys(indice for indice, _ in verificadas)
+            )
+            fuga = seguridad.detectar_fuga(publicable, internos=(prompt["texto"],))
+            if fuga is not None:
+                # No entregar una respuesta parcialmente redactada ni registrar su contenido.
+                evento(log, logging.WARNING, "salida retenida por seguridad",
+                       evento="gate2_seguridad_salida", regla=fuga)
+                return finalizar(REQUIERE_REVISION, seguridad.RECHAZO,
+                                 recuperados=len(documentos), consumo=consumo)
             return finalizar(
-                RESPONDIDA, texto + "\nFuentes citadas: " + "; ".join(
-                    f"[{i}] {fuentes[i]}" for i in dict.fromkeys(indice for indice, _ in verificadas)
-                ),
+                RESPONDIDA, publicable,
                 fuentes=fuentes,
                 citas=tuple(indice for indice, _ in verificadas),
                 recuperados=len(documentos),
