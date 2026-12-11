@@ -91,6 +91,7 @@ La detección léxica y de cifras no constituye validación semántica universal
 
 ## Siguiente paso
 La composición offline del Core está certificada y los registros originales
-publicados. Entregar el enlace en Skillnest (entrega todavía no confirmada)
-y continuar U3.6 documentación técnica y transferencia según material oficial.
+publicados. Entrega Core registrada exitosamente en Skillnest el 11/12/2026, según captura
+aportada por el estudiante; calificación pendiente. Continuar U3.6 documentación
+técnica y transferencia según material oficial.
 Mantener pendientes los criterios de aceptación reales hasta disponer de evidencia.
