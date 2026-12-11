@@ -66,28 +66,30 @@ Gemini real y recuperación vectorial Chroma: no ejecutados en esta cadena HTTP.
 | C-02 | control | 200 | pasa |
 <!-- AUTO:FIN -->
 ## Qué se observó
-La ejecución offline de B42/L3 conserva los quince escenarios de entrega, con
-CA-12 adicional aprobado. La matriz propia pasó 15/15 también por HTTP local
-en Docker. Se corrigió la equivalencia Unicode NFC/NFD en el recuperador
-determinista; la regresión de abstención ante precio mixto se acreditó al nivel
-de componente. Las tres mutaciones seleccionadas fueron detectadas y los
-verificadores MAT, EJE y REG pasaron 6/6, 5/5 y 6/6 respectivamente.
-En la ejecución histórica B41/L2 se utilizó respaldo autorizado; sin ese permiso
-y sin prerrequisitos reales, las consultas válidas reciben HTTP 503 y las
-entradas inválidas conservan HTTP 422. La ejecución actual es offline deliberada,
-no respaldo. La recuperación sigue dependiendo de reglas léxicas y la agenda
-utiliza una gramática explícita y datos ficticios.
+B42 acreditó la matriz funcional de quince escenarios y la corrección Unicode
+NFC/NFD. B43 incorporó filtros directos, retención de divulgación y fundamentación
+mecánica en Gate 2. La ejecución de laboratorio del Core obtuvo 14 PASA, 3 LIMITE
+y 0 FALLA en 17 comprobaciones; defensa independiente 2/2, contrapruebas 7/7,
+matriz funcional en memoria 15/15 y RIE 6/6 con 25 referencias y seis
+contrapruebas. A-07, H-04 y H-05 siguen siendo escapes conocidos; MP-08
+pertenece a la réplica aislada B42. Supervisión y valoraciones residuales
+son propuestas académicas, no evidencia de operación periódica ni aceptación
+productiva. El modo respaldo autorizado se ensayó históricamente en B41;
+el objetivo de esta ejecución es offline deliberado. La zona automática
+identifica exclusivamente la corrida HTTP, las imágenes y la suite realmente
+medidas; se regenerará al certificar el runtime del Core.
 
 ## Qué no se probó
 Gemini real y recuperación vectorial Chroma por HTTP no se ejecutaron.
-Los tres contratos reales permanecen omitidos deliberadamente. Esta ejecución
-no acredita CA-07 a CA-11, relevancia semántica vectorial, concurrencia real,
-auditoría integral de privacidad y trazas, instalación limpia cronometrada ni
-conexión a sistemas productivos. La auditoría Python no equivale a aislamiento
-nativo de red. El cotejo de archivos de imagen no certifica todas sus capas.
+Los tres contratos reales permanecen omitidos deliberadamente. No se acredita
+CA-07 a CA-11, relevancia semántica vectorial, concurrencia real, auditoría
+integral de privacidad y trazas, instalación limpia cronometrada ni conexión
+a sistemas productivos. La auditoría Python no equivale a aislamiento nativo
+de red. El cotejo de archivos de imagen no certifica todas sus capas.
+La detección léxica y de cifras no constituye validación semántica universal.
 
 ## Siguiente paso
-B43/L1: detectar y documentar alucinaciones sobre la solución académica;
-continuar con las mitigaciones y la matriz de riesgos de U3.5 según el material
-oficial. Mantener pendientes los criterios de aceptación reales y la entrega
-institucional hasta disponer de evidencia.
+Certificar la composición offline del Core y publicar los registros originales
+generados. Tras confirmar evidencia y entrega, continuar U3.6 documentación
+técnica y transferencia según el material oficial. Mantener pendientes los
+criterios de aceptación reales hasta disponer de evidencia.
