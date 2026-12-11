@@ -49,7 +49,7 @@ class TestAuditoria(unittest.TestCase):
 
     def test_matriz_seis_filas_fieles(self):
         datos = json.loads((ROOT / "data/matriz_riesgos_gate2.json").read_text(encoding="utf-8"))
-        texto = (ROOT / "docs/matriz_riesgos.md").read_text(encoding="utf-8")
+        texto = (ROOT / "docs/matriz_riesgos_gate2_historica.md").read_text(encoding="utf-8")
         filas = [line.split("|")[1:-1] for line in texto.splitlines() if line.startswith("| BC-")]
         self.assertEqual(len(filas), len(datos["riesgos"]))
         for fila, riesgo in zip(filas, datos["riesgos"]):
