@@ -1,4 +1,85 @@
-# Booking Core AI — Especialización IA 2026
+# Booking Core AI
+
+**Asistente inteligente para consultas y políticas de una barbería ficticia**
+
+Especialización en Inteligencia Artificial 2026 · Skillnest / Accenture / CChIA  
+Autor: Nicolás Bello · Módulo 3 — Integración profesional
+
+**Python · FastAPI · LangChain · RAG · Docker Compose · Gemini / ChromaDB (cadena real opt-in)**
+
+[Instalación](#instalación-para-desarrollo) · [Arranque](#cómo-arrancar) · [Uso de la API](docs/api.md) · [Diseño funcional](docs/ficha_diseno_funcional.md) · [Evidencia U3.6](docs/cierre_u36_transferencia_automatizada.md)
+
+---
+
+## Panorama del proyecto
+
+Booking Core AI explora cómo reducir la atención repetitiva y mejorar la consistencia de las respuestas sobre políticas de una barbería. El MVP académico integra una API, recuperación documental, una interfaz web y una agenda sintética. Responde con evidencia cuando la encuentra y se abstiene cuando no dispone de ella. No ejecuta reservas ni cancelaciones reales.
+
+| Capacidades del laboratorio | Alcance |
+| --- | --- |
+| Consulta documental | Respuesta con fuente y traza; extracto reproducible en modo offline |
+| Agenda | Disponibilidad ficticia de solo lectura |
+| Seguridad | Validación de entradas, abstención, errores controlados y auditoría acotada |
+| Integración | FastAPI, Swagger y una interfaz web; empaquetado con Docker Compose |
+
+### Resultados de validación
+
+| **686** | **92** | **8/8** | **6/7** |
+| :---: | :---: | :---: | :---: |
+| Tests aprobados | Subtests aprobados | Reglas README | Reglas DEC |
+
+Certificación histórica del 11/12/2026: 3 omisiones deliberadas, 6/6 reglas RIE, 6/6 contrapruebas DEC, sin fallos ni errores. Versión evaluada: [232c8deb](https://github.com/nicolasbellov/especializacion-ia-2026/tree/232c8deb35d31899d32247dc7f0154acd6d7cbe2). Estas cifras corresponden a esa ejecución, no a una nueva corrida de este README.
+
+**Portabilidad:** el 13/12/2026 se instaló el proyecto en otro equipo Windows con Python 3.12.10. Primera respuesta de salud HTTP 200 en 6 min 08 s desde la clonación (18 min 08 s desde el diagnóstico); reinicio comprobado en 7,3 s. Se conservaron 45 archivos de evidencia y se registraron 23 observaciones. [Informe de cierre](docs/cierre_u36_transferencia_automatizada.md).
+
+> **Estado académico:** transferencia automatizada acreditada como evidencia complementaria. La evaluación humana independiente no se realizó; DEC-7 y los criterios CA-07 a CA-11 permanecen pendientes. No se afirma certificación productiva ni aprobación completa de U3.6.
+
+## Arquitectura de la solución
+
+~~~mermaid
+flowchart TD
+    U["Usuario"] --> W["Interfaz web · proxy"]
+    U --> S["Swagger / cliente HTTP"]
+    W --> A["FastAPI · contratos y auditoría"]
+    S --> A
+    A --> L["Lógica del servicio"]
+    L --> M["Selección de cadena"]
+    M --> Q{"Tipo de consulta"}
+    Q -->|Agenda explícita| AG["Agenda sintética · solo lectura"]
+    Q -->|Documental| R["Orquestación RAG"]
+    R -->|Offline / respaldo autorizado| O["Recuperación léxica y extracto simulado"]
+    O --> C["Corpus ficticio"]
+    R -.->|Real opt-in| V["ChromaDB · recuperación"]
+    V -.-> G["Gemini · generación"]
+    O --> F["Validación de respuesta y citas"]
+    G -.-> F
+    AG --> Z["Respuesta JSON"]
+    F --> Z
+    classDef offline fill:#e6f4ea,stroke:#287a4b,color:#173b2a
+    classDef optin fill:#fff3df,stroke:#a96b16,color:#5b370a,stroke-dasharray: 5 4
+    class O,C,AG offline
+    class V,G optin
+~~~
+
+El flujo verde representa componentes deterministas del laboratorio. Las líneas discontinuas muestran la cadena real opcional, cuya integración HTTP de extremo a extremo aún no está acreditada. La selección de cadena puede rechazar la consulta con HTTP 503 si el modo real no cumple sus prerrequisitos y no se autoriza respaldo. La auditoría correlaciona las respuestas válidas mediante su identificador de traza; no garantiza trazabilidad de todos los errores.
+
+## Mapa de evidencias
+
+| Documento | Qué encontrarás |
+| --- | --- |
+| [Ficha de diseño funcional](docs/ficha_diseno_funcional.md) | Problema, alcance, requerimientos y criterios de aceptación |
+| [Referencia de la API](docs/api.md) | Contratos y ejemplos HTTP generados y comprobados |
+| [Decisiones de arquitectura](docs/decisiones.md) | Alternativas y costos técnicos |
+| [Matriz funcional](docs/matriz_pruebas.md) | Casos y cobertura |
+| [Registro de ejecución](docs/registro_ejecucion.md) | Resultados históricos |
+| [Matriz de riesgos](docs/matriz_riesgos.md) | Seguridad, mitigaciones y riesgos residuales |
+| [Limitaciones conocidas](docs/limitaciones.md) | Inventario formal de límites |
+| [Cierre y transferencia externa](docs/cierre_u36_transferencia_automatizada.md) | Instalación independiente automatizada, hallazgos y alcance pendiente |
+| [Checkpoint académico](docs/U3_CHECKPOINT.md) | Evolución del Módulo 3 y trazabilidad |
+
+---
+
+## Manual de instalación y operación
 
 Asistente académico para consultas sobre políticas de una barbería ficticia, con fuentes documentales y abstención cuando no hay evidencia.
 Expone FastAPI (0.4.0) y una interfaz web; permite consultar una agenda sintética de solo lectura, sin reservar, cancelar ni consultar datos reales.
@@ -167,7 +248,7 @@ Detalle, origen, riesgo, efecto y decisión en [limitaciones conocidas](docs/lim
 - **LIM-04:** afirmación agregada no detectada por control mecánico.
 - **LIM-05:** cantidad en letras no detectada por control mecánico.
 
-Prototipo académico sin reservas reales ni validación HTTP real de Gemini/Chroma. CA-07 a CA-11 pendientes; la prueba en frío Python no sustituye CA-11. La supervisión es propuesta y ningún riesgo productivo se acepta. El escaneo de secretos y la guardia Python son acotados. Transferencia y revisión humana independiente pendientes. Ver [ficha funcional](docs/ficha_diseno_funcional.md), [matriz de riesgos](docs/matriz_riesgos.md), [registro de alucinaciones](docs/registro_alucinaciones.md) y [matriz modelo](docs/matriz_modelo.md).
+Prototipo académico sin reservas reales ni validación HTTP real de Gemini/Chroma. CA-07 a CA-11 pendientes; la prueba en frío Python no sustituye CA-11. La supervisión es propuesta y ningún riesgo productivo se acepta. El escaneo de secretos y la guardia Python son acotados. Transferencia automatizada externa realizada; evaluación humana independiente pendiente. La recuperación offline de políticas de cancelación y la claridad del mensaje de abstención son mejoras pendientes registradas en el [cierre de U3.6](docs/cierre_u36_transferencia_automatizada.md). Ver [ficha funcional](docs/ficha_diseno_funcional.md), [matriz de riesgos](docs/matriz_riesgos.md), [registro de alucinaciones](docs/registro_alucinaciones.md) y [matriz modelo](docs/matriz_modelo.md).
 
 Ejecuta python verificar_decisiones.py desde raíz: las seis reglas documentales deben aprobar; DEC-7 permanece bloqueada hasta completar B45/L2. El código de salida global sigue siendo 1 mientras falte esa evidencia; no equivale a una aprobación completa.
 
