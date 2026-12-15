@@ -14,7 +14,14 @@ import zipfile
 from probar_en_frio import entorno_limpio
 
 RAIZ = Path(__file__).resolve().parent
-BASE = "cdd12f0ad8573cd3cf6f587beae1211a9aa73eba"
+# Trazabilidad de la base. El generador y los ejemplos siguen fijados a la
+# certificación original; solo avanza la instantánea del servicio documentado.
+# - BASE_ORIGINAL: B45/L1 (11/12/2026), contrapruebas 3/3 con docs/api.md de 13480 bytes.
+# - BASE: DOC-2 (15/12/2026) describe Salud.entorno; docs/api.md regenerado, 13614 bytes.
+# Si cambia el contrato del servicio, mover BASE al commit que lo introduce.
+BASE_ORIGINAL = "cdd12f0ad8573cd3cf6f587beae1211a9aa73eba"
+BASE = "b473f968381abe42a3a4de104dd1f696e0caa31d"
+IMPLEMENTACION = ("generar_api_md.py", "ejemplos_api.py")
 DOC = Path("docs/api.md")
 DESFASE = "docs/api.md esta desactualizado"
 ACTUAL = "docs/api.md esta al dia con el servicio"
@@ -63,9 +70,17 @@ def main():
             z.extractall(origen)
         exigir(not any((origen / n).exists() for n in (".env", "vectorstore", ".venv")),
                "La copia contiene datos locales")
-        for n in ("generar_api_md.py", "ejemplos_api.py"):
+        historica = base / "historica"
+        historica.mkdir()
+        git("archive", "--format=zip", "-o", str(archivo), BASE_ORIGINAL, "--", *IMPLEMENTACION)
+        with zipfile.ZipFile(archivo) as z:
+            z.extractall(historica)
+        for n in IMPLEMENTACION:
             exigir((origen / n).read_bytes() == (RAIZ / n).read_bytes(),
                    f"Implementacion diferente de la base: {n}")
+            exigir((historica / n).read_bytes() == (RAIZ / n).read_bytes(),
+                   f"Implementacion diferente de la certificacion original: {n}")
+        print(f"Base de servicio {BASE}; implementacion identica a la original {BASE_ORIGINAL}", flush=True)
         (origen / DOC).write_bytes(original)
         ejecutar(origen, env, ["--comprobar"], 0, ACTUAL)
 
