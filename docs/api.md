@@ -480,7 +480,7 @@ No admite propiedades adicionales.
 |---|---|---|---|---|
 | `estado` | string | sí | valor: "ok" | Proceso HTTP disponible; no certifica conectividad con Gemini ni el indice. |
 | `modelo_activo` | string | sí | valores: "simulado", "real", "respaldo" | Cadena seleccionada por configuracion y prerrequisitos locales; no certifica Gemini. |
-| `entorno` | string | sí | valores: "desarrollo", "produccion" | — |
+| `entorno` | string | sí | valores: "desarrollo", "produccion" | Valor validado de la variable ENTORNO, desarrollo por omision; produccion es una opcion de configuracion, no una acreditacion productiva. |
 | `modelo` | string | sí | valores: "configurado", "sin clave" | Presencia de variable de entorno; no acredita validez ni conexion al modelo. |
 
 ## Interpretación de errores

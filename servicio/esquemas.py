@@ -41,7 +41,9 @@ class Salud(BaseModel):
     )
 
     modelo_activo: Literal["simulado", "real", "respaldo"] = Field(description="Cadena seleccionada por configuracion y prerrequisitos locales; no certifica Gemini.")
-    entorno: Literal["desarrollo", "produccion"]
+    entorno: Literal["desarrollo", "produccion"] = Field(
+        description="Valor validado de la variable ENTORNO, desarrollo por omision; produccion es una opcion de configuracion, no una acreditacion productiva."
+    )
     modelo: Literal["configurado", "sin clave"] = Field(
         description="Presencia de variable de entorno; no acredita validez ni conexion al modelo."
     )
