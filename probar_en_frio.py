@@ -7,6 +7,7 @@ import argparse
 import json
 import os
 from pathlib import Path
+import re
 import socket
 import subprocess
 import sys
@@ -15,7 +16,8 @@ import time
 import urllib.request
 from urllib.error import URLError
 
-from verificar_readme import bloques, cuerpo_de, comando_pruebas
+from contar_friccion import normal
+from verificar_readme import CERCA, SECCIONES, bloques, comando_pruebas
 from verificar_suite_global import GUARDIA
 
 RAIZ = Path(__file__).resolve().parent
@@ -30,8 +32,25 @@ INSTALACION = (
 ARRANQUE = "python -m uvicorn servicio.main:app --host 127.0.0.1 --port 8000 --no-access-log"
 
 
+def cuerpo_preciso(texto, clave):
+    """Cuerpo de la única sección cuyo título empieza por su nombre canónico.
+
+    Buscar la clave en cualquier parte del título devolvía la primera
+    coincidencia: «Manual de instalación y operación» ocultaba «Instalación
+    para desarrollo» y FRIO-2 fallaba con un README correcto. Aquí el título
+    debe comenzar por SECCIONES[clave]; sin sección, o con varias candidatas,
+    no se adivina y el paso falla.
+    """
+    canonico = re.escape(normal(SECCIONES[clave])) + r"(?!\w)"
+    mascara = CERCA.sub(lambda m: re.sub(r"[^\n]", " ", m.group()), texto)
+    titulos = list(re.finditer(r"(?m)^#{1,3} +(.+)$", mascara))
+    cuerpos = [texto[m.end():titulos[i+1].start() if i+1 < len(titulos) else len(texto)]
+               for i, m in enumerate(titulos) if re.match(canonico, normal(m.group(1)))]
+    return cuerpos[0] if len(cuerpos) == 1 else ""
+
+
 def lineas_de_codigo(texto, clave, contiene=None):
-    for bloque in bloques(cuerpo_de(texto, clave)):
+    for bloque in bloques(cuerpo_preciso(texto, clave)):
         if contiene is None or any(contiene in l for l in bloque):
             return bloque
     return []
