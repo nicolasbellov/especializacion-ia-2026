@@ -32,6 +32,8 @@ Certificación histórica del 11/12/2026: 3 omisiones deliberadas, 6/6 reglas RI
 
 **Portabilidad:** el 13/12/2026 se instaló el proyecto en otro equipo Windows con Python 3.12.10. Primera respuesta de salud HTTP 200 en 6 min 08 s desde la clonación (18 min 08 s desde el diagnóstico); reinicio comprobado en 7,3 s. Se conservaron 45 archivos de evidencia y se registraron 23 observaciones. [Informe de cierre](docs/cierre_u36_transferencia_automatizada.md).
 
+**Evidencia actual en macOS (15/12/2026):** en un Mac Apple Silicon (macOS 27.3 arm64, Python 3.12.16, Docker 29.5 sobre Colima) la suite protegida dio 806 pruebas aprobadas, 92 subtests y las mismas 3 omisiones deliberadas, sin intentos de red externa de Python; prueba en frío 5/5, reglas README 8/8, stack Docker 7/7 y 15 de 15 escenarios por la interfaz. Una instalación limpia con Docker desde un clon nuevo alcanzó la primera respuesta de salud HTTP 200 en 60,8 s. La autoevaluación automática del Gate 3 dio 96,8 de 100; no es una aprobación académica. Versión evaluada: [11d3f5c](https://github.com/nicolasbellov/especializacion-ia-2026/tree/11d3f5c43ac7586bb9008a1a3bf9fb2e82a076c5). Fue una ejecución automatizada, no una transferencia a otra persona. Las cifras de Windows de esta portada son históricas y se conservan sin cambios; el detalle de ambas plataformas está en el [checkpoint](docs/U3_CHECKPOINT.md).
+
 > **Estado académico:** transferencia automatizada acreditada como evidencia complementaria. La evaluación humana independiente no se realizó; DEC-7, CA-07 y CA-09 permanecen pendientes. CA-08, CA-10 y CA-11 solo se ejecutan en modo offline (U3.7) y su resultado consta en el [checkpoint](docs/U3_CHECKPOINT.md). El [informe del Gate 3](docs/gate3.md) es una autoevaluación automática, no una aprobación académica. No se afirma certificación productiva ni aprobación completa de U3.6.
 
 ## Arquitectura de la solución
@@ -77,6 +79,7 @@ El flujo verde representa componentes deterministas del laboratorio. Las líneas
 | [Guion de la defensa](docs/defensa.md) | Problema, arquitectura, riesgos, demo y cierre en ocho minutos |
 | [Respaldo de la demo](docs/demo_respaldo.md) | Respuestas reales del último ensayo, por si la demo falla en vivo |
 | [Informe del Gate 3](docs/gate3.md) | Autoevaluación automática con la rúbrica del curso; no es la aprobación académica |
+| [Insumos de la presentación](docs/presentacion_insumos.md) | Qué mostrar en cada diapositiva y de dónde sale cada dato |
 | [Cierre y transferencia externa](docs/cierre_u36_transferencia_automatizada.md) | Instalación independiente automatizada, hallazgos y alcance pendiente |
 | [Checkpoint académico](docs/U3_CHECKPOINT.md) | Evolución del Módulo 3 y trazabilidad |
 
@@ -94,7 +97,7 @@ La interfaz sirve GET / y GET /salud; POST /preguntar reenvía JSON a la API. Sw
 ## Requisitos
 
 - Git; Docker con Compose para el stack de dos servicios. Comprueba con git --version y docker compose version.
-- Python 3.11 (imagen) en ambos Dockerfile; Python 3.12.8 en el host Windows de referencia para pruebas e instalación sin Docker. Python 3.12 en el host es la versión recomendada; macOS/Linux son adaptaciones aún no acreditadas.
+- Python 3.11 (imagen) en ambos Dockerfile; Python 3.12.8 en el host Windows de referencia para pruebas e instalación sin Docker. Python 3.12 en el host es la versión recomendada. macOS en Apple Silicon con Python 3.12.16 y Docker sobre Colima quedó acreditado el 15/12/2026 por ejecución automatizada; Linux sigue siendo una adaptación aún no acreditada.
 - Acceso al índice de paquetes Python y, para Docker, a imágenes base y dependencias. No se necesita una clave de IA para el laboratorio.
 - Puertos 8000 (API) y 8080 (interfaz) libres. Antes de iniciar, comprobar procesos propios con Get-NetTCPConnection -LocalPort 8000,8080 en PowerShell, o lsof -nP -iTCP:8000 -iTCP:8080 en macOS/Linux. No detener servicios ajenos.
 
@@ -285,7 +288,7 @@ Ejecuta python verificar_decisiones.py desde raíz: las seis reglas documentales
 - `compose.yaml`, `Dockerfile`, `interfaz/Dockerfile`: empaquetado y composición.
 - `verificar_readme.py`, `probar_en_frio.py`, `verificar_suite_global.py`: validación documental y funcional.
 - `medir_guion.py`, `ensayo_demo.py`, `rubrica_gate3.py`, `verificar_gate3.py`, `verificar_registros_trazas.py`: guion, ensayo de la demo, rúbrica y verificadores del Gate 3 (U3.7).
-- `docs/defensa.md`, `docs/demo_respaldo.md`, `docs/gate3.md`: guion de la defensa, respaldo de la demo e informe del Gate.
+- `docs/defensa.md`, `docs/demo_respaldo.md`, `docs/gate3.md`, `docs/presentacion_insumos.md`: guion de la defensa, respaldo de la demo, informe del Gate e insumos de la presentación.
 
 ## Problemas frecuentes
 
