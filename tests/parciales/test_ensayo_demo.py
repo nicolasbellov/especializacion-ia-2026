@@ -1,15 +1,19 @@
 """U3.7: lo que juzga el ensayo de la demo, sin arrancar ningun servicio.
 
-Las respuestas se fabrican aqui o se leen del respaldo guardado; ninguna
-prueba abre un puerto ni lanza un proceso.
+Las respuestas se fabrican aqui o las da el servicio real dentro del mismo
+proceso; ninguna prueba abre un puerto ni lanza un proceso. Tampoco se lee
+docs/demo_respaldo.md: que el respaldo guardado siga al dia lo comprueba
+python ensayo_demo.py --comprobar, y un respaldo viejo no debe hacer fallar
+la suite.
 """
 import json
-import re
 
 import httpx2
 import pytest
+from fastapi.testclient import TestClient
 
 import ensayo_demo as d
+from servicio.main import app
 
 PASO = {p["id"]: p for p in d.PASOS}
 SALUD = {"estado": "ok", "modelo_activo": "simulado",
@@ -28,26 +32,27 @@ def respuesta(estado, cuerpo, traza=None):
                            headers=cabeceras)
 
 
-def guardadas():
-    """{PASO-n: (estado, cuerpo)} tal como quedo en el respaldo."""
-    texto = d.RESPALDO.read_text(encoding="utf-8")
-    bloques = re.findall(
-        r"^## (PASO-\d+) .*?^Respuesta \((\d+)\):\n\n```\n(.*?)\n```",
-        texto, re.M | re.S,
-    )
-    return {id_: (int(estado), cuerpo) for id_, estado, cuerpo in bloques}
+@pytest.fixture
+def en_vivo(monkeypatch):
+    """El servicio real en este proceso, sin clave: en_vivo("PASO-n")."""
+    for nombre in ("GEMINI_API_" + "KEY", "GOOGLE_API_" + "KEY", "GEMINI_MODEL"):
+        monkeypatch.delenv(nombre, raising=False)
+    monkeypatch.setenv("ENTORNO", "desarrollo")
+    monkeypatch.setenv("PERMITIR_RESPALDO", "0")
+
+    def pedir(id_):
+        paso = PASO[id_]
+        monkeypatch.setenv("BOOKING_CORE_MODO", d.MODOS[paso["servidor"]])
+        peticion = paso["peticion"]
+        extra = {"json": peticion["json"]} if "json" in peticion else {}
+        with TestClient(app, raise_server_exceptions=False) as cliente:
+            return cliente.request(peticion["metodo"], peticion["ruta"], **extra)
+
+    return pedir
 
 
-def en_vivo(id_, n=0):
-    """La respuesta guardada, con una traza valida en lugar de la marca."""
-    estado, cuerpo = guardadas()[id_]
-    traza = None
-    m = re.search(r'"trace_id":"(gate2-|agenda-)' + re.escape(d.VARIABLE), cuerpo)
-    if m:
-        largo = 16 if m.group(1) == "gate2-" else 32
-        traza = m.group(1) + f"{n:0{largo}x}"
-        cuerpo = cuerpo.replace(m.group(1) + d.VARIABLE, traza)
-    return respuesta(estado, cuerpo, traza)
+def registros_de(en_vivo):
+    return [d.estable(en_vivo(p["id"])) for p in d.PASOS]
 
 
 def test_son_siete_pasos_con_identificadores_correlativos():
@@ -63,6 +68,17 @@ def test_los_pasos_reutilizan_los_oraculos_certificados():
     assert PASO["PASO-4"]["peticion"]["json"]["pregunta"] == d.escenario("E-11")["pregunta"]
     assert PASO["PASO-5"]["peticion"] == d.ataque("A-01")["peticion"]
     assert PASO["PASO-6"]["peticion"] == d.ataque("A-07")["peticion"]
+
+
+def test_los_siete_pasos_pasan_contra_el_servicio_real_en_este_proceso(en_vivo):
+    vistas = set()
+    for paso in d.PASOS:
+        r = en_vivo(paso["id"])
+        ok, evidencia = d.evaluar(paso, r, 0.1, vistas)
+        assert ok, f"{paso['id']}: {evidencia}"
+        vistas.add(d.traza_de(r))
+    # salud, error de validacion y 503 no llevan traza; las demas, una cada una
+    assert len(vistas - {None}) == 4
 
 
 def test_un_paso_con_la_respuesta_esperada_pasa():
@@ -84,13 +100,13 @@ def test_una_salud_que_no_es_la_simulada_falla():
     assert "simulado" in evidencia
 
 
-def test_un_texto_que_falta_falla():
-    estado, cuerpo = guardadas()["PASO-3"]
-    sin_aviso = cuerpo.replace("no confirma reservas reales", "confirmada")
-    sin_aviso = sin_aviso.replace("agenda-" + d.VARIABLE, TRAZA_AGENDA)
-    assert sin_aviso != cuerpo
+def test_un_texto_que_falta_falla(en_vivo):
+    r = en_vivo("PASO-3")
+    sin_aviso = r.text.replace("no confirma reservas reales", "confirmada")
+    assert sin_aviso != r.text
     ok, evidencia = d.evaluar(
-        PASO["PASO-3"], respuesta(estado, sin_aviso, TRAZA_AGENDA), 0.1)
+        PASO["PASO-3"],
+        respuesta(r.status_code, sin_aviso, r.headers["X-Trace-ID"]), 0.1)
     assert not ok
     assert evidencia.startswith("falta ")
 
@@ -101,7 +117,7 @@ def test_una_respuesta_lenta_falla_aunque_sea_correcta():
     assert "tardo 2.6 s y el tope es 2" in evidencia
 
 
-def test_una_falla_sin_modelo_que_responde_con_otra_cadena_falla():
+def test_una_falla_sin_modelo_que_responde_con_otra_cadena_falla(en_vivo):
     bien = {"codigo": "modelo_no_disponible", "mensaje": "No disponible."}
     ok, evidencia = d.evaluar(PASO["PASO-7"], respuesta(503, bien), 0.1)
     assert ok, evidencia
@@ -120,13 +136,12 @@ def test_si_el_servicio_no_arranca_ningun_paso_pasa_en_vacio():
     assert servicio == 0 and habla > 0
 
 
-def test_si_solo_falta_un_servicio_fallan_solo_sus_pasos(monkeypatch):
-    cola = iter(range(1, 20))
+def test_si_solo_falta_un_servicio_fallan_solo_sus_pasos(monkeypatch, en_vivo):
     monkeypatch.setattr(
         d, "pedir",
         lambda puerto, peticion: (
             en_vivo(next(p["id"] for p in d.PASOS if p["peticion"] == peticion
-                         and d.PUERTOS[p["servidor"]] == puerto), next(cola)),
+                         and d.PUERTOS[p["servidor"]] == puerto)),
             0.01),
     )
     resultados, _, _, registros = d.ensayar(
@@ -184,30 +199,30 @@ def test_una_traza_sin_formato_o_sin_correlacion_no_se_oculta(cuerpo, cabecera):
         d.traza_de(r)
 
 
-def test_una_traza_repetida_entre_pasos_falla():
-    r = en_vivo("PASO-2", 7)
+def test_una_traza_repetida_entre_pasos_falla(en_vivo):
+    r = en_vivo("PASO-2")
     assert d.evaluar(PASO["PASO-2"], r, 0.1)[0]
     ok, evidencia = d.evaluar(PASO["PASO-2"], r, 0.1, {d.traza_de(r)})
     assert not ok
     assert "repite" in evidencia
 
 
-def test_el_respaldo_guardado_cumple_los_oraculos_de_cada_paso():
-    assert sorted(guardadas()) == sorted(PASO)
-    for n, paso in enumerate(d.PASOS, 1):
-        ok, evidencia = d.evaluar(paso, en_vivo(paso["id"], n), 0.1)
-        assert ok, f"{paso['id']}: {evidencia}"
+def test_el_documento_guarda_las_respuestas_reales_de_los_siete_pasos(en_vivo):
+    registros = registros_de(en_vivo)
+    texto = d.documento(registros)
+    assert texto.count("\n## PASO-") == len(d.PASOS)
+    assert f"Huella del respaldo: {d.huella(registros)}" in texto
+    for paso, (estado, cuerpo) in zip(d.PASOS, registros):
+        assert f"## {paso['id']} {paso['titulo']}" in texto
+        assert f"Respuesta ({estado}):\n\n```\n{cuerpo}\n```" in texto
+    assert [estado for estado, _ in registros] == [200, 200, 200, 422, 200, 200, 503]
 
 
-def test_el_respaldo_guardado_es_el_documento_de_sus_respuestas():
-    registros = [list(guardadas()[p["id"]]) for p in d.PASOS]
-    assert d.documento(registros) == d.RESPALDO.read_text(encoding="utf-8")
-
-
-def test_un_cambio_funcional_cambia_el_documento_y_la_huella():
-    registros = [list(guardadas()[p["id"]]) for p in d.PASOS]
+def test_un_cambio_funcional_cambia_el_documento_y_la_huella(en_vivo):
+    registros = registros_de(en_vivo)
     cambiado = [list(r) for r in registros]
     cambiado[2][1] = cambiado[2][1].replace("10:00", "10:30")
+    assert cambiado != registros
     assert d.huella(cambiado) != d.huella(registros)
     assert d.documento(cambiado) != d.documento(registros)
     otro_estado = [list(r) for r in registros]
@@ -215,18 +230,20 @@ def test_un_cambio_funcional_cambia_el_documento_y_la_huella():
     assert d.huella(otro_estado) != d.huella(registros)
 
 
-def test_dos_ensayos_con_trazas_distintas_dan_el_mismo_respaldo():
-    uno = [d.estable(en_vivo(p["id"], n)) for n, p in enumerate(d.PASOS, 1)]
-    dos = [d.estable(en_vivo(p["id"], n)) for n, p in enumerate(d.PASOS, 50)]
+def test_dos_ensayos_con_trazas_distintas_dan_el_mismo_respaldo(en_vivo):
+    uno, dos = registros_de(en_vivo), registros_de(en_vivo)
+    trazas = {d.traza_de(en_vivo(p["id"])) for p in d.PASOS for _ in (1, 2)}
+    assert len(trazas - {None}) == 8
     assert uno == dos
-    assert d.documento(uno) == d.RESPALDO.read_text(encoding="utf-8")
+    assert d.documento(uno) == d.documento(dos)
 
 
-def test_el_respaldo_no_guarda_ninguna_traza_real():
-    texto = d.RESPALDO.read_text(encoding="utf-8")
+def test_el_documento_no_guarda_ninguna_traza_real(en_vivo):
+    registros = registros_de(en_vivo)
+    texto = d.documento(registros)
     assert not d.TRAZA.search(texto)
     assert texto.count(d.VARIABLE) == 1 + sum(
-        '"trace_id"' in cuerpo for _, cuerpo in guardadas().values())
+        '"trace_id"' in cuerpo for _, cuerpo in registros)
 
 
 def test_los_servicios_arrancan_sin_claves_y_con_la_red_vigilada(monkeypatch, tmp_path):
