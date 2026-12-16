@@ -5,23 +5,23 @@ repositorio. No es la aprobacion academica del Gate: esa la decide
 quien evalua, en la defensa.
 
 Fecha: 2026-12-15
-Modo: sin Docker
-Commit evaluado: 8de679b57a7db776479480496409771f8d153f48 (sin cambios versionados)
-Huella de la evidencia: d8d5e32c4fab
+Modo: con Docker
+Commit evaluado: bb16a78da742334dd4174e4a7cfaf732adae30a9 (sin cambios versionados)
+Huella de la evidencia: 3d7f73f05b74
 Puntaje: 96.8 de 100 (umbral 60)
 Nota: 6.8 (escala 1 a 7; 60 puntos dan 4.0)
-Resultado automatico: PROVISIONAL (faltan las comprobaciones con Docker: stack, compose, ejecucion, registro, secretos (imagen))
+Resultado automatico: APRUEBA (puntaje de al menos 60 y ningun no compensable falla; autoevaluacion automatica, no aprobacion academica)
 
 ## Criterios
 
 | ID | Criterio | Peso | Puntos | Evidencia |
 |----|----------|------|--------|-----------|
 | C1 | Problema, requerimientos y arquitectura | 10 | 9.3 | ficha 1/1, decisiones 6/7 |
-| C2 | Funcionamiento end-to-end | 25 | 25.0 | frio 5/5, demo 9/9 |
+| C2 | Funcionamiento end-to-end | 25 | 25.0 | frio 5/5, demo 9/9, stack 7/7, ejecucion 5/5 |
 | C3 | Integracion IA, orquestacion y RAG | 15 | 15.0 | mitigaciones 17/17, ia 53/53 |
-| C4 | Backend FastAPI y Docker | 15 | 15.0 | servicio 9/9, api_md 1/1, dockerfile 7/7 |
+| C4 | Backend FastAPI y Docker | 15 | 15.0 | servicio 9/9, api_md 1/1, dockerfile 7/7, compose 7/7 |
 | C5 | QA, pruebas y evaluacion de calidad | 10 | 10.0 | pytest 806/806, matriz 6/6, parciales 5/5 |
-| C6 | Seguridad, riesgos y trazabilidad | 10 | 10.0 | riesgos 6/6, secretos 4/4 |
+| C6 | Seguridad, riesgos y trazabilidad | 10 | 10.0 | riesgos 6/6, secretos 5/5, registro 6/6 |
 | C7 | Documentacion tecnica | 5 | 2.5 | readme 8/8, transferencia 0/1 (humana, pendiente) |
 | C8 | Demo y defensa tecnica | 10 | 10.0 | guion 9/9, demo 9/9, respaldo 9/9 |
 
@@ -63,13 +63,13 @@ y cuenta 0 de 1 hasta que exista la evidencia.
 | matriz | PASA | 6 de 6 | - |
 | parciales | PASA | 5 de 5 | - |
 | riesgos | PASA | 6 de 6 | - |
-| secretos | PASA | 4 de 4 | - |
+| secretos | PASA | 5 de 5 | - |
 | readme | PASA | 8 de 8 | - |
 | guion | PASA | 9 de 9 | - |
-| stack | OMITIDA | - | - |
-| compose | OMITIDA | - | - |
-| ejecucion | OMITIDA | - | - |
-| registro | OMITIDA | - | - |
+| stack | PASA | 7 de 7 | - |
+| compose | PASA | 7 de 7 | - |
+| ejecucion | PASA | 5 de 5 | - |
+| registro | PASA | 6 de 6 | - |
 | transferencia | HUMANA PENDIENTE | 0 de 1 | la transferencia a un tercero (B45/L2) no se realizo: no hay lector independiente ni observaciones que verificar |
 
 ## Evidencia pendiente
