@@ -1,4 +1,10 @@
-"""B38/L1: cinco controles de secretos. Heuristico; no audita historial Git."""
+"""B38/L1: cinco controles de secretos. Heuristico; no audita historial Git.
+
+Uso:
+    python buscar_secretos.py IMAGEN        # SEC-1 a SEC-5
+    python buscar_secretos.py --sin-imagen  # SEC-1 a SEC-4; SEC-5 queda sin evaluar
+"""
+import hashlib
 import re
 import subprocess
 import sys
@@ -10,6 +16,19 @@ NOMBRE_SECRETO = re.compile(r"^(?:" + NOMBRE + r")$")
 PREFIJO = r"\b(?:" + NOMBRE + r")\s*=(?!=)\s*"
 ASIGNACION_PY = re.compile(PREFIJO + r"""["']([^"'\r\n]+)["']""")
 ASIGNACION = re.compile(PREFIJO + r"""(?:["']([^"'\r\n]+)["']|([^\s"'`<>{},;]+))""")
+SIN_IMAGEN = "--sin-imagen"
+# U3.7: excepciones estrictas para fixtures sinteticos ya revisados. Cada una
+# es un archivo concreto y la huella SHA-256 de UNA linea exacta (sin espacios
+# exteriores). No se excluye el archivo: cualquier otra linea, la misma linea
+# modificada o la misma linea en otro archivo se siguen informando.
+FIXTURES_SINTETICOS = {
+    ("verificar_suite_global.py",
+     "39cc51af1ef0f6530c6800d205d75553a406f2b4ecd7d25d211cbf02cf7702a6"):
+        "clave ficticia del entorno de la suite protegida B40",
+    ("verificar_contrapruebas_readme.py",
+     "275b4ee365a32b7a4db7cb0d408eff6f8b3ab1bdfe3c80398d30c3f0a19cb2c8"):
+        "mutacion M4: secreto sintetico construido por fragmentos",
+}
 
 
 def ocultar(valor):
@@ -48,29 +67,48 @@ def valor_literal(m):
     return valor
 
 
-def buscar_en_archivos():
-    hallazgos = []
+def huella_linea(linea):
+    return hashlib.sha256(linea.strip().encode("utf-8")).hexdigest()
+
+
+def hallazgos_en_texto(ruta, texto):
+    """(hallazgos, fixtures exceptuados) de un archivo ya leido."""
+    ruta = Path(ruta)
+    hallazgos, exceptuados = [], 0
+    regla = ASIGNACION_PY if ruta.suffix == ".py" else ASIGNACION
+    for n, linea in enumerate(texto.splitlines(), 1):
+        propios = []
+        if CLAVE_GOOGLE.search(linea):
+            propios.append(f"{ruta}:{n} formato Google {ocultar('')}")
+        for m in regla.finditer(linea):
+            valor = valor_literal(m)
+            if valor is not None:
+                propios.append(f"{ruta}:{n} valor {ocultar(valor)}")
+        if propios and (ruta.as_posix(), huella_linea(linea)) in FIXTURES_SINTETICOS:
+            exceptuados += 1
+            continue
+        hallazgos.extend(propios)
+    return hallazgos, exceptuados
+
+
+def buscar_en_archivos(con_excepciones=False):
+    hallazgos, exceptuados = [], 0
     for ruta in archivos():
         datos = ruta.read_bytes()
         if b"\0" in datos:
             continue
-        texto = datos.decode("utf-8", errors="ignore")
-        regla = ASIGNACION_PY if ruta.suffix == ".py" else ASIGNACION
-        for n, linea in enumerate(texto.splitlines(), 1):
-            if CLAVE_GOOGLE.search(linea):
-                hallazgos.append(f"{ruta}:{n} formato Google {ocultar('')}")
-            for m in regla.finditer(linea):
-                valor = valor_literal(m)
-                if valor is not None:
-                    hallazgos.append(f"{ruta}:{n} valor {ocultar(valor)}")
-    return hallazgos
+        propios, n = hallazgos_en_texto(ruta, datos.decode("utf-8", errors="ignore"))
+        hallazgos.extend(propios)
+        exceptuados += n
+    return (hallazgos, exceptuados) if con_excepciones else hallazgos
 
 
 def archivos_limpios():
-    hallazgos = buscar_en_archivos()
+    hallazgos, exceptuados = buscar_en_archivos(con_excepciones=True)
     if hallazgos:
         return False, f"{len(hallazgos)} hallazgos: {hallazgos[:10]}"
-    return True, "ningun valor con forma de secreto"
+    return True, ("ningun valor con forma de secreto; "
+                  f"{exceptuados} de {len(FIXTURES_SINTETICOS)} fixtures sinteticos conocidos exceptuados")
 
 
 def env_ignorado():
@@ -103,7 +141,7 @@ def docker_salida(*args):
 
 
 def imagen_limpia():
-    if len(sys.argv) < 2:
+    if len(sys.argv) < 2 or sys.argv[1].startswith("-"):
         return False, "sin imagen indicada: SEC-5 no evaluada"
     imagen = sys.argv[1]
     c1, entorno = docker_salida("image", "inspect", "-f", "{{range .Config.Env}}{{println .}}{{end}}", imagen)
@@ -128,9 +166,17 @@ COMPROBACIONES = [
 ]
 
 
-def ejecutar():
+def seleccion(argumentos):
+    """Sin imagen solo se omite SEC-5, y solo si se pide de forma explicita."""
+    if argumentos == [SIN_IMAGEN]:
+        return [c for c in COMPROBACIONES if c[0] != "SEC-5"]
+    return COMPROBACIONES
+
+
+def ejecutar(argumentos=None):
+    comprobaciones = seleccion(sys.argv[1:] if argumentos is None else argumentos)
     cumplidas = 0
-    for id_, descripcion, prueba in COMPROBACIONES:
+    for id_, descripcion, prueba in comprobaciones:
         try:
             ok, evidencia = prueba()
         except (OSError, RuntimeError, UnicodeError, subprocess.SubprocessError) as error:
@@ -138,7 +184,9 @@ def ejecutar():
         estado = "PASA " if ok else "FALLA"
         print(f"{estado} {id_} {descripcion} -> {evidencia}")
         cumplidas += int(ok)
-    total = len(COMPROBACIONES)
+    total = len(comprobaciones)
+    if total != len(COMPROBACIONES):
+        print("OMITE SEC-5 imagen sin secretos -> no evaluada: modo --sin-imagen")
     print(f"\n{cumplidas} de {total} comprobaciones cumplidas")
     return cumplidas == total
 
