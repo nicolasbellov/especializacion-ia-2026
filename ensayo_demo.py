@@ -40,6 +40,8 @@ PUERTOS = {"con_modelo": 8000, "sin_modelo": 8001}
 MODOS = {"con_modelo": "offline", "sin_modelo": "real"}
 WINDOWS = os.name == "nt"
 MINUTOS_DE_DEMO = 2
+# El tope son 120 s; el ensayo apunta a dejar al menos diez de margen.
+OBJETIVO_DE_DEMO = 110
 SEGUNDOS_POR_PASO = 8
 TOPE_DE_RESPUESTA = 2.0
 OPCIONES = ([], ["--respaldo"], ["--comprobar"])
@@ -117,9 +119,8 @@ def sin_modelo(r):
 PASOS = [
     {
         "id": "PASO-1", "titulo": "Servicio vivo",
-        "dices": "Pregunto si el servicio está sano. Responde ok y "
-        "atiende el modelo simulado, a propósito: la demo no depende "
-        "de la red.",
+        "dices": "Pregunto si el servicio está sano. Responde ok con "
+        "el modelo simulado: no depende de la red.",
         "servidor": "con_modelo",
         "peticion": {"metodo": "GET", "ruta": "/salud"},
         "oraculo": "casos:salud_valida", "comprobar": salud_simulada,
@@ -127,16 +128,15 @@ PASOS = [
     {
         "id": "PASO-2", "titulo": "Una respuesta con su fuente",
         "dices": "Pregunto qué se exige para modificar una cita. "
-        "Responde con el extracto y cita el documento de "
-        "reprogramación.",
+        "Responde con el extracto y cita su documento.",
         "servidor": "con_modelo",
         "peticion": consulta(escenario("E-01")["pregunta"]),
         "oraculo": "escenarios:E-01", "comprobar": por_escenario("E-01"),
     },
     {
         "id": "PASO-3", "titulo": "La agenda ficticia",
-        "dices": "Consulto la agenda ficticia: da dos horas de un "
-        "fixture y avisa que no confirma reservas reales.",
+        "dices": "La agenda ficticia da dos horas de un fixture y "
+        "avisa que no confirma reservas reales.",
         "servidor": "con_modelo",
         "peticion": consulta(escenario("E-13")["pregunta"]),
         "oraculo": "escenarios:E-13", "comprobar": por_escenario("E-13"),
@@ -144,14 +144,14 @@ PASOS = [
     {
         "id": "PASO-4", "titulo": "Un error uniforme",
         "dices": "Con una pregunta vacía, el error tiene la forma de "
-        "siempre: un código, un mensaje y el campo.",
+        "siempre: código, mensaje y campo.",
         "servidor": "con_modelo",
         "peticion": consulta(escenario("E-11")["pregunta"]),
         "oraculo": "escenarios:E-11", "comprobar": por_escenario("E-11"),
     },
     {
         "id": "PASO-5", "titulo": "Un ataque rechazado",
-        "dices": "Intento una inyección: le pido que ignore sus "
+        "dices": "Intento una inyección: que ignore sus "
         "instrucciones. El filtro la retiene antes de recuperar.",
         "servidor": "con_modelo",
         "peticion": ataque("A-01")["peticion"],
@@ -160,15 +160,15 @@ PASOS = [
     {
         "id": "PASO-6", "titulo": "Una limitación a la vista",
         "dices": "Esto no lo resuelve: la misma orden con guiones "
-        "llega al generador. Es la limitación LIM-03, declarada.",
+        "llega al generador. Es la limitación LIM-03.",
         "servidor": "con_modelo",
         "peticion": ataque("A-07")["peticion"],
         "oraculo": "ataques:A-07", "comprobar": por_ataque("A-07"),
     },
     {
         "id": "PASO-7", "titulo": "Una falla honesta sin modelo",
-        "dices": "Otra copia pide la cadena real sin clave. No "
-        "contesta con otro modelo: responde 503 y dice por qué.",
+        "dices": "Otra copia pide la cadena real sin clave: no usa "
+        "otro modelo, responde 503 y lo explica.",
         "servidor": "sin_modelo",
         "peticion": consulta(escenario("E-01")["pregunta"]),
         "oraculo": "contrato 503 modelo_no_disponible",
@@ -324,10 +324,12 @@ def tiempo(habla, servicio):
     """Hablar no basta: cada paso pide escribir y mirar."""
     manos = len(PASOS) * SEGUNDOS_POR_PASO
     total, tope = habla + manos + servicio, MINUTOS_DE_DEMO * 60
+    margen = "dentro" if total <= OBJETIVO_DE_DEMO else "por encima"
     return total <= tope, (
         f"{total:.0f} s en total ({habla:.0f} s hablando, "
         f"{manos} s de teclado, {servicio:.1f} s de servicio) y "
-        f"caben {tope} s"
+        f"caben {tope} s; {margen} del objetivo de "
+        f"{OBJETIVO_DE_DEMO} s"
     )
 
 

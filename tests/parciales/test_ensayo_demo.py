@@ -166,6 +166,12 @@ def test_la_narracion_de_la_demo_cabe_con_margen():
     habla = sum(d.segundos_de_habla(p) for p in d.PASOS)
     ok, evidencia = d.tiempo(habla, len(d.PASOS) * 0.5)
     assert ok, evidencia
+    # Con un segundo de servicio en total (el ensayo mide menos de uno),
+    # la demo queda dentro del objetivo y no solo del tope.
+    ok, evidencia = d.tiempo(habla, 1.0)
+    assert ok and "dentro del objetivo de 110 s" in evidencia, evidencia
+    assert "por encima del objetivo" in d.tiempo(60.0, 0.0)[1]
+    assert d.OBJETIVO_DE_DEMO < d.MINUTOS_DE_DEMO * 60
 
 
 def test_solo_se_sustituye_el_sufijo_de_la_traza():
