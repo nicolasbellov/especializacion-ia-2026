@@ -32,7 +32,7 @@ Certificación histórica del 11/12/2026: 3 omisiones deliberadas, 6/6 reglas RI
 
 **Portabilidad:** el 13/12/2026 se instaló el proyecto en otro equipo Windows con Python 3.12.10. Primera respuesta de salud HTTP 200 en 6 min 08 s desde la clonación (18 min 08 s desde el diagnóstico); reinicio comprobado en 7,3 s. Se conservaron 45 archivos de evidencia y se registraron 23 observaciones. [Informe de cierre](docs/cierre_u36_transferencia_automatizada.md).
 
-> **Estado académico:** transferencia automatizada acreditada como evidencia complementaria. La evaluación humana independiente no se realizó; DEC-7 y los criterios CA-07 a CA-11 permanecen pendientes. No se afirma certificación productiva ni aprobación completa de U3.6.
+> **Estado académico:** transferencia automatizada acreditada como evidencia complementaria. La evaluación humana independiente no se realizó; DEC-7, CA-07 y CA-09 permanecen pendientes. CA-08, CA-10 y CA-11 solo se ejecutan en modo offline (U3.7) y su resultado consta en el [checkpoint](docs/U3_CHECKPOINT.md). El [informe del Gate 3](docs/gate3.md) es una autoevaluación automática, no una aprobación académica. No se afirma certificación productiva ni aprobación completa de U3.6.
 
 ## Arquitectura de la solución
 
@@ -74,6 +74,9 @@ El flujo verde representa componentes deterministas del laboratorio. Las líneas
 | [Registro de ejecución](docs/registro_ejecucion.md) | Resultados históricos |
 | [Matriz de riesgos](docs/matriz_riesgos.md) | Seguridad, mitigaciones y riesgos residuales |
 | [Limitaciones conocidas](docs/limitaciones.md) | Inventario formal de límites |
+| [Guion de la defensa](docs/defensa.md) | Problema, arquitectura, riesgos, demo y cierre en ocho minutos |
+| [Respaldo de la demo](docs/demo_respaldo.md) | Respuestas reales del último ensayo, por si la demo falla en vivo |
+| [Informe del Gate 3](docs/gate3.md) | Autoevaluación automática con la rúbrica del curso; no es la aprobación académica |
 | [Cierre y transferencia externa](docs/cierre_u36_transferencia_automatizada.md) | Instalación independiente automatizada, hallazgos y alcance pendiente |
 | [Checkpoint académico](docs/U3_CHECKPOINT.md) | Evolución del Módulo 3 y trazabilidad |
 
@@ -213,6 +216,24 @@ python probar_en_frio.py
 
 Esperados: diario cubierto, ocho reglas cumplidas y cinco pasos en frío cumplidos, todos exit 0. La segunda y tercera comprobaciones ejecutan la suite protegida; la tercera crea clon y entorno virtual nuevos e instala dependencias, luego arranca solo la API y consulta por HTTP local. No ejecuta Docker ni acredita CA-11. Guarda todo en Git antes de la prueba en frío. Deja libre el puerto 8000 y detén únicamente tus instancias del proyecto.
 
+Para la defensa y el Gate 3 (U3.7), con los cambios guardados en Git, la solución apagada y los puertos 8000, 8001 y 8080 libres:
+
+~~~bash
+python medir_guion.py
+python ensayo_demo.py
+python ensayo_demo.py --comprobar
+python verificar_gate3.py
+python verificar_gate3.py --con-docker --escribir
+python verificar_registros_trazas.py
+python buscar_secretos.py --sin-imagen
+~~~
+
+- El medidor del guion aplica nueve reglas a [docs/defensa.md](docs/defensa.md): tiempos, identificadores, riesgos mayores, cifras, tecnologías, diapositivas, pasos de la demo, pendientes y secretos. La cifra de pruebas sale de la suite protegida.
+- El ensayo de la demo arranca dos copias locales del servicio sin clave (8000 con la cadena simulada y 8001 con la cadena real, que debe responder 503), recorre siete pasos con los oráculos del proyecto y estima el tiempo. Con --respaldo escribe [docs/demo_respaldo.md](docs/demo_respaldo.md); con --comprobar falla si ese respaldo dejó de coincidir con el servicio.
+- El verificador del Gate ejecuta las comprobaciones existentes y calcula el puntaje con la rúbrica del curso. Sin Docker el resultado es PROVISIONAL (exit 2). Con --con-docker levanta y apaga solo el proyecto booking-core-ai y responde APRUEBA (exit 0) o NO APRUEBA (exit 1); --escribir guarda [docs/gate3.md](docs/gate3.md). Es una autoevaluación automática: la aprobación académica la decide quien evalúa. La transferencia humana pendiente cuenta 0 de 1 y DEC-7 sigue restando.
+- El verificador de registros y trazas necesita Docker: envía por la interfaz las diez consultas positivas etiquetadas y comprueba CA-08 y CA-10 en modo offline, con una credencial sintética generada al ejecutar que nunca se guarda ni se imprime. Solo informa conteos y no acredita CA-07 ni CA-09.
+- El escáner de secretos con --sin-imagen revisa los archivos versionados sin Docker y lo declara; sin esa opción exige además el nombre de una imagen construida.
+
 Evidencia histórica fechada: [registro de ejecución](docs/registro_ejecucion.md), [matriz funcional](docs/matriz_pruebas.md), [matriz de riesgos](docs/matriz_riesgos.md). Las cifras de esas corridas no son una promesa de resultados futuros.
 
 ## Cómo detener
@@ -248,7 +269,7 @@ Detalle, origen, riesgo, efecto y decisión en [limitaciones conocidas](docs/lim
 - **LIM-04:** afirmación agregada no detectada por control mecánico.
 - **LIM-05:** cantidad en letras no detectada por control mecánico.
 
-Prototipo académico sin reservas reales ni validación HTTP real de Gemini/Chroma. CA-07 a CA-11 pendientes; la prueba en frío Python no sustituye CA-11. La supervisión es propuesta y ningún riesgo productivo se acepta. El escaneo de secretos y la guardia Python son acotados. Transferencia automatizada externa realizada; evaluación humana independiente pendiente. La recuperación offline de políticas de cancelación y la claridad del mensaje de abstención son mejoras pendientes registradas en el [cierre de U3.6](docs/cierre_u36_transferencia_automatizada.md). Ver [ficha funcional](docs/ficha_diseno_funcional.md), [matriz de riesgos](docs/matriz_riesgos.md), [registro de alucinaciones](docs/registro_alucinaciones.md) y [matriz modelo](docs/matriz_modelo.md).
+Prototipo académico sin reservas reales ni validación HTTP real de Gemini/Chroma. CA-07 y CA-09 pendientes; CA-08, CA-10 y CA-11 solo tienen evidencia en modo offline, registrada en el [checkpoint](docs/U3_CHECKPOINT.md); la prueba en frío Python no sustituye CA-11. La supervisión es propuesta y ningún riesgo productivo se acepta. El escaneo de secretos y la guardia Python son acotados. Transferencia automatizada externa realizada; evaluación humana independiente pendiente. La recuperación offline de políticas de cancelación y la claridad del mensaje de abstención son mejoras pendientes registradas en el [cierre de U3.6](docs/cierre_u36_transferencia_automatizada.md). Ver [ficha funcional](docs/ficha_diseno_funcional.md), [matriz de riesgos](docs/matriz_riesgos.md), [registro de alucinaciones](docs/registro_alucinaciones.md) y [matriz modelo](docs/matriz_modelo.md).
 
 Ejecuta python verificar_decisiones.py desde raíz: las seis reglas documentales deben aprobar; DEC-7 permanece bloqueada hasta completar B45/L2. El código de salida global sigue siendo 1 mientras falte esa evidencia; no equivale a una aprobación completa.
 
@@ -263,6 +284,8 @@ Ejecuta python verificar_decisiones.py desde raíz: las seis reglas documentales
 - `practicas/` y `modulos/`: laboratorios y evolución académica.
 - `compose.yaml`, `Dockerfile`, `interfaz/Dockerfile`: empaquetado y composición.
 - `verificar_readme.py`, `probar_en_frio.py`, `verificar_suite_global.py`: validación documental y funcional.
+- `medir_guion.py`, `ensayo_demo.py`, `rubrica_gate3.py`, `verificar_gate3.py`, `verificar_registros_trazas.py`: guion, ensayo de la demo, rúbrica y verificadores del Gate 3 (U3.7).
+- `docs/defensa.md`, `docs/demo_respaldo.md`, `docs/gate3.md`: guion de la defensa, respaldo de la demo e informe del Gate.
 
 ## Problemas frecuentes
 
