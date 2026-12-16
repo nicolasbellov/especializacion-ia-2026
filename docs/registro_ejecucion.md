@@ -5,8 +5,8 @@
 
 | Campo | Valor |
 |---|---|
-| Fecha (UTC) | 2026-12-16T01:40:21.024456+00:00 |
-| Commit del código | dde0eb3861d1ef48e7ae8a28def495b645b638c0 (sin cambios versionados; 0 cambios versionados; 1 archivos no seguidos; registro excluido) |
+| Fecha (UTC) | 2026-12-16T02:04:49.938735+00:00 |
+| Commit del código | 621b94edc589b28d6f7fb1560fe99e7e7515bb00 (sin cambios versionados; 0 cambios versionados; 1 archivos no seguidos; registro excluido) |
 | Python (host) | 3.12.16 |
 | Docker | 29.5.2 |
 | Compose | 5.8.1 |
@@ -18,8 +18,8 @@
 
 | Servicio | Imagen | ID de imagen | Python | Archivos cotejados | Salud |
 |---|---|---|---|---:|---|
-| api | booking-core-ai:0.4 | sha256:ca6bccb7e7af6ce0e5e7432cb0686c80a709f39577dd5288e01d9f99aa3d9b3e | 3.11.18 | 56 | healthy |
-| interfaz | booking-core-ai-interfaz:0.1 | sha256:d6d3a420e719dda609272c7c78f31701559b2a23a63e7877100aa992e42ad2ca | 3.11.18 | 2 | healthy |
+| api | booking-core-ai:0.4 | sha256:9afa33c2483a9d0864bc83e4a4f32d0573b000649efe4366243a24b724a8382e | 3.11.18 | 56 | healthy |
+| interfaz | booking-core-ai-interfaz:0.1 | sha256:90c3ed36d50dd170d4618ea016cc249a5a3ba6ff77b6d4d502978bb82e95cf6d | 3.11.18 | 2 | healthy |
 
 Las huellas de los archivos copiados al contenedor coinciden con el commit (CRLF normalizado). No es certificación de todas las capas de imagen.
 
@@ -41,7 +41,7 @@ Gemini real y recuperación vectorial Chroma: no ejecutados en esta cadena HTTP.
 ## Resultados
 
 - Escenarios: 15 de 15 cumplidos (por la interfaz).
-- Duración de corrida completa: 0.251 s.
+- Duración de corrida completa: 0.275 s.
 - Pruebas automáticas: 806 pasan, 0 fallan; 92 subtests pasan, 0 errores, 3 omitidos.
 - Intentos externos bloqueados por auditoría Python: 0. No equivale a aislamiento nativo.
 - Ajustes: 11 filas, 10 conservadas (incluye preparaciones y cambios de alcance).
@@ -88,7 +88,7 @@ y trazas cumplió 10 de 10 en Docker offline: diez consultas etiquetadas, cero
 líneas con preguntas, documentos, credencial sintética o marcadores, y diez
 trazas distintas presentes en los eventos de su propia consulta. Una
 instalación limpia con Docker desde un clon local alcanzó salud HTTP 200 en
-61,3 s, con las dependencias descargadas de nuevo.
+60,8 s, con las dependencias descargadas de nuevo.
 
 ## Qué no se probó
 Gemini real y recuperación vectorial Chroma por HTTP no se ejecutaron.
