@@ -5,8 +5,8 @@
 
 | Campo | Valor |
 |---|---|
-| Fecha (UTC) | 2026-12-16T02:04:49.938735+00:00 |
-| Commit del código | 621b94edc589b28d6f7fb1560fe99e7e7515bb00 (sin cambios versionados; 0 cambios versionados; 1 archivos no seguidos; registro excluido) |
+| Fecha (UTC) | 2026-12-16T02:41:45.505302+00:00 |
+| Commit del código | b0b42273f116a46e5ed12aa9b7023aeff3687353 (sin cambios versionados; 0 cambios versionados; 1 archivos no seguidos; registro excluido) |
 | Python (host) | 3.12.16 |
 | Docker | 29.5.2 |
 | Compose | 5.8.1 |
@@ -41,7 +41,7 @@ Gemini real y recuperación vectorial Chroma: no ejecutados en esta cadena HTTP.
 ## Resultados
 
 - Escenarios: 15 de 15 cumplidos (por la interfaz).
-- Duración de corrida completa: 0.275 s.
+- Duración de corrida completa: 0.268 s.
 - Pruebas automáticas: 806 pasan, 0 fallan; 92 subtests pasan, 0 errores, 3 omitidos.
 - Intentos externos bloqueados por auditoría Python: 0. No equivale a aislamiento nativo.
 - Ajustes: 11 filas, 10 conservadas (incluye preparaciones y cambios de alcance).
