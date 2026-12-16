@@ -6,7 +6,7 @@ quien evalua, en la defensa.
 
 Fecha: 2026-12-15
 Modo: con Docker
-Commit evaluado: bb16a78da742334dd4174e4a7cfaf732adae30a9 (sin cambios versionados)
+Commit evaluado: fe99686375b3fd21cc07a33ed28504f03020f218 (sin cambios versionados)
 Huella de la evidencia: 3d7f73f05b74
 Puntaje: 96.8 de 100 (umbral 60)
 Nota: 6.8 (escala 1 a 7; 60 puntos dan 4.0)
