@@ -35,7 +35,7 @@ Un falso positivo, declarado: el verificador certificado marca cualquier nombre 
 
 | Revisión | Resultado |
 |---|---|
-| Correos, RUT, teléfonos reales, nombres de comercios o de clientes | Ninguno. Los teléfonos son de relleno (`+56912345678`) y los nombres del seed, inventados. |
+| Correos, RUT, teléfonos reales, nombres de comercios o de clientes | Correos, RUT, teléfonos reales y datos de clientes: ninguno. Los teléfonos son de relleno (`+56912345678`) y los nombres del seed, inventados. Nombres de comercios: uno, dentro de un identificador de código de la herramienta de extracción; esta fila decía «Ninguno» en la etiqueta `gate3-academico-1.0` y se corrigió después: ver la [fe de erratas](fe_de_erratas.md). |
 | Registro de comercios de Booking Core (`tenant-sites.ts`) | Se entrega vacío: es una de las cuatro adaptaciones. |
 | Recursos de comercios (logos, fotos, documentos) | No se copió ninguno. |
 | Datos de Aesthetic Barber | Ninguno. Es un negocio real que usa Booking Core; la demostración usa una «Barbería Demo» sintética. |

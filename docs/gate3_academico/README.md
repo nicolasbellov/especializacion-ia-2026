@@ -8,6 +8,7 @@ Esta carpeta reúne lo que respalda la entrega del Gate 3 de Booking Core AI. Pa
 | [gate3_release.md](gate3_release.md) | El informe que escribe `verificar_gate3.py` al ejecutarse sobre este release. El del candidato `daa03b4` sigue en [../gate3.md](../gate3.md). |
 | [cambio_de_modalidad.md](cambio_de_modalidad.md) | La evaluación pasó de defensa en vivo a video: qué cambió, qué no, y cómo queda el no compensable NC-3. |
 | [auditoria_publicacion.md](auditoria_publicacion.md) | Revisión de secretos, datos de clientes y código de Booking Core antes de publicar. |
+| [fe_de_erratas.md](fe_de_erratas.md) | Agregado después de la etiqueta `gate3-academico-1.0`, sin moverla: una corrección a la auditoría de publicación y la verificación repetida desde GitHub. |
 | [informe_go_no_go.md](informe_go_no_go.md) | Estado de la entrega frente a su criterio de cierre. |
 | [registros/](registros/) | Salidas completas de la certificación y de los verificadores. |
 
