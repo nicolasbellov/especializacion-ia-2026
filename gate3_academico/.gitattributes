@@ -1,0 +1,5 @@
+# El release academico corre en contenedores Linux: sus archivos se entregan siempre con fin de linea LF,
+# tambien en Windows (la raiz del repositorio usa CRLF por su origen).
+* text=auto eol=lf
+*.ico binary
+*.png binary

@@ -1,0 +1,628 @@
+{
+ "nota": "Procedencia de cada archivo de gate3_academico/agenda que viene de Booking Core. Lo genera herramientas/extraer_edicion_academica.py. package-lock.json se deriva del candado original con «npm install --package-lock-only». Los archivos nuevos de la carpeta se listan en NUEVOS.md.",
+ "origen": {
+  "repositorio": "Booking Core (privado, de Core Systems Lab)",
+  "commit": "bbc1a586024cb72531eca619e0976aa81f02bbb8",
+  "rama": "feature/booking-core-ai-assistant (local, sin publicar)",
+  "archivos_versionados_en_ese_commit": 647
+ },
+ "resumen": {
+  "archivos_copiados": 75,
+  "identicos": 71,
+  "adaptados": 4,
+  "de_booking_core": {
+   "archivos": 60,
+   "lineas": 8116
+  },
+  "del_proyecto_academico": {
+   "archivos": 15,
+   "lineas": 4064
+  }
+ },
+ "archivos": [
+  {
+   "archivo": "next.config.ts",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "614bce25b089c3f19b1e17a6346c74b858034040154c6621e7d35303004767cc",
+   "sha256": "614bce25b089c3f19b1e17a6346c74b858034040154c6621e7d35303004767cc",
+   "lineas": 7
+  },
+  {
+   "archivo": "postcss.config.mjs",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "dfac7ac2d86d326a0e5adb024e7943c181393ed17a5fcb8f0315b24c7da6ddde",
+   "sha256": "dfac7ac2d86d326a0e5adb024e7943c181393ed17a5fcb8f0315b24c7da6ddde",
+   "lineas": 7
+  },
+  {
+   "archivo": "prisma.config.ts",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "8f1c76d029cbe28460b90b2a026856a5ab5ccdf6f4f5e1fae672bc23574c765c",
+   "sha256": "8f1c76d029cbe28460b90b2a026856a5ab5ccdf6f4f5e1fae672bc23574c765c",
+   "lineas": 15
+  },
+  {
+   "archivo": "prisma/migrations/20260512011332_init_core_multitenant/migration.sql",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "2fce80d187b1eba9093eb725a1e19ed0f8bc9f8b241cdc5b89f4533aa79e6845",
+   "sha256": "2fce80d187b1eba9093eb725a1e19ed0f8bc9f8b241cdc5b89f4533aa79e6845",
+   "lineas": 209
+  },
+  {
+   "archivo": "prisma/migrations/20260523153920_add_working_hours/migration.sql",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "4a325a6b4b5481425c7797e3738972a08a8bed84b38ac3891c692bab08bd57fd",
+   "sha256": "4a325a6b4b5481425c7797e3738972a08a8bed84b38ac3891c692bab08bd57fd",
+   "lineas": 26
+  },
+  {
+   "archivo": "prisma/migrations/20260523171522_add_schedule_blocks/migration.sql",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "242f2ea7e562f3a62ae849ae5b1c7b330ad5e61dac8be445ed20b1f2171c7c06",
+   "sha256": "242f2ea7e562f3a62ae849ae5b1c7b330ad5e61dac8be445ed20b1f2171c7c06",
+   "lineas": 33
+  },
+  {
+   "archivo": "prisma/migrations/20260530160149_add_appointment_history/migration.sql",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "36e451aca6cf30c8da214d878e35601b4b699f1159ac9ab0856ecb8162957d69",
+   "sha256": "36e451aca6cf30c8da214d878e35601b4b699f1159ac9ab0856ecb8162957d69",
+   "lineas": 57
+  },
+  {
+   "archivo": "prisma/migrations/20260609011116_add_auth_roles_foundation/migration.sql",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "075335ba639f7da90a7a9efc505cf9a6d4f9759d3264476c3af58a024bf7fff3",
+   "sha256": "075335ba639f7da90a7a9efc505cf9a6d4f9759d3264476c3af58a024bf7fff3",
+   "lineas": 55
+  },
+  {
+   "archivo": "prisma/migrations/20260612193037_add_professional_services/migration.sql",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "333a6efc232bc63da783b6bc0c6583253c4c9c0a384e781ddb59600d0f94ae71",
+   "sha256": "333a6efc232bc63da783b6bc0c6583253c4c9c0a384e781ddb59600d0f94ae71",
+   "lineas": 33
+  },
+  {
+   "archivo": "prisma/migrations/20260613164750_expand_membership_roles_and_professional_link/migration.sql",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "bb3ff4ebcae0dadc534dec985b5a80007880e476ae3c0f0ebec9dc158d9f128d",
+   "sha256": "bb3ff4ebcae0dadc534dec985b5a80007880e476ae3c0f0ebec9dc158d9f128d",
+   "lineas": 26
+  },
+  {
+   "archivo": "prisma/migrations/20260613171102_backfill_membership_roles_and_professional_links/migration.sql",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "1f5b247430110672f2c22512aff84aa55ded685ed7fa2d4bbd61162efb8bc85c",
+   "sha256": "1f5b247430110672f2c22512aff84aa55ded685ed7fa2d4bbd61162efb8bc85c",
+   "lineas": 119
+  },
+  {
+   "archivo": "prisma/migrations/20260613233800_remove_legacy_membership_role_and_professional_user_link/migration.sql",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "7fc49a918fbb0db43a99a45ea8500914895c2236375b98f80953ad3ab0def5c9",
+   "sha256": "7fc49a918fbb0db43a99a45ea8500914895c2236375b98f80953ad3ab0def5c9",
+   "lineas": 11
+  },
+  {
+   "archivo": "prisma/migrations/20260614232728_add_professional_resources/migration.sql",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "579d4436b56f9a6513b78d0f7ae035961f1ba0f90b3a7bf3bc6c257769a3d083",
+   "sha256": "579d4436b56f9a6513b78d0f7ae035961f1ba0f90b3a7bf3bc6c257769a3d083",
+   "lineas": 49
+  },
+  {
+   "archivo": "prisma/migrations/20260618230000_add_membership_audit_and_professional_fk_hardening/migration.sql",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "f3861d3da642f143404a57055e284196f9e9bbae7b8dc6a34270591bc8afff9d",
+   "sha256": "f3861d3da642f143404a57055e284196f9e9bbae7b8dc6a34270591bc8afff9d",
+   "lineas": 52
+  },
+  {
+   "archivo": "prisma/migrations/20260620171103_add_identity_password_setup_foundation/migration.sql",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "981395e120d4d91e114bf6adeee02e83d082715f3eddb14290f7e8bf6efcd59e",
+   "sha256": "981395e120d4d91e114bf6adeee02e83d082715f3eddb14290f7e8bf6efcd59e",
+   "lineas": 122
+  },
+  {
+   "archivo": "prisma/migrations/20260622220944_add_password_recovery_schema/migration.sql",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "32704dc9367d24801ae14f5f5b6bc28bc00677025b6e17e4e5a39feedb80f474",
+   "sha256": "32704dc9367d24801ae14f5f5b6bc28bc00677025b6e17e4e5a39feedb80f474",
+   "lineas": 87
+  },
+  {
+   "archivo": "prisma/migrations/20260626011746_add_password_recovery_delivery_jobs/migration.sql",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "f937094238099d055832b85f3fd452aa15633f2f8fddb6cb6ce11cfd3428d95d",
+   "sha256": "f937094238099d055832b85f3fd452aa15633f2f8fddb6cb6ce11cfd3428d95d",
+   "lineas": 55
+  },
+  {
+   "archivo": "prisma/migrations/20260719120000_add_schedule_block_audit_fields/migration.sql",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "c4250aa240deb0aebc9aec7a89288ac9eecfe61d757d32b188bc1168a0064867",
+   "sha256": "c4250aa240deb0aebc9aec7a89288ac9eecfe61d757d32b188bc1168a0064867",
+   "lineas": 17
+  },
+  {
+   "archivo": "prisma/migrations/20260722000000_add_professional_specialties/migration.sql",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "6dfc798189100c615e673657a776946afd683e0494b99503cd00ed07e5c6f659",
+   "sha256": "6dfc798189100c615e673657a776946afd683e0494b99503cd00ed07e5c6f659",
+   "lineas": 33
+  },
+  {
+   "archivo": "prisma/migrations/20260805120000_add_appointment_reschedule_link/migration.sql",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "6761ca97d94e2340c7559425dae3c6bede36aad33417e4930bad9a823034ced7",
+   "sha256": "6761ca97d94e2340c7559425dae3c6bede36aad33417e4930bad9a823034ced7",
+   "lineas": 8
+  },
+  {
+   "archivo": "prisma/migrations/20260926140000_add_tenant_booking_policy/migration.sql",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "efe493045be5b0b25867cc7f8dcb921f0fff281742490c73c110c50f18b357a9",
+   "sha256": "efe493045be5b0b25867cc7f8dcb921f0fff281742490c73c110c50f18b357a9",
+   "lineas": 38
+  },
+  {
+   "archivo": "prisma/migrations/20261123120000_add_appointment_buffer_and_starting_price/migration.sql",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "527573ffded5a965b7c5aa5b0c454f7ff0a3890fcbc242e54f10995c6fb9e04e",
+   "sha256": "527573ffded5a965b7c5aa5b0c454f7ff0a3890fcbc242e54f10995c6fb9e04e",
+   "lineas": 13
+  },
+  {
+   "archivo": "prisma/migrations/migration_lock.toml",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "99836963713b4f5b269ad49af0ed3d7b0b2e336115c2f92dc9ac683d139d0900",
+   "sha256": "99836963713b4f5b269ad49af0ed3d7b0b2e336115c2f92dc9ac683d139d0900",
+   "lineas": 3
+  },
+  {
+   "archivo": "prisma/schema.prisma",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "712edf89a4a43d7a400cf2d34e41be98f889b0f7a686666bad846f66d9b275e8",
+   "sha256": "712edf89a4a43d7a400cf2d34e41be98f889b0f7a686666bad846f66d9b275e8",
+   "lineas": 610
+  },
+  {
+   "archivo": "scripts/demo-ai/demo-fixture.ts",
+   "estado": "identico",
+   "autoria": "proyecto academico",
+   "sha256_en_booking_core": "ab975c7542768a42c5d8bebbf28f24f084de9db92de736086ee21ab973dcc634",
+   "sha256": "ab975c7542768a42c5d8bebbf28f24f084de9db92de736086ee21ab973dcc634",
+   "lineas": 32
+  },
+  {
+   "archivo": "scripts/demo-ai/local-database-guard.ts",
+   "estado": "identico",
+   "autoria": "proyecto academico",
+   "sha256_en_booking_core": "8b8d8f3106a6a6b9380333b37761b02f6a89b096d1a8d26cb470be724fb50ce7",
+   "sha256": "8b8d8f3106a6a6b9380333b37761b02f6a89b096d1a8d26cb470be724fb50ce7",
+   "lineas": 58
+  },
+  {
+   "archivo": "scripts/demo-ai/seed-demo.ts",
+   "estado": "adaptado",
+   "autoria": "proyecto academico",
+   "sha256_en_booking_core": "85234b08ec1864367830e7452e7bfe2fbaed4fdb95aaa90c73e90f83ada82451",
+   "sha256": "c03ffca6c9a5306b76814b7a7715a77856cbe3af698656c13ef9a39cd92228c7",
+   "lineas": 308,
+   "adaptacion": "Los dos barberos ficticios atienden los siete dias de la semana."
+  },
+  {
+   "archivo": "scripts/demo-ai/validate-booking-assistant-interpretation.ts",
+   "estado": "identico",
+   "autoria": "proyecto academico",
+   "sha256_en_booking_core": "1db06ba323f2488a4400ca3c87be69b1b30cb799bd045ad97ff3c83b1e7d5956",
+   "sha256": "1db06ba323f2488a4400ca3c87be69b1b30cb799bd045ad97ff3c83b1e7d5956",
+   "lineas": 261
+  },
+  {
+   "archivo": "scripts/demo-ai/validate-booking-assistant.ts",
+   "estado": "identico",
+   "autoria": "proyecto academico",
+   "sha256_en_booking_core": "ebf61cdbae559103bd0dcd4bdc7f7fba5d429ebdb6b5bb3b33c63a268adcaad9",
+   "sha256": "ebf61cdbae559103bd0dcd4bdc7f7fba5d429ebdb6b5bb3b33c63a268adcaad9",
+   "lineas": 345
+  },
+  {
+   "archivo": "src/app/api/public/booking-assistant/[tenantSlug]/route.ts",
+   "estado": "identico",
+   "autoria": "proyecto academico",
+   "sha256_en_booking_core": "17d8583ae939ea22d9d3a7ad74b7c9be5531247c1fa53ccff88ff1f13e6ccdc7",
+   "sha256": "17d8583ae939ea22d9d3a7ad74b7c9be5531247c1fa53ccff88ff1f13e6ccdc7",
+   "lineas": 191
+  },
+  {
+   "archivo": "src/app/book/[tenantSlug]/BookingPendingFeedback.tsx",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "d41e45b02b4ebf6db5aac7dd5fc74769f522415173b837e9d123af7c4ca4c0a3",
+   "sha256": "d41e45b02b4ebf6db5aac7dd5fc74769f522415173b837e9d123af7c4ca4c0a3",
+   "lineas": 124
+  },
+  {
+   "archivo": "src/app/book/[tenantSlug]/BookingStepAutoScroll.tsx",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "a10e6db6a5ca8de1baa5c91eafeef3f773885e58c255320e4566dd3c426a5f2a",
+   "sha256": "a10e6db6a5ca8de1baa5c91eafeef3f773885e58c255320e4566dd3c426a5f2a",
+   "lineas": 94
+  },
+  {
+   "archivo": "src/app/book/[tenantSlug]/layout.tsx",
+   "estado": "identico",
+   "autoria": "proyecto academico",
+   "sha256_en_booking_core": "79fdd0ccd57c1e51cb6b71d38688067ed782216db9f4697a187cdf1282919c6b",
+   "sha256": "79fdd0ccd57c1e51cb6b71d38688067ed782216db9f4697a187cdf1282919c6b",
+   "lineas": 41
+  },
+  {
+   "archivo": "src/app/book/[tenantSlug]/page.tsx",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "195392305a4a09853426484fd322d4004e16cb6f5c0d8c551162f75169ddded2",
+   "sha256": "195392305a4a09853426484fd322d4004e16cb6f5c0d8c551162f75169ddded2",
+   "lineas": 897
+  },
+  {
+   "archivo": "src/app/favicon.ico",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "2b8ad2d33455a8f736fc3a8ebf8f0bdea8848ad4c0db48a2833bd0f9cd775932",
+   "sha256": "2b8ad2d33455a8f736fc3a8ebf8f0bdea8848ad4c0db48a2833bd0f9cd775932",
+   "lineas": null
+  },
+  {
+   "archivo": "src/app/globals.css",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "01842e3c5b7eca7b411a4ac3dfe46fd800a4ebbe57deb53e0cb0a6526f066daa",
+   "sha256": "01842e3c5b7eca7b411a4ac3dfe46fd800a4ebbe57deb53e0cb0a6526f066daa",
+   "lineas": 178
+  },
+  {
+   "archivo": "src/app/layout.tsx",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "9c658b9af4826f9d85ec0ecb8d4288422cbc84ded9564b3bbb46092cc9c6f3df",
+   "sha256": "9c658b9af4826f9d85ec0ecb8d4288422cbc84ded9564b3bbb46092cc9c6f3df",
+   "lineas": 34
+  },
+  {
+   "archivo": "src/config/tenant-sites.ts",
+   "estado": "adaptado",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "6b76b02e2f6dbaf76455debaaa80470fb5bd18728439993c6526ecca09024864",
+   "sha256": "697b5f7236e2aa5cd0a64f8396468986d2ab60045f963c3116aea720512c8cc8",
+   "lineas": 143,
+   "adaptacion": "Sin los sitios publicos de comercios reales: el registro queda vacio."
+  },
+  {
+   "archivo": "src/lib/ids.ts",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "24b296d178e450a41223b882d6da28c120c74e0df5383b7a37b522ab5f7980b0",
+   "sha256": "24b296d178e450a41223b882d6da28c120c74e0df5383b7a37b522ab5f7980b0",
+   "lineas": 5
+  },
+  {
+   "archivo": "src/lib/phone.ts",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "7959af9fc2c24b9b669c502f264e374fda7c7124b8d5d2f39108512ccee81ef5",
+   "sha256": "7959af9fc2c24b9b669c502f264e374fda7c7124b8d5d2f39108512ccee81ef5",
+   "lineas": 166
+  },
+  {
+   "archivo": "src/lib/prisma.ts",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "c193a0eb38a67539bb051f9e72d27996e76496c84ff55e289477a371773e601d",
+   "sha256": "c193a0eb38a67539bb051f9e72d27996e76496c84ff55e289477a371773e601d",
+   "lineas": 24
+  },
+  {
+   "archivo": "src/lib/serializable-transaction.ts",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "f1d3bf2d6d7cf31125564bad3ceba803c2d591804ec72111a3c2a3556cf2680d",
+   "sha256": "f1d3bf2d6d7cf31125564bad3ceba803c2d591804ec72111a3c2a3556cf2680d",
+   "lineas": 103
+  },
+  {
+   "archivo": "src/lib/tenant-calendar.ts",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "5d37bc0c40355ed5c5b4d83d96ab06724909f3ebae09cc3497795839c23a433f",
+   "sha256": "5d37bc0c40355ed5c5b4d83d96ab06724909f3ebae09cc3497795839c23a433f",
+   "lineas": 85
+  },
+  {
+   "archivo": "src/modules/appointment-history/commands.ts",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "f2a40b9ce33bbdca1fe92c88aca15936a37754a8c52c71a6e7d04a0d771d424f",
+   "sha256": "f2a40b9ce33bbdca1fe92c88aca15936a37754a8c52c71a6e7d04a0d771d424f",
+   "lineas": 64
+  },
+  {
+   "archivo": "src/modules/availability/queries.ts",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "6cb203ea9c8b78ea49c23875cbf861c5bfd26c49144948966b50328fce881111",
+   "sha256": "6cb203ea9c8b78ea49c23875cbf861c5bfd26c49144948966b50328fce881111",
+   "lineas": 1023
+  },
+  {
+   "archivo": "src/modules/booking-assistant/assistant.ts",
+   "estado": "identico",
+   "autoria": "proyecto academico",
+   "sha256_en_booking_core": "f135959bfc516c004f5d3a3eaf40728f1c1676b10d84e7a99064c0f764c93903",
+   "sha256": "f135959bfc516c004f5d3a3eaf40728f1c1676b10d84e7a99064c0f764c93903",
+   "lineas": 884
+  },
+  {
+   "archivo": "src/modules/booking-assistant/components/BookingAssistant.tsx",
+   "estado": "identico",
+   "autoria": "proyecto academico",
+   "sha256_en_booking_core": "4a0933daa81d5ebf8fdd364c8229036e7b50509f83d586711fdf8a981b38f596",
+   "sha256": "4a0933daa81d5ebf8fdd364c8229036e7b50509f83d586711fdf8a981b38f596",
+   "lineas": 767
+  },
+  {
+   "archivo": "src/modules/booking-assistant/config.ts",
+   "estado": "identico",
+   "autoria": "proyecto academico",
+   "sha256_en_booking_core": "f46335e196eb42f82fb89273bba5c9913618080a6ffea241646c6b731985b789",
+   "sha256": "f46335e196eb42f82fb89273bba5c9913618080a6ffea241646c6b731985b789",
+   "lineas": 50
+  },
+  {
+   "archivo": "src/modules/booking-assistant/contract.ts",
+   "estado": "identico",
+   "autoria": "proyecto academico",
+   "sha256_en_booking_core": "cc9e681c57bf65a9c19d4b477bfdf962b9e310a6985823b08241b75ca0f74024",
+   "sha256": "cc9e681c57bf65a9c19d4b477bfdf962b9e310a6985823b08241b75ca0f74024",
+   "lineas": 174
+  },
+  {
+   "archivo": "src/modules/booking-assistant/documents.ts",
+   "estado": "identico",
+   "autoria": "proyecto academico",
+   "sha256_en_booking_core": "e9c61695e722c3420a2677b1cb9fc2e633975d4902aa4ac7cdae234dbfd931cc",
+   "sha256": "e9c61695e722c3420a2677b1cb9fc2e633975d4902aa4ac7cdae234dbfd931cc",
+   "lineas": 191
+  },
+  {
+   "archivo": "src/modules/booking-assistant/format.ts",
+   "estado": "identico",
+   "autoria": "proyecto academico",
+   "sha256_en_booking_core": "19180621ee4d75dda8aa40a10d0afb2b4d7982860360ed278e981ea4bb2cf798",
+   "sha256": "19180621ee4d75dda8aa40a10d0afb2b4d7982860360ed278e981ea4bb2cf798",
+   "lineas": 66
+  },
+  {
+   "archivo": "src/modules/booking-assistant/interpret.ts",
+   "estado": "adaptado",
+   "autoria": "proyecto academico",
+   "sha256_en_booking_core": "81e9e639b8bd98f1b2adf333fbb4616ec9945f438404ed2fea2f5009820ab2ec",
+   "sha256": "37c21eb3164d41216e7fc63c85c1e8a7e83c3c7375b4a4cdc09b605eedcdf458",
+   "lineas": 546,
+   "adaptacion": "La constante SERVICE_STOP_TOKENS pasa a llamarse SERVICE_STOP_WORDS: el escaner de secretos certificado del Capstone (buscar_secretos.py) toma por secreto cualquier nombre terminado en TOKENS. Solo cambia el nombre, en sus dos apariciones."
+  },
+  {
+   "archivo": "src/modules/booking-assistant/request.ts",
+   "estado": "identico",
+   "autoria": "proyecto academico",
+   "sha256_en_booking_core": "783259f9f42bf4944ed5322e818d16706a7df127717e23a30619d75d465eadab",
+   "sha256": "783259f9f42bf4944ed5322e818d16706a7df127717e23a30619d75d465eadab",
+   "lineas": 150
+  },
+  {
+   "archivo": "src/modules/booking-policy/appointment-buffer.ts",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "444247265a37e0798cfc5a83f5f1c355b2a38dec10ed370103f40b33f0300fc6",
+   "sha256": "444247265a37e0798cfc5a83f5f1c355b2a38dec10ed370103f40b33f0300fc6",
+   "lineas": 49
+  },
+  {
+   "archivo": "src/modules/booking-policy/queries.ts",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "193255e769608d4a7d905193361c15858492318a4ca8bc98c8c748cd13b68c4a",
+   "sha256": "193255e769608d4a7d905193361c15858492318a4ca8bc98c8c748cd13b68c4a",
+   "lineas": 58
+  },
+  {
+   "archivo": "src/modules/booking-policy/time-policy.ts",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "e6af423b6b3c8733079d5feb6788387a39d6ff9876e68d1043c9b60eff7ebe90",
+   "sha256": "e6af423b6b3c8733079d5feb6788387a39d6ff9876e68d1043c9b60eff7ebe90",
+   "lineas": 95
+  },
+  {
+   "archivo": "src/modules/professional-resources/queries.ts",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "5b8fd242cdcc38638683898ad0e9866b80dd80b4f5ae9a58ab41787cf9d06b34",
+   "sha256": "5b8fd242cdcc38638683898ad0e9866b80dd80b4f5ae9a58ab41787cf9d06b34",
+   "lineas": 234
+  },
+  {
+   "archivo": "src/modules/professionals/queries.ts",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "9363f78a06861366990c121aba8abd3168528369aaaceecf18973659f2416856",
+   "sha256": "9363f78a06861366990c121aba8abd3168528369aaaceecf18973659f2416856",
+   "lineas": 109
+  },
+  {
+   "archivo": "src/modules/public-booking/availability.ts",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "bb068b51b6f242ca272f036c92001354c55c5a21d141d61782adae491650958c",
+   "sha256": "bb068b51b6f242ca272f036c92001354c55c5a21d141d61782adae491650958c",
+   "lineas": 327
+  },
+  {
+   "archivo": "src/modules/public-booking/confirm-action.ts",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "72ad6a5c506eddc56e68519cd6606a60ce48df6122bc23158238528f924f4b8f",
+   "sha256": "72ad6a5c506eddc56e68519cd6606a60ce48df6122bc23158238528f924f4b8f",
+   "lineas": 673
+  },
+  {
+   "archivo": "src/modules/public-booking/confirm-state.ts",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "3f24f8aee6a06fe7cbdb0dbda31a87a1506ce87c0844d3d117d492690c3a58ef",
+   "sha256": "3f24f8aee6a06fe7cbdb0dbda31a87a1506ce87c0844d3d117d492690c3a58ef",
+   "lineas": 41
+  },
+  {
+   "archivo": "src/modules/public-booking/copy.ts",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "af0c04130eee10eb8279c14d3c085bb4055ce5d697402306c6a6e3b2aa0c807e",
+   "sha256": "af0c04130eee10eb8279c14d3c085bb4055ce5d697402306c6a6e3b2aa0c807e",
+   "lineas": 194
+  },
+  {
+   "archivo": "src/modules/public-booking/customer-form.tsx",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "14eacc30622856c42de3f5979315b0cdfb4009e9d5cbcb8f1f95566b5beec40e",
+   "sha256": "14eacc30622856c42de3f5979315b0cdfb4009e9d5cbcb8f1f95566b5beec40e",
+   "lineas": 494
+  },
+  {
+   "archivo": "src/modules/public-booking/drafts.ts",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "6e140ac5ed03cda4c7334c8ce349ba478cf0c2f3b482e45fcad67a6ac0fdfb0b",
+   "sha256": "6e140ac5ed03cda4c7334c8ce349ba478cf0c2f3b482e45fcad67a6ac0fdfb0b",
+   "lineas": 300
+  },
+  {
+   "archivo": "src/modules/public-booking/form-data.ts",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "157137d5166710b257999fa06d4fef51b4761a4c87dd459e750aa1601a7ef380",
+   "sha256": "157137d5166710b257999fa06d4fef51b4761a4c87dd459e750aa1601a7ef380",
+   "lineas": 52
+  },
+  {
+   "archivo": "src/modules/schedule-blocks/queries.ts",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "5c15dc29cff451252d435f11d341a24ba6ab5eddb163c77cf852745b179f4ab5",
+   "sha256": "5c15dc29cff451252d435f11d341a24ba6ab5eddb163c77cf852745b179f4ab5",
+   "lineas": 269
+  },
+  {
+   "archivo": "src/modules/schedule-blocks/time-intervals.ts",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "20c27d29cdba65e1e050cf2f74197bbae25ad7e7ad37a392e457dfaf46e300c9",
+   "sha256": "20c27d29cdba65e1e050cf2f74197bbae25ad7e7ad37a392e457dfaf46e300c9",
+   "lineas": 280
+  },
+  {
+   "archivo": "src/modules/services/queries.ts",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "bf87ad7794233ccd0941c0e34a6df739810a4da8473ec034def27774763339dd",
+   "sha256": "bf87ad7794233ccd0941c0e34a6df739810a4da8473ec034def27774763339dd",
+   "lineas": 60
+  },
+  {
+   "archivo": "src/modules/specialties/normalize.ts",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "c3c723a026b5518fce13af0feba7232aeb099dd115ac34b655653e224ad02601",
+   "sha256": "c3c723a026b5518fce13af0feba7232aeb099dd115ac34b655653e224ad02601",
+   "lineas": 7
+  },
+  {
+   "archivo": "src/modules/tenant-sites/theme.ts",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "416cbfd1b25e5e7b1451524ed8ae9554d63d72e0406db0f71c1f157290db86fe",
+   "sha256": "416cbfd1b25e5e7b1451524ed8ae9554d63d72e0406db0f71c1f157290db86fe",
+   "lineas": 33
+  },
+  {
+   "archivo": "src/modules/tenant-sites/whatsapp.ts",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "af22f8d80181edfcd6444b1ee7d186bffc10661390622f3e700ffe08ac101411",
+   "sha256": "af22f8d80181edfcd6444b1ee7d186bffc10661390622f3e700ffe08ac101411",
+   "lineas": 19
+  },
+  {
+   "archivo": "src/modules/tenants/queries.ts",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "7e2cd83ebc6fc93717c1bde4e19e3b3d8ed2bb0c32248980ca8858d23ce359ab",
+   "sha256": "7e2cd83ebc6fc93717c1bde4e19e3b3d8ed2bb0c32248980ca8858d23ce359ab",
+   "lineas": 18
+  },
+  {
+   "archivo": "src/modules/working-hours/queries.ts",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "0efc3b34d9567ad2efce720de9ca96f2c368059da41439cc6c4edf1d1af1a16c",
+   "sha256": "0efc3b34d9567ad2efce720de9ca96f2c368059da41439cc6c4edf1d1af1a16c",
+   "lineas": 114
+  },
+  {
+   "archivo": "tsconfig.json",
+   "estado": "identico",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "5c51df4c59f4510d8c7dadf07a5c32132228826a3b331da5e286207b4df7ef9c",
+   "sha256": "5c51df4c59f4510d8c7dadf07a5c32132228826a3b331da5e286207b4df7ef9c",
+   "lineas": 34
+  },
+  {
+   "archivo": "package.json",
+   "estado": "adaptado",
+   "autoria": "Booking Core",
+   "sha256_en_booking_core": "ae070fcb5399acf98b38ed7b3fec46f92de256f67b0fab8dc00f657652d2f353",
+   "sha256": "75e9c548d4fc40d759d959ee0bfb5f201ae930f20bbc8aa7d60125f3761ea7b9",
+   "lineas": 31,
+   "adaptacion": "Sin las dependencias que la demostracion no usa (@types/bcryptjs, @types/qrcode, bcryptjs, eslint, eslint-config-next, qrcode, resend, server-only) y con las versiones exactas del candado original."
+  }
+ ]
+}

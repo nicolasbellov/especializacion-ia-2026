@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   Tenant site themes (H148)
+   Everything below is scoped to [data-site-theme] / [data-booking-theme].
+   Pages that do not set those attributes are not affected.
+   ────────────────────────────────────────────────────────────────────────── */
+
+@theme inline {
+  --color-site-bg: var(--site-bg);
+  --color-site-surface: var(--site-surface);
+  --color-site-rose: var(--site-rose);
+  --color-site-rose-deep: var(--site-rose-deep);
+  --color-site-gold: var(--site-gold);
+  --color-site-ink: var(--site-ink);
+  --color-site-ink-soft: var(--site-ink-soft);
+  --color-site-black: var(--site-black);
+  --font-site-display: var(--site-font-display);
+  --font-site-text: var(--site-font-text);
+}
+
+[data-site-theme="rose-ivory"],
+[data-booking-theme="rose-ivory"] {
+  --site-bg: #fbf6ec; /* marfil */
+  --site-surface: #fffdf8;
+  --site-rose: #e8cbc7; /* rosa empolvado */
+  --site-rose-deep: #8c4a55;
+  --site-gold: #b8893b;
+  --site-ink: #241a17;
+  --site-ink-soft: #5f4f49;
+  --site-black: #0b0b0b; /* negro del logo */
+  --site-font-display: var(--font-poiret-one), "Century Gothic", "Trebuchet MS", sans-serif;
+  --site-font-text: var(--font-hanken-grotesk), system-ui, sans-serif;
+}
+
+/* The page canvas (visible on overscroll) follows the theme only on themed pages. */
+:root:has([data-site-theme="rose-ivory"]),
+:root:has([data-booking-theme="rose-ivory"]) {
+  --background: #fbf6ec;
+  --foreground: #241a17;
+}
+
+/* One orchestrated moment on load: the hero photograph is unveiled. */
+@keyframes site-reveal {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+[data-site-theme] .site-reveal {
+  animation: site-reveal 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-site-theme] .site-reveal {
+    animation: none;
+  }
+}
+
+/* Public booking flow, re-skinned for a themed tenant.
+   The flow is written against the default dark palette (slate/cyan/teal/…).
+   Tailwind v4 resolves those utilities through --color-* variables, so a
+   themed tenant only redefines the variables inside its own subtree. The
+   markup and the default (unthemed) rendering stay untouched. */
+[data-booking-theme="rose-ivory"] {
+  font-family: var(--site-font-text);
+
+  --color-white: #1c1411;
+  --color-slate-950: #fbf6ec;
+  --color-slate-900: #fffdf8;
+  --color-slate-800: #ecdcd3;
+  --color-slate-700: #dcc5bb;
+  --color-slate-600: #c4a69c;
+  --color-slate-500: #7b6861;
+  --color-slate-400: #66554f;
+  --color-slate-300: #4a3c37;
+  --color-slate-200: #33282a;
+  --color-slate-100: #241a17;
+
+  --color-cyan-50: #4a2029;
+  --color-cyan-100: #5e2f38;
+  --color-cyan-200: #6f3a44;
+  --color-cyan-300: #8c4a55;
+  --color-cyan-400: #b06e79;
+  --color-cyan-950: #e8cbc7;
+
+  --color-teal-200: #6d4e17;
+  --color-teal-300: #86611d;
+  --color-teal-400: #b8893b;
+
+  --color-amber-100: #5a3d08;
+  --color-amber-200: #6b4a0c;
+  --color-amber-400: #b77d14;
+  --color-amber-500: #b77d14;
+  --color-amber-950: #f1d59c;
+
+  --color-rose-100: #6d1320;
+  --color-rose-300: #a3202f;
+  --color-rose-400: #c44a57;
+  --color-rose-950: #f3c4c4;
+
+  --color-emerald-50: #0f2e1f;
+  --color-emerald-100: #123524;
+  --color-emerald-200: #123524;
+  --color-emerald-300: #14432c;
+  --color-emerald-400: #3f8a63;
+  --color-emerald-950: #cfe6d5;
+}
+
+/* Narrow screens: the request form sits inside three nested boxes, which left
+   it a very narrow column. Inside this theme the two inner boxes are flattened
+   so the form gets the width back. Other tenants keep the original layout. */
+@media (max-width: 639px) {
+  [data-booking-theme="rose-ivory"] #time-section {
+    padding: 1.25rem 1rem;
+  }
+
+  [data-booking-theme="rose-ivory"] #customer-section {
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+  }
+
+  [data-booking-theme="rose-ivory"] #customer-section > div:last-child {
+    padding: 1.25rem 1rem;
+  }
+
+  /* Summary rows: keep label and value apart and let long values wrap. */
+  [data-booking-theme="rose-ivory"] #customer-section form dl > div {
+    gap: 1rem;
+    align-items: baseline;
+  }
+
+  [data-booking-theme="rose-ivory"] #customer-section form dl dt {
+    flex-shrink: 0;
+  }
+
+  [data-booking-theme="rose-ivory"] #customer-section form dl dd {
+    min-width: 0;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+}
+
+[data-booking-theme="rose-ivory"] :is(h1, h2, h3) {
+  font-family: var(--site-font-display);
+  font-weight: 400;
+  letter-spacing: 0;
+}

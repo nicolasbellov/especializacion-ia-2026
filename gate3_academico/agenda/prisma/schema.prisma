@@ -1,0 +1,610 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum AppointmentStatus {
+  pending
+  confirmed
+  arrived
+  in_progress
+  completed
+  cancelled
+  no_show
+  rescheduled
+}
+
+enum TenantRole {
+  owner
+  admin
+  professional
+  staff
+}
+
+enum MembershipAuditEventType {
+  membership_activated
+  membership_deactivated
+  role_granted
+  role_revoked
+  professional_linked
+  professional_changed
+  professional_unlinked
+  membership_created
+
+  @@map("membership_audit_event_type")
+}
+
+enum ResourceAllocationMode {
+  dedicated
+  shared
+}
+
+enum PasswordRecoveryDeliveryJobStatus {
+  pending
+  processing
+  accepted
+  rejected
+  indeterminate
+  suppressed
+  dead
+
+  @@map("password_recovery_delivery_job_status")
+}
+
+model Tenant {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String
+  slug      String   @unique
+  legalName String?  @map("legal_name")
+  taxId     String?  @map("tax_id")
+  email     String?
+  phone     String?
+  address   String?
+  timezone  String
+  isActive  Boolean  @default(true) @map("is_active")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  customers             Customer[]
+  serviceCategories     ServiceCategory[]
+  services              Service[]
+  professionals         Professional[]
+  specialties           Specialty[]
+  resources             Resource[]
+  appointments          Appointment[]
+  professionalServices  ProfessionalService[]
+  professionalResources ProfessionalResource[]
+
+  workingHours         WorkingHour[]
+  scheduleBlocks       ScheduleBlock[]
+  appointmentHistories AppointmentHistory[]
+  memberships          TenantMembership[]
+  membershipAuditLogs  MembershipAuditLog[]
+  bookingPolicy        TenantBookingPolicy?
+
+  @@map("tenants")
+}
+
+model TenantBookingPolicy {
+  id                      String   @id @default(uuid()) @db.Uuid
+  tenantId                String   @unique @map("tenant_id") @db.Uuid
+  minBookingNoticeMinutes Int      @default(0) @map("min_booking_notice_minutes")
+  maxBookingAdvanceDays   Int      @default(90) @map("max_booking_advance_days")
+  /// H148: minimum idle gap (preparation/cleanup) required between two blocking
+  /// appointments of the same professional or resource. 0 = back-to-back allowed.
+  appointmentBufferMinutes Int     @default(0) @map("appointment_buffer_minutes")
+  createdAt               DateTime @default(now()) @map("created_at")
+  updatedAt               DateTime @updatedAt @map("updated_at")
+
+  tenant Tenant @relation(fields: [tenantId], references: [id])
+
+  @@map("tenant_booking_policies")
+}
+
+model AppUser {
+  id                       String    @id @default(uuid()) @db.Uuid
+  name                     String
+  email                    String    @unique
+  normalizedEmail          String    @unique @map("normalized_email")
+  passwordHash             String    @map("password_hash")
+  isActive                 Boolean   @default(true) @map("is_active")
+  credentialsInitializedAt DateTime? @map("credentials_initialized_at")
+  passwordChangedAt        DateTime? @map("password_changed_at")
+  createdAt                DateTime  @default(now()) @map("created_at")
+  updatedAt                DateTime  @updatedAt @map("updated_at")
+
+  memberships                  TenantMembership[]
+  passwordSetupTokens          AppUserPasswordSetupToken[]
+  passwordResetTokens          AppUserPasswordResetToken[]
+  securityAuditEvents          AppUserSecurityAuditEvent[]
+  passwordRecoveryDeliveryJobs PasswordRecoveryDeliveryJob[]
+
+  @@map("app_users")
+}
+
+model TenantMembership {
+  id             String   @id @default(uuid()) @db.Uuid
+  tenantId       String   @map("tenant_id") @db.Uuid
+  userId         String   @map("user_id") @db.Uuid
+  professionalId String?  @map("professional_id") @db.Uuid
+  isActive       Boolean  @default(true) @map("is_active")
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  tenant       Tenant        @relation(fields: [tenantId], references: [id])
+  user         AppUser       @relation(fields: [userId], references: [id])
+  professional Professional? @relation(fields: [tenantId, professionalId], references: [tenantId, id], onDelete: Restrict, onUpdate: Cascade)
+
+  roles                      TenantMembershipRole[]
+  auditLogsAsTarget          MembershipAuditLog[]        @relation("AuditLogTargetMembership")
+  auditLogsAsActor           MembershipAuditLog[]        @relation("AuditLogActorMembership")
+  passwordSetupTokensCreated AppUserPasswordSetupToken[] @relation("PasswordSetupTokensCreated")
+  scheduleBlocksCreated      ScheduleBlock[]             @relation("ScheduleBlockCreatedByMembership")
+  scheduleBlocksDeactivated  ScheduleBlock[]             @relation("ScheduleBlockDeactivatedByMembership")
+
+  @@unique([tenantId, userId])
+  @@unique([professionalId])
+  @@unique([tenantId, professionalId])
+  @@index([tenantId])
+  @@index([userId])
+  @@map("tenant_memberships")
+}
+
+model AppUserPasswordSetupToken {
+  id                    String    @id @default(uuid()) @db.Uuid
+  userId                String    @map("user_id") @db.Uuid
+  tokenHash             String    @unique @map("token_hash")
+  expiresAt             DateTime  @map("expires_at")
+  usedAt                DateTime? @map("used_at")
+  revokedAt             DateTime? @map("revoked_at")
+  createdAt             DateTime  @default(now()) @map("created_at")
+  createdByMembershipId String?   @map("created_by_membership_id") @db.Uuid
+
+  user AppUser @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  createdByMembership TenantMembership? @relation("PasswordSetupTokensCreated", fields: [createdByMembershipId], references: [id], onDelete: SetNull)
+
+  @@index([userId, usedAt, revokedAt, expiresAt])
+  @@index([createdByMembershipId])
+  @@map("app_user_password_setup_tokens")
+}
+
+model AppUserPasswordResetToken {
+  id                 String    @id @default(uuid()) @db.Uuid
+  userId             String    @map("user_id") @db.Uuid
+  tokenHash          String    @unique @map("token_hash")
+  expiresAt          DateTime  @map("expires_at")
+  usedAt             DateTime? @map("used_at")
+  revokedAt          DateTime? @map("revoked_at")
+  createdAt          DateTime  @default(now()) @map("created_at")
+  deliveryStatus     String    @default("pending") @map("delivery_status") @db.VarChar(32)
+  deliveryReasonCode String?   @map("delivery_reason_code") @db.VarChar(64)
+  deliveryResolvedAt DateTime? @map("delivery_resolved_at")
+  providerMessageId  String?   @map("provider_message_id") @db.VarChar(255)
+  correlationId      String    @unique @map("correlation_id") @db.Uuid
+
+  user AppUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  recoveryDeliveryJob PasswordRecoveryDeliveryJob?
+
+  @@index([userId, usedAt, revokedAt, expiresAt])
+  @@index([createdAt])
+  @@map("app_user_password_reset_tokens")
+}
+
+model PasswordRecoveryRateLimitBucket {
+  id              String   @id @default(uuid()) @db.Uuid
+  keyType         String   @map("key_type") @db.VarChar(32)
+  keyHash         String   @map("key_hash") @db.Char(64)
+  windowStartedAt DateTime @map("window_started_at")
+  requestCount    Int      @default(0) @map("request_count")
+  expiresAt       DateTime @map("expires_at")
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  @@unique([keyType, keyHash, windowStartedAt])
+  @@index([expiresAt])
+  @@map("password_recovery_rate_limit_buckets")
+}
+
+model AppUserSecurityAuditEvent {
+  id                String   @id @default(uuid()) @db.Uuid
+  userId            String?  @map("user_id") @db.Uuid
+  eventType         String   @map("event_type") @db.VarChar(64)
+  correlationId     String?  @map("correlation_id") @db.Uuid
+  subjectKeyHash    String?  @map("subject_key_hash") @db.Char(64)
+  providerMessageId String?  @map("provider_message_id") @db.VarChar(255)
+  reasonCode        String?  @map("reason_code") @db.VarChar(64)
+  createdAt         DateTime @default(now()) @map("created_at")
+
+  user AppUser? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+  @@index([eventType, createdAt])
+  @@index([correlationId])
+  @@index([createdAt])
+  @@map("app_user_security_audit_events")
+}
+
+model PasswordRecoveryDeliveryJob {
+  id                 String                            @id @default(uuid()) @db.Uuid
+  requestFingerprint String                            @map("request_fingerprint") @db.Char(64)
+  recipientEncrypted String?                           @map("recipient_encrypted") @db.Text
+  appUserId          String?                           @map("app_user_id") @db.Uuid
+  resetTokenId       String?                           @unique @map("reset_token_id") @db.Uuid
+  status             PasswordRecoveryDeliveryJobStatus @default(pending)
+  attempts           Int                               @default(0)
+  nextAttemptAt      DateTime                          @default(now()) @map("next_attempt_at")
+  lockedAt           DateTime?                         @map("locked_at")
+  lockedBy           String?                           @map("locked_by") @db.VarChar(64)
+  acceptedAt         DateTime?                         @map("accepted_at")
+  rejectedAt         DateTime?                         @map("rejected_at")
+  indeterminateAt    DateTime?                         @map("indeterminate_at")
+  completedAt        DateTime?                         @map("completed_at")
+  providerMessageId  String?                           @map("provider_message_id") @db.VarChar(255)
+  idempotencyKey     String                            @unique @map("idempotency_key") @db.VarChar(128)
+  lastErrorCode      String?                           @map("last_error_code") @db.VarChar(64)
+  expiresAt          DateTime                          @map("expires_at")
+  createdAt          DateTime                          @default(now()) @map("created_at")
+  updatedAt          DateTime                          @updatedAt @map("updated_at")
+
+  user       AppUser?                   @relation(fields: [appUserId], references: [id], onDelete: SetNull)
+  resetToken AppUserPasswordResetToken? @relation(fields: [resetTokenId], references: [id], onDelete: SetNull)
+
+  @@index([requestFingerprint])
+  @@index([status, nextAttemptAt, createdAt])
+  @@index([status, lockedAt])
+  @@index([expiresAt])
+  @@index([appUserId])
+  @@map("password_recovery_delivery_jobs")
+}
+
+model TenantMembershipRole {
+  id           String     @id @default(uuid()) @db.Uuid
+  membershipId String     @map("membership_id") @db.Uuid
+  role         TenantRole
+  createdAt    DateTime   @default(now()) @map("created_at")
+
+  membership TenantMembership @relation(fields: [membershipId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([membershipId, role])
+  @@index([membershipId])
+  @@map("tenant_membership_roles")
+}
+
+model MembershipAuditLog {
+  id                       String                   @id @default(uuid()) @db.Uuid
+  tenantId                 String                   @map("tenant_id") @db.Uuid
+  membershipId             String                   @map("membership_id") @db.Uuid
+  targetUserId             String                   @map("target_user_id") @db.Uuid
+  actorMembershipId        String                   @map("actor_membership_id") @db.Uuid
+  actorUserId              String                   @map("actor_user_id") @db.Uuid
+  actorRole                TenantRole               @map("actor_role")
+  eventType                MembershipAuditEventType @map("event_type")
+  role                     TenantRole?
+  previousProfessionalId   String?                  @map("previous_professional_id") @db.Uuid
+  newProfessionalId        String?                  @map("new_professional_id") @db.Uuid
+  previousMembershipActive Boolean?                 @map("previous_membership_active")
+  newMembershipActive      Boolean?                 @map("new_membership_active")
+  createdAt                DateTime                 @default(now()) @map("created_at")
+
+  tenant          Tenant           @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  membership      TenantMembership @relation("AuditLogTargetMembership", fields: [membershipId], references: [id], onDelete: Restrict)
+  actorMembership TenantMembership @relation("AuditLogActorMembership", fields: [actorMembershipId], references: [id], onDelete: Restrict)
+
+  @@index([tenantId, createdAt])
+  @@index([tenantId, eventType, createdAt])
+  @@index([membershipId, createdAt])
+  @@index([actorMembershipId, createdAt])
+  @@map("membership_audit_logs")
+}
+
+model Customer {
+  id         String   @id @default(uuid()) @db.Uuid
+  tenantId   String   @map("tenant_id") @db.Uuid
+  firstName  String   @map("first_name")
+  lastName   String?  @map("last_name")
+  email      String?
+  phone      String?
+  documentId String?  @map("document_id")
+  notes      String?
+  isActive   Boolean  @default(true) @map("is_active")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  tenant       Tenant        @relation(fields: [tenantId], references: [id])
+  appointments Appointment[]
+
+  @@index([tenantId])
+  @@index([tenantId, phone])
+  @@index([tenantId, documentId])
+  @@map("customers")
+}
+
+model ServiceCategory {
+  id           String   @id @default(uuid()) @db.Uuid
+  tenantId     String   @map("tenant_id") @db.Uuid
+  name         String
+  description  String?
+  displayOrder Int      @default(0) @map("display_order")
+  isActive     Boolean  @default(true) @map("is_active")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  tenant   Tenant    @relation(fields: [tenantId], references: [id])
+  services Service[]
+
+  @@index([tenantId])
+  @@index([tenantId, isActive])
+  @@map("service_categories")
+}
+
+model Service {
+  id                String   @id @default(uuid()) @db.Uuid
+  tenantId          String   @map("tenant_id") @db.Uuid
+  serviceCategoryId String?  @map("service_category_id") @db.Uuid
+  name              String
+  description       String?
+  durationMinutes   Int      @map("duration_minutes")
+  priceAmount       Decimal? @map("price_amount")
+  /// H148: when true, priceAmount is a starting ("desde") reference price, not a
+  /// fixed price. priceAmount keeps its meaning (an amount in `currency`).
+  priceIsStartingFrom Boolean @default(false) @map("price_is_starting_from")
+  currency          String?
+  requiresResource  Boolean  @default(false) @map("requires_resource")
+  isActive          Boolean  @default(true) @map("is_active")
+  createdAt         DateTime @default(now()) @map("created_at")
+  updatedAt         DateTime @updatedAt @map("updated_at")
+
+  tenant               Tenant                @relation(fields: [tenantId], references: [id])
+  serviceCategory      ServiceCategory?      @relation(fields: [serviceCategoryId], references: [id])
+  appointments         Appointment[]
+  professionalServices ProfessionalService[]
+
+  @@index([tenantId])
+  @@index([tenantId, serviceCategoryId])
+  @@index([tenantId, isActive])
+  @@map("services")
+}
+
+model Professional {
+  id          String   @id @default(uuid()) @db.Uuid
+  tenantId    String   @map("tenant_id") @db.Uuid
+  displayName String   @map("display_name")
+  email       String?
+  phone       String?
+  /// DEPRECATED (H131): legacy free-text specialty. Read-only for historical
+  /// records; new writes must use `specialtyId`/`mainSpecialty` (Specialty catalog).
+  /// Scheduled for removal once existing rows are migrated. See docs checkpoint 2026-07-22.
+  specialty   String?
+  specialtyId String?  @map("specialty_id") @db.Uuid
+  isActive    Boolean  @default(true) @map("is_active")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  tenant        Tenant        @relation(fields: [tenantId], references: [id])
+  mainSpecialty Specialty?    @relation(fields: [specialtyId], references: [id], onDelete: SetNull)
+  appointments  Appointment[]
+
+  workingHours                  WorkingHour[]
+  scheduleBlocks                ScheduleBlock[]
+  professionalServices          ProfessionalService[]
+  appointmentHistoryFromEntries AppointmentHistory[]   @relation("AppointmentHistoryFromProfessional")
+  appointmentHistoryToEntries   AppointmentHistory[]   @relation("AppointmentHistoryToProfessional")
+  membership                    TenantMembership?
+  professionalResources         ProfessionalResource[]
+
+  @@unique([tenantId, id])
+  @@index([tenantId])
+  @@index([tenantId, isActive])
+  @@index([tenantId, specialtyId])
+  @@map("professionals")
+}
+
+model Specialty {
+  id             String   @id @default(uuid()) @db.Uuid
+  tenantId       String   @map("tenant_id") @db.Uuid
+  name           String
+  normalizedName String   @map("normalized_name")
+  isActive       Boolean  @default(true) @map("is_active")
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  tenant        Tenant         @relation(fields: [tenantId], references: [id])
+  professionals Professional[]
+
+  @@unique([tenantId, normalizedName])
+  @@index([tenantId])
+  @@index([tenantId, isActive])
+  @@map("specialties")
+}
+
+model Resource {
+  id             String                 @id @default(uuid()) @db.Uuid
+  tenantId       String                 @map("tenant_id") @db.Uuid
+  name           String
+  type           String?
+  description    String?
+  capacity       Int                    @default(1)
+  allocationMode ResourceAllocationMode @default(shared) @map("allocation_mode")
+  isActive       Boolean                @default(true) @map("is_active")
+  createdAt      DateTime               @default(now()) @map("created_at")
+  updatedAt      DateTime               @updatedAt @map("updated_at")
+
+  tenant                        Tenant                 @relation(fields: [tenantId], references: [id])
+  appointments                  Appointment[]
+  appointmentHistoryFromEntries AppointmentHistory[]   @relation("AppointmentHistoryFromResource")
+  appointmentHistoryToEntries   AppointmentHistory[]   @relation("AppointmentHistoryToResource")
+  professionalResources         ProfessionalResource[]
+
+  @@unique([tenantId, id])
+  @@index([tenantId])
+  @@index([tenantId, isActive])
+  @@map("resources")
+}
+
+model ProfessionalService {
+  id             String   @id @default(cuid())
+  tenantId       String   @map("tenant_id") @db.Uuid
+  professionalId String   @map("professional_id") @db.Uuid
+  serviceId      String   @map("service_id") @db.Uuid
+  isActive       Boolean  @default(true) @map("is_active")
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  tenant       Tenant       @relation(fields: [tenantId], references: [id])
+  professional Professional @relation(fields: [professionalId], references: [id])
+  service      Service      @relation(fields: [serviceId], references: [id])
+
+  @@unique([tenantId, professionalId, serviceId])
+  @@index([tenantId])
+  @@index([tenantId, serviceId])
+  @@index([tenantId, professionalId])
+  @@map("professional_services")
+}
+
+model ProfessionalResource {
+  id             String   @id @default(uuid()) @db.Uuid
+  tenantId       String   @map("tenant_id") @db.Uuid
+  professionalId String   @map("professional_id") @db.Uuid
+  resourceId     String   @map("resource_id") @db.Uuid
+  isActive       Boolean  @default(true) @map("is_active")
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  tenant       Tenant       @relation(fields: [tenantId], references: [id])
+  professional Professional @relation(fields: [tenantId, professionalId], references: [tenantId, id])
+  resource     Resource     @relation(fields: [tenantId, resourceId], references: [tenantId, id])
+
+  @@unique([tenantId, professionalId, resourceId])
+  @@index([tenantId, professionalId, isActive])
+  @@index([tenantId, resourceId, isActive])
+  @@map("professional_resources")
+}
+
+model WorkingHour {
+  id             String   @id @default(uuid()) @db.Uuid
+  tenantId       String   @map("tenant_id") @db.Uuid
+  professionalId String   @map("professional_id") @db.Uuid
+  dayOfWeek      Int      @map("day_of_week")
+  startMinute    Int      @map("start_minute")
+  endMinute      Int      @map("end_minute")
+  isActive       Boolean  @default(true) @map("is_active")
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  tenant       Tenant       @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  professional Professional @relation(fields: [professionalId], references: [id], onDelete: Restrict)
+
+  @@index([tenantId, isActive])
+  @@index([tenantId, professionalId, dayOfWeek, isActive])
+  @@map("working_hours")
+}
+
+model Appointment {
+  id                 String            @id @default(uuid()) @db.Uuid
+  tenantId           String            @map("tenant_id") @db.Uuid
+  customerId         String            @map("customer_id") @db.Uuid
+  serviceId          String            @map("service_id") @db.Uuid
+  professionalId     String            @map("professional_id") @db.Uuid
+  resourceId         String?           @map("resource_id") @db.Uuid
+  startAt            DateTime          @map("start_at")
+  endAt              DateTime          @map("end_at")
+  durationMinutes    Int               @map("duration_minutes")
+  priceAmount        Decimal?          @map("price_amount")
+  currency           String?
+  status             AppointmentStatus @default(pending)
+  notes              String?
+  cancelledAt        DateTime?         @map("cancelled_at")
+  cancellationReason String?           @map("cancellation_reason")
+  rescheduledFromId  String?           @unique @map("rescheduled_from_id") @db.Uuid
+  createdAt          DateTime          @default(now()) @map("created_at")
+  updatedAt          DateTime          @updatedAt @map("updated_at")
+
+  tenant          Tenant               @relation(fields: [tenantId], references: [id])
+  customer        Customer             @relation(fields: [customerId], references: [id])
+  service         Service              @relation(fields: [serviceId], references: [id])
+  professional    Professional         @relation(fields: [professionalId], references: [id])
+  resource        Resource?            @relation(fields: [resourceId], references: [id])
+  historyEntries  AppointmentHistory[]
+  rescheduledFrom Appointment?         @relation("AppointmentReschedule", fields: [rescheduledFromId], references: [id], onDelete: SetNull)
+  rescheduledTo   Appointment?         @relation("AppointmentReschedule")
+
+  @@index([tenantId])
+  @@index([tenantId, startAt])
+  @@index([tenantId, professionalId, startAt])
+  @@index([tenantId, resourceId, startAt])
+  @@index([tenantId, status])
+  @@map("appointments")
+}
+
+model ScheduleBlock {
+  id                        String      @id @default(uuid()) @db.Uuid
+  tenantId                  String      @map("tenant_id") @db.Uuid
+  professionalId            String      @map("professional_id") @db.Uuid
+  startAt                   DateTime    @map("start_at")
+  endAt                     DateTime    @map("end_at")
+  reason                    String?
+  notes                     String?
+  isActive                  Boolean     @default(true) @map("is_active")
+  createdByMembershipId     String?     @map("created_by_membership_id") @db.Uuid
+  createdByRole             TenantRole? @map("created_by_role")
+  deactivatedAt             DateTime?   @map("deactivated_at")
+  deactivatedByMembershipId String?     @map("deactivated_by_membership_id") @db.Uuid
+  createdAt                 DateTime    @default(now()) @map("created_at")
+  updatedAt                 DateTime    @updatedAt @map("updated_at")
+
+  tenant       Tenant       @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  professional Professional @relation(fields: [professionalId], references: [id], onDelete: Restrict)
+
+  createdByMembership     TenantMembership? @relation("ScheduleBlockCreatedByMembership", fields: [createdByMembershipId], references: [id], onDelete: SetNull)
+  deactivatedByMembership TenantMembership? @relation("ScheduleBlockDeactivatedByMembership", fields: [deactivatedByMembershipId], references: [id], onDelete: SetNull)
+
+  @@index([tenantId])
+  @@index([tenantId, isActive])
+  @@index([tenantId, professionalId, startAt])
+  @@index([tenantId, professionalId, isActive])
+  @@index([createdByMembershipId])
+  @@index([deactivatedByMembershipId])
+  @@map("schedule_blocks")
+}
+
+model AppointmentHistory {
+  id                 String             @id @default(uuid()) @db.Uuid
+  tenantId           String             @map("tenant_id") @db.Uuid
+  appointmentId      String             @map("appointment_id") @db.Uuid
+  eventType          String             @map("event_type")
+  fromStatus         AppointmentStatus? @map("from_status")
+  toStatus           AppointmentStatus? @map("to_status")
+  fromStartAt        DateTime?          @map("from_start_at")
+  toStartAt          DateTime?          @map("to_start_at")
+  fromEndAt          DateTime?          @map("from_end_at")
+  toEndAt            DateTime?          @map("to_end_at")
+  fromProfessionalId String?            @map("from_professional_id") @db.Uuid
+  toProfessionalId   String?            @map("to_professional_id") @db.Uuid
+  fromResourceId     String?            @map("from_resource_id") @db.Uuid
+  toResourceId       String?            @map("to_resource_id") @db.Uuid
+  reason             String?
+  notes              String?
+  actorType          String             @default("system") @map("actor_type")
+  actorLabel         String?            @map("actor_label")
+  createdAt          DateTime           @default(now()) @map("created_at")
+
+  tenant           Tenant        @relation(fields: [tenantId], references: [id])
+  appointment      Appointment   @relation(fields: [appointmentId], references: [id])
+  fromProfessional Professional? @relation("AppointmentHistoryFromProfessional", fields: [fromProfessionalId], references: [id])
+  toProfessional   Professional? @relation("AppointmentHistoryToProfessional", fields: [toProfessionalId], references: [id])
+  fromResource     Resource?     @relation("AppointmentHistoryFromResource", fields: [fromResourceId], references: [id])
+  toResource       Resource?     @relation("AppointmentHistoryToResource", fields: [toResourceId], references: [id])
+
+  @@index([tenantId])
+  @@index([appointmentId])
+  @@index([tenantId, appointmentId, createdAt])
+  @@index([tenantId, createdAt])
+  @@index([tenantId, eventType])
+  @@map("appointment_history")
+}

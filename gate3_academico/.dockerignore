@@ -1,0 +1,14 @@
+# Contexto de la imagen de la agenda: solo su codigo y el verificador.
+**
+!agenda/
+!agenda/**
+!reproduccion/
+!reproduccion/interacciones.json
+!reproduccion/verificar.mjs
+agenda/node_modules
+agenda/.next
+agenda/generated
+agenda/.env*
+agenda/*.md
+agenda/procedencia.json
+agenda/Dockerfile
