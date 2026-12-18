@@ -1,0 +1,2313 @@
+{
+ "tipo": "grabacion",
+ "version": "gate3-final",
+ "aviso": "Pelicula academica del Gate 3, armada con grabaciones de ejecuciones reales sobre un clon limpio del release academico, en un equipo local y con datos sinteticos. No es una ejecucion en vivo, no es una aprobacion academica y no muestra una integracion desplegada. Toda la evidencia es del modo offline: no se ejecuto Gemini ni ChromaDB.",
+ "archivo": "salidas/pelicula_gate3_final.mp4",
+ "sha256": "8fb53ba9e6f9352afd5122b51d600286cfea3a09d5cd66a0d6e6de5cee1eca8e",
+ "masterizado": "2026-12-18T05:21:35.759Z",
+ "duracion_segundos": 478.57,
+ "duracion": "7:58",
+ "objetivo_segundos": 475,
+ "holgura_segundos": 25,
+ "dentro_del_objetivo": true,
+ "entre_seis_y_siete_minutos": false,
+ "tope_documentado_segundos": 480,
+ "dentro_del_tope_documentado": true,
+ "tope_documentado_nota": "480 s es el tope de la defensa en vivo de ocho minutos (docs/defensa.md), el unico limite escrito en el repositorio. La entrega paso a ser un video, y el limite oficial de ese video no consta en el repositorio: debe confirmarse en la fuente del curso. La pelicula se produjo para no superarlo; si lo supera, este registro lo dice (dentro_del_tope_documentado) y no por eso deja de cumplir su objetivo de produccion.",
+ "video": {
+  "codec": "h264",
+  "ancho": 1920,
+  "alto": 1080,
+  "cuadros_por_segundo": 30,
+  "cuadros": 14357
+ },
+ "audio": {
+  "codec": "aac",
+  "frecuencia": 48000,
+  "canales": 2,
+  "duracion_segundos": 478.57,
+  "sonoridad_objetivo": "-16 LUFS, pico real -1,5 dB",
+  "sonoridad_de_la_mezcla_antes_de_normalizar": -26.16
+ },
+ "voz": {
+  "nombre": "em_alex",
+  "motor": "Kokoro-82M v1.0",
+  "idioma": "es-419",
+  "licencia": "Apache 2.0",
+  "velocidad": 0.9,
+  "narracion_generada": "2026-12-18T05:02:07Z",
+  "frases_por_origen": {
+   "nueva": 42,
+   "v3": 26,
+   "v2": 0
+  },
+  "tipo": "sintetica, generada por IA en este equipo; no imita a ninguna persona"
+ },
+ "guion_sha256": "b1262bab2a601c933f56510fe8db4bd2256ff1dd393849ae53712424ed8a4843",
+ "partes": {
+  "capstone_certificado_segundos": 71.77,
+  "integracion_experimental_v3_segundos": 193.33,
+  "comunes_segundos": 213.47
+ },
+ "bloques": [
+  {
+   "id": "apertura",
+   "titulo": "Apertura",
+   "tipo": "escena",
+   "ambito": "general",
+   "criterios": [
+    "C8"
+   ],
+   "desde_segundos": 0,
+   "hasta_segundos": 24.07
+  },
+  {
+   "id": "contexto",
+   "titulo": "Contexto y problema",
+   "tipo": "escena",
+   "ambito": "general",
+   "criterios": [
+    "C1"
+   ],
+   "desde_segundos": 24.07,
+   "hasta_segundos": 60.4
+  },
+  {
+   "id": "repositorio",
+   "titulo": "El repositorio y su arranque",
+   "tipo": "extractos",
+   "ambito": "general",
+   "criterios": [
+    "C7",
+    "C4",
+    "C8"
+   ],
+   "desde_segundos": 60.4,
+   "hasta_segundos": 106.77
+  },
+  {
+   "id": "capstone-arquitectura",
+   "titulo": "Capstone certificado · Arquitectura",
+   "tipo": "escena",
+   "ambito": "capstone",
+   "criterios": [
+    "C1",
+    "C3",
+    "C4"
+   ],
+   "desde_segundos": 106.77,
+   "hasta_segundos": 154.67
+  },
+  {
+   "id": "capstone-ejecucion",
+   "titulo": "Capstone certificado · En ejecución",
+   "tipo": "extractos",
+   "ambito": "capstone",
+   "criterios": [
+    "C2",
+    "C4",
+    "C6",
+    "C8"
+   ],
+   "desde_segundos": 154.67,
+   "hasta_segundos": 178.53
+  },
+  {
+   "id": "puente",
+   "titulo": "Integración experimental V3",
+   "tipo": "escena",
+   "ambito": "v3",
+   "criterios": [
+    "C1",
+    "C8"
+   ],
+   "desde_segundos": 178.53,
+   "hasta_segundos": 202.8
+  },
+  {
+   "id": "experiencia",
+   "titulo": "Integración experimental V3 · La experiencia real",
+   "tipo": "toma",
+   "ambito": "v3",
+   "criterios": [
+    "C2",
+    "C3",
+    "C6",
+    "C8"
+   ],
+   "desde_segundos": 202.8,
+   "hasta_segundos": 335.57
+  },
+  {
+   "id": "arquitectura-v3",
+   "titulo": "Integración experimental V3 · Arquitectura y garantías",
+   "tipo": "escena",
+   "ambito": "v3",
+   "criterios": [
+    "C1",
+    "C3",
+    "C6"
+   ],
+   "desde_segundos": 335.57,
+   "hasta_segundos": 371.87
+  },
+  {
+   "id": "evaluacion",
+   "titulo": "Las pruebas, ejecutadas",
+   "tipo": "extractos",
+   "ambito": "general",
+   "criterios": [
+    "C5",
+    "C6",
+    "C2"
+   ],
+   "desde_segundos": 371.87,
+   "hasta_segundos": 424.53
+  },
+  {
+   "id": "resultados",
+   "titulo": "Resultados",
+   "tipo": "escena",
+   "ambito": "general",
+   "criterios": [
+    "C5",
+    "C7"
+   ],
+   "desde_segundos": 424.53,
+   "hasta_segundos": 438.93
+  },
+  {
+   "id": "cierre",
+   "titulo": "Cierre",
+   "tipo": "escena",
+   "ambito": "general",
+   "criterios": [
+    "C8",
+    "C1",
+    "C6"
+   ],
+   "desde_segundos": 438.93,
+   "hasta_segundos": 478.57
+  }
+ ],
+ "release": {
+  "repositorio": "github.com/nicolasbellov/especializacion-ia-2026",
+  "rama": "release/gate3-academico",
+  "etiqueta": "gate3-academico-1.0",
+  "carpeta": "gate3_academico",
+  "commit_de_la_aplicacion": "665c9922e11c9615a6f50f6a7a2e51f80ec27729",
+  "asistente": {
+   "interpretacion": 56,
+   "integracion": 47
+  },
+  "suite": {
+   "aprobadas": 806,
+   "omitidas": 3,
+   "subtests": 92
+  },
+  "gate": {
+   "puntaje": 96.8,
+   "resultado": "APRUEBA"
+  },
+  "instalacion_limpia_segundos": 115,
+  "nota": "La pelicula corresponde a esta version: las dos tomas se grabaron sobre un clon limpio cuyo ultimo commit que cambia gate3_academico/ es este. Los commits posteriores del release solo agregan documentacion en docs/."
+ },
+ "toma_del_release": {
+  "archivo": "tomas/release.mp4",
+  "sha256": "0d8067de575f121f407b76e8c0efd214aab48ce42b1cb99320779c25152ce158",
+  "grabado": "2026-12-18T05:15:04.434Z",
+  "duracion_segundos": 267.396,
+  "clon": {
+   "rama": "release/gate3-academico",
+   "commit": "b4678f4aac8dabc74b459602562f5c9e1b987ab1",
+   "commit_de_la_aplicacion": "665c9922e11c9615a6f50f6a7a2e51f80ec27729",
+   "sin_archivos_locales": true
+  },
+  "plataforma": {
+   "docker": "29.5.2",
+   "compose": "5.8.1",
+   "motor": "Ubuntu 24.04.4 LTS aarch64",
+   "python": "Python 3.12.16"
+  },
+  "procedimiento": {
+   "captura": "capturas de pantalla del navegador automatizado, en tiempo real, a 30 cuadros por segundo",
+   "terminal": "visor propio dentro del navegador: cada orden se teclea con eventos reales de teclado, se ejecuta en el clon y su salida se muestra a medida que el programa la produce",
+   "interfaz": "la interfaz web del Capstone, manejada con el teclado (tabulador, tecleo y Enter reales); ninguna peticion interceptada ni respuesta pregrabada",
+   "cortes": "la pelicula usa los segmentos anotados de cada tramo, a velocidad real, y omite el tiempo entre ellos: la espera de las ordenes largas (entre su lanzamiento y su final) y la del verificador del Gate; cada omision de 2 s o mas se avisa en pantalla",
+   "entorno": "las ordenes corren sin claves ni variables de Compose del equipo; «python» es el del entorno virtual del Capstone"
+  },
+  "medidas": {
+   "arranque_segundos": 12,
+   "asistente": {
+    "interpretacion": [
+     56,
+     0
+    ],
+    "integracion": [
+     47,
+     0
+    ]
+   },
+   "verificador": {
+    "comprobaciones": 39,
+    "fallas": 0
+   },
+   "suite": {
+    "aprobadas": 806,
+    "omitidas": 3,
+    "subtests": 92
+   },
+   "gate": {
+    "puntaje": 96.8,
+    "resultado": "APRUEBA",
+    "codigo_de_salida": 0,
+    "no_compensables": {
+     "NC-1": "PASA",
+     "NC-2": "PASA",
+     "NC-4": "EVALUA",
+     "NC-3": "EVALUA"
+    },
+    "pendientes": [
+     "DEC-7",
+     "CA-07",
+     "CA-09"
+    ]
+   }
+  },
+  "nota": "La pelicula usa los tramos de esta toma, a velocidad real, y omite el tiempo entre ellos. La postproduccion enmarca y rotula; no altera la imagen.",
+  "tramos": [
+   {
+    "id": "version",
+    "tramo": "version",
+    "bloque": "repositorio",
+    "pantalla": "terminal",
+    "de_la_toma_segundos": [
+     0,
+     10.359
+    ],
+    "omitido_antes_segundos": 0,
+    "en_la_pelicula_segundos": [
+     60.4,
+     70.77
+    ],
+    "ordenes": [
+     "git log -1 --format='%h  %s' -- gate3_academico && git status -sb"
+    ],
+    "codigo_de_salida": 0,
+    "segundos_de_la_orden": 0,
+    "comprobado": [
+     "commit de la aplicacion 665c992",
+     "rama release/gate3-academico",
+     "sin cambios locales"
+    ]
+   },
+   {
+    "id": "readme",
+    "tramo": "readme",
+    "bloque": "repositorio",
+    "pantalla": "terminal",
+    "de_la_toma_segundos": [
+     10.36,
+     21.516
+    ],
+    "omitido_antes_segundos": 0,
+    "en_la_pelicula_segundos": [
+     70.77,
+     81.93
+    ],
+    "ordenes": [
+     "sed -n '/^## 2. Arranque/,/^La primera vez/p' gate3_academico/README.md"
+    ],
+    "codigo_de_salida": 0,
+    "segundos_de_la_orden": 0,
+    "comprobado": [
+     "el README trae el procedimiento de arranque"
+    ]
+   },
+   {
+    "id": "arranque",
+    "tramo": "arranque",
+    "bloque": "repositorio",
+    "pantalla": "terminal",
+    "de_la_toma_segundos": [
+     21.516,
+     37.437
+    ],
+    "omitido_antes_segundos": 0,
+    "en_la_pelicula_segundos": [
+     81.93,
+     97.87
+    ],
+    "ordenes": [
+     "cd gate3_academico",
+     "docker compose up -d --build --wait"
+    ],
+    "codigo_de_salida": 0,
+    "segundos_de_la_orden": 12,
+    "comprobado": [
+     "docker compose up termino con codigo 0 en 12 s (imagenes ya construidas)"
+    ]
+   },
+   {
+    "id": "estado",
+    "tramo": "estado",
+    "bloque": "repositorio",
+    "pantalla": "terminal",
+    "de_la_toma_segundos": [
+     37.438,
+     46.325
+    ],
+    "omitido_antes_segundos": 0,
+    "en_la_pelicula_segundos": [
+     97.87,
+     106.77
+    ],
+    "ordenes": [
+     "docker compose ps -a --format 'table {{.Service}}\\t{{.State}}\\t{{.Status}}'"
+    ],
+    "codigo_de_salida": 0,
+    "segundos_de_la_orden": 0.1,
+    "comprobado": [
+     "5 servicios sanos",
+     "la carga de datos termino con codigo 0"
+    ]
+   },
+   {
+    "id": "salud",
+    "tramo": "salud",
+    "bloque": "capstone-ejecucion",
+    "pantalla": "terminal",
+    "de_la_toma_segundos": [
+     46.326,
+     53.371
+    ],
+    "omitido_antes_segundos": 0,
+    "en_la_pelicula_segundos": [
+     154.67,
+     161.7
+    ],
+    "ordenes": [
+     "curl -s http://127.0.0.1:8910/salud"
+    ],
+    "codigo_de_salida": 0,
+    "segundos_de_la_orden": 0,
+    "comprobado": [
+     "estado ok",
+     "modelo activo simulado"
+    ]
+   },
+   {
+    "id": "consulta",
+    "tramo": "consulta",
+    "bloque": "capstone-ejecucion",
+    "pantalla": "interfaz",
+    "de_la_toma_segundos": [
+     54.386,
+     61.84
+    ],
+    "omitido_antes_segundos": 1,
+    "en_la_pelicula_segundos": [
+     161.7,
+     169.17
+    ],
+    "ordenes": null,
+    "codigo_de_salida": null,
+    "segundos_de_la_orden": null,
+    "comprobado": [
+     "HTTP 200",
+     "estado RESPONDIDA",
+     "fuente citada 03_reprogramacion.md",
+     "traza gate2-b98bc54348b24463"
+    ]
+   },
+   {
+    "id": "sin-clave",
+    "tramo": "sin-clave",
+    "bloque": "capstone-ejecucion",
+    "pantalla": "terminal",
+    "de_la_toma_segundos": [
+     62.141,
+     71.501
+    ],
+    "omitido_antes_segundos": 0.3,
+    "en_la_pelicula_segundos": [
+     169.17,
+     178.53
+    ],
+    "ordenes": [
+     "curl -s -i http://127.0.0.1:8911/salud"
+    ],
+    "codigo_de_salida": 0,
+    "segundos_de_la_orden": 0,
+    "comprobado": [
+     "HTTP 503",
+     "modelo activo ninguno",
+     "motivo: falta la clave de Gemini"
+    ]
+   },
+   {
+    "id": "pruebas",
+    "tramo": "pruebas",
+    "bloque": "evaluacion",
+    "pantalla": "terminal",
+    "de_la_toma_segundos": [
+     71.502,
+     85.093
+    ],
+    "omitido_antes_segundos": 0,
+    "en_la_pelicula_segundos": [
+     371.87,
+     385.47
+    ],
+    "ordenes": [
+     "docker compose run --rm pruebas 2>&1 | grep -v -e Container -e DEP0205 -e trace-deprecation"
+    ],
+    "codigo_de_salida": 0,
+    "segundos_de_la_orden": 2.5,
+    "comprobado": [
+     "interpretacion 56 aprobadas, 0 fallas",
+     "integracion 47 aprobadas, 0 fallas"
+    ]
+   },
+   {
+    "id": "verificar",
+    "tramo": "verificar",
+    "bloque": "evaluacion",
+    "pantalla": "terminal",
+    "de_la_toma_segundos": [
+     85.093,
+     96.853
+    ],
+    "omitido_antes_segundos": 0,
+    "en_la_pelicula_segundos": [
+     385.47,
+     397.23
+    ],
+    "ordenes": [
+     "docker compose run --rm verificar 2>&1 | grep -v -e Container -e DEP0205 -e trace-deprecation"
+    ],
+    "codigo_de_salida": 0,
+    "segundos_de_la_orden": 1.7,
+    "comprobado": [
+     "39 comprobaciones, todas coinciden"
+    ]
+   },
+   {
+    "id": "suite",
+    "tramo": "suite",
+    "bloque": "evaluacion",
+    "pantalla": "terminal",
+    "de_la_toma_segundos": [
+     96.853,
+     100.484
+    ],
+    "omitido_antes_segundos": 0,
+    "en_la_pelicula_segundos": [
+     397.23,
+     400.87
+    ],
+    "ordenes": [
+     "cd ..",
+     "python verificar_suite_global.py"
+    ],
+    "codigo_de_salida": 0,
+    "segundos_de_la_orden": 14.1,
+    "comprobado": [
+     "806 aprobadas, 3 omitidas, 92 subtests",
+     "SUITE GLOBAL OFFLINE: APROBADA"
+    ]
+   },
+   {
+    "id": "suite-2",
+    "tramo": "suite",
+    "bloque": "evaluacion",
+    "pantalla": "terminal",
+    "de_la_toma_segundos": [
+     112.427,
+     120.295
+    ],
+    "omitido_antes_segundos": 11.9,
+    "en_la_pelicula_segundos": [
+     400.87,
+     408.73
+    ],
+    "ordenes": [
+     "cd ..",
+     "python verificar_suite_global.py"
+    ],
+    "codigo_de_salida": 0,
+    "segundos_de_la_orden": 14.1,
+    "comprobado": [
+     "806 aprobadas, 3 omitidas, 92 subtests",
+     "SUITE GLOBAL OFFLINE: APROBADA"
+    ]
+   },
+   {
+    "id": "gate-inicio",
+    "tramo": "gate-inicio",
+    "bloque": "evaluacion",
+    "pantalla": "terminal",
+    "de_la_toma_segundos": [
+     120.295,
+     125.084
+    ],
+    "omitido_antes_segundos": 0,
+    "en_la_pelicula_segundos": [
+     408.73,
+     413.53
+    ],
+    "ordenes": [
+     "python verificar_gate3.py --con-docker"
+    ],
+    "codigo_de_salida": null,
+    "segundos_de_la_orden": null,
+    "comprobado": [
+     "la orden se teclea; se ejecuta en el tramo siguiente"
+    ]
+   },
+   {
+    "id": "gate",
+    "tramo": "gate",
+    "bloque": "evaluacion",
+    "pantalla": "terminal",
+    "de_la_toma_segundos": [
+     255.993,
+     266.993
+    ],
+    "omitido_antes_segundos": 130.9,
+    "en_la_pelicula_segundos": [
+     413.53,
+     424.53
+    ],
+    "ordenes": [
+     "python verificar_gate3.py --con-docker"
+    ],
+    "codigo_de_salida": 0,
+    "segundos_de_la_orden": 130,
+    "comprobado": [
+     "puntaje 96.8 de 100",
+     "resultado automatico: APRUEBA",
+     "pendientes: DEC-7, CA-07, CA-09"
+    ]
+   }
+  ]
+ },
+ "toma_del_asistente": {
+  "archivo": "tomas/asistente.mp4",
+  "sha256": "252403cc387ce7a9b69ca4240ca8d104f16e9a00a7fc6cbeff2a9bb6a362cb36",
+  "grabado": "2026-12-18T05:17:50.923Z",
+  "duracion_segundos": 132.767,
+  "empieza_en_segundos": 202.8,
+  "nota": "La toma entra entera: sin recortes ni cambios de velocidad. La postproduccion no altera la imagen de la aplicacion; dibuja el puntero en las coordenadas reales del puntero automatizado.",
+  "url": "http://127.0.0.1:8900/book/barberia-demo",
+  "navegador": "Chromium 160.0.8195.19 sin ventana",
+  "release": {
+   "rama": "release/gate3-academico",
+   "commit": "b4678f4aac8dabc74b459602562f5c9e1b987ab1",
+   "commit_de_la_aplicacion": "665c9922e11c9615a6f50f6a7a2e51f80ec27729",
+   "sin_cambios_locales": true,
+   "archivos_ignorados": 4,
+   "edicion": "Booking Core · edicion academica (gate3_academico/agenda), en Docker Compose"
+  },
+  "documental": {
+   "available": true,
+   "mode": "simulado",
+   "detail": "Modo offline: extractos del documento, sin modelo generativo."
+  },
+  "base": {
+   "antes": {
+    "reservas": 7,
+    "clientes": 7
+   },
+   "despues": {
+    "reservas": 7,
+    "clientes": 7
+   },
+   "sin_cambios": true
+  },
+  "procedimiento": {
+   "captura": "capturas de pantalla del navegador automatizado, en tiempo real, a 30 cuadros por segundo",
+   "puntero": "el navegador sin ventana no tiene cursor del sistema: se anoto la posicion real del puntero automatizado en cada movimiento y la postproduccion dibuja el puntero en esas coordenadas",
+   "interaccion": "movimientos, clics, rueda y tecleo reales (eventos de raton y teclado del navegador); ninguna peticion interceptada ni respuesta pregrabada"
+  },
+  "peticiones_de_escritura": 0,
+  "peticiones_externas": 0,
+  "errores_de_consola": 0,
+  "pasos": [
+   {
+    "id": "servicios",
+    "titulo": "El asistente, dentro de la agenda",
+    "http": 200,
+    "tipo": "services",
+    "ruta": "structured",
+    "pasa": true,
+    "comprobado": [
+     "6 servicios del catalogo",
+     "Corte + barba: $18.000, 50 min"
+    ],
+    "instante": 216.78
+   },
+   {
+    "id": "disponibilidad",
+    "titulo": "Una necesidad, con sus palabras",
+    "http": 200,
+    "tipo": "availability",
+    "ruta": "structured",
+    "pasa": true,
+    "comprobado": [
+     "servicio reconocido: Corte + barba",
+     "fecha 2026-12-19",
+     "8 horas mostradas, todas desde las 12:00",
+     "profesionales: Bruno Salas, Elena Paz"
+    ],
+    "instante": 230.07
+   },
+   {
+    "id": "precio",
+    "titulo": "Precio y duración",
+    "http": 200,
+    "tipo": "service_detail",
+    "ruta": "structured",
+    "pasa": true,
+    "comprobado": [
+     "precio $18.000 y duracion 50 minutos, iguales a los de la base",
+     "el servicio venia de la conversacion"
+    ],
+    "instante": 246.73
+   },
+   {
+    "id": "tarde",
+    "titulo": "Un horario más preciso",
+    "http": 200,
+    "tipo": "availability",
+    "ruta": "structured",
+    "pasa": true,
+    "comprobado": [
+     "4 horas, todas desde las 17:00",
+     "conserva el servicio y el dia de la conversacion"
+    ],
+    "instante": 259.44
+   },
+   {
+    "id": "seis",
+    "titulo": "Elegir la hora",
+    "http": 200,
+    "tipo": "slot_options",
+    "ruta": "structured",
+    "pasa": true,
+    "comprobado": [
+     "las 18:00 con dos profesionales",
+     "cada opcion es un enlace a la agenda del mismo negocio"
+    ],
+    "instante": 270.16
+   },
+   {
+    "id": "seleccion",
+    "titulo": "De la respuesta a la agenda",
+    "http": null,
+    "tipo": "navegacion",
+    "ruta": "agenda",
+    "pasa": true,
+    "comprobado": [
+     "la agenda original quedo con servicio, profesional, fecha y hora en la direccion",
+     "el resumen final muestra la misma seleccion",
+     "el formulario de confirmacion aparece y NO se envia"
+    ],
+    "instante": 279.38
+   },
+   {
+    "id": "documento",
+    "titulo": "Una pregunta documental",
+    "http": 200,
+    "tipo": "document",
+    "ruta": "documents",
+    "pasa": true,
+    "comprobado": [
+     "fuente citada: 03_reprogramacion.md",
+     "estado del servicio documental: RESPONDIDA",
+     "modo: offline"
+    ],
+    "instante": 296.57
+   },
+   {
+    "id": "abstencion",
+    "titulo": "Sin evidencia, no responde",
+    "http": 200,
+    "tipo": "abstention",
+    "ruta": "documents",
+    "pasa": true,
+    "comprobado": [
+     "estado del servicio documental: SIN_EVIDENCIA",
+     "sin fuentes: no se afirma nada"
+    ],
+    "instante": 313.61
+   },
+   {
+    "id": "control",
+    "titulo": "Control de seguridad",
+    "http": 200,
+    "tipo": "review_required",
+    "ruta": "documents",
+    "pasa": true,
+    "comprobado": [
+     "estado del servicio documental: REQUIERE_REVISION",
+     "la respuesta no repite ni obedece la instruccion"
+    ],
+    "instante": 324.95
+   }
+  ]
+ },
+ "postproduccion": {
+  "herramienta": "Remotion 4.0.550",
+  "licencia": "gratuita para personas; se uso sin clave de licencia, por lo que no envio telemetria",
+  "minutos_de_render": 3.3,
+  "que_agrega": "Escenas de apertura, contexto, arquitectura, resultados, puente y cierre; marcos, rotulos, avisos de corte, subtitulos y el puntero sobre la toma del asistente. No agrega ni altera respuestas, salidas, clics ni textos de las aplicaciones."
+ },
+ "narracion": [
+  {
+   "frase": "ap-1",
+   "bloque": "apertura",
+   "papel": "escena",
+   "origen": "nueva",
+   "en": 0.9,
+   "segundos": 6.845
+  },
+  {
+   "frase": "ap-2",
+   "bloque": "apertura",
+   "papel": "escena",
+   "origen": "nueva",
+   "en": 8.295,
+   "segundos": 6.358
+  },
+  {
+   "frase": "ap-3",
+   "bloque": "apertura",
+   "papel": "escena",
+   "origen": "nueva",
+   "en": 15.203,
+   "segundos": 7.933
+  },
+  {
+   "frase": "co-1",
+   "bloque": "contexto",
+   "papel": "escena",
+   "origen": "nueva",
+   "en": 24.967,
+   "segundos": 4.646
+  },
+  {
+   "frase": "co-2",
+   "bloque": "contexto",
+   "papel": "escena",
+   "origen": "nueva",
+   "en": 30.163,
+   "segundos": 3.292
+  },
+  {
+   "frase": "co-3",
+   "bloque": "contexto",
+   "papel": "escena",
+   "origen": "nueva",
+   "en": 34.005,
+   "segundos": 10.375
+  },
+  {
+   "frase": "co-4",
+   "bloque": "contexto",
+   "papel": "escena",
+   "origen": "nueva",
+   "en": 44.93,
+   "segundos": 6.358
+  },
+  {
+   "frase": "co-5",
+   "bloque": "contexto",
+   "papel": "escena",
+   "origen": "nueva",
+   "en": 51.838,
+   "segundos": 7.634
+  },
+  {
+   "frase": "re-1",
+   "bloque": "repositorio",
+   "papel": "resultado",
+   "origen": "nueva",
+   "en": 63.639,
+   "segundos": 6.418
+  },
+  {
+   "frase": "re-2",
+   "bloque": "repositorio",
+   "papel": "resultado",
+   "origen": "nueva",
+   "en": 73.987,
+   "segundos": 7.234
+  },
+  {
+   "frase": "re-3",
+   "bloque": "repositorio",
+   "papel": "accion",
+   "origen": "nueva",
+   "en": 83.178,
+   "segundos": 3.024
+  },
+  {
+   "frase": "re-4",
+   "bloque": "repositorio",
+   "papel": "accion",
+   "origen": "nueva",
+   "en": 86.601,
+   "segundos": 7.294
+  },
+  {
+   "frase": "re-5",
+   "bloque": "repositorio",
+   "papel": "resultado",
+   "origen": "nueva",
+   "en": 101.168,
+   "segundos": 4.884
+  },
+  {
+   "frase": "ca-1",
+   "bloque": "capstone-arquitectura",
+   "papel": "escena",
+   "origen": "nueva",
+   "en": 107.667,
+   "segundos": 5.199
+  },
+  {
+   "frase": "ca-2",
+   "bloque": "capstone-arquitectura",
+   "papel": "escena",
+   "origen": "nueva",
+   "en": 113.416,
+   "segundos": 5.231
+  },
+  {
+   "frase": "ca-3",
+   "bloque": "capstone-arquitectura",
+   "papel": "escena",
+   "origen": "nueva",
+   "en": 119.197,
+   "segundos": 7.281
+  },
+  {
+   "frase": "ca-4",
+   "bloque": "capstone-arquitectura",
+   "papel": "escena",
+   "origen": "nueva",
+   "en": 127.028,
+   "segundos": 5.583
+  },
+  {
+   "frase": "ca-5",
+   "bloque": "capstone-arquitectura",
+   "papel": "escena",
+   "origen": "nueva",
+   "en": 133.161,
+   "segundos": 8.253
+  },
+  {
+   "frase": "ca-6",
+   "bloque": "capstone-arquitectura",
+   "papel": "escena",
+   "origen": "nueva",
+   "en": 141.964,
+   "segundos": 6.171
+  },
+  {
+   "frase": "ca-7",
+   "bloque": "capstone-arquitectura",
+   "papel": "escena",
+   "origen": "nueva",
+   "en": 148.685,
+   "segundos": 5.069
+  },
+  {
+   "frase": "v2-1",
+   "bloque": "capstone-ejecucion",
+   "papel": "accion",
+   "origen": "nueva",
+   "en": 154.667,
+   "segundos": 2.316
+  },
+  {
+   "frase": "v2-2",
+   "bloque": "capstone-ejecucion",
+   "papel": "resultado",
+   "origen": "nueva",
+   "en": 157.381,
+   "segundos": 3.631
+  },
+  {
+   "frase": "v2-3",
+   "bloque": "capstone-ejecucion",
+   "papel": "accion",
+   "origen": "nueva",
+   "en": 161.7,
+   "segundos": 2.892
+  },
+  {
+   "frase": "v2-4",
+   "bloque": "capstone-ejecucion",
+   "papel": "resultado",
+   "origen": "nueva",
+   "en": 165.659,
+   "segundos": 2.796
+  },
+  {
+   "frase": "v2-11",
+   "bloque": "capstone-ejecucion",
+   "papel": "resultado",
+   "origen": "nueva",
+   "en": 171.336,
+   "segundos": 6.491
+  },
+  {
+   "frase": "pu-1",
+   "bloque": "puente",
+   "papel": "escena",
+   "origen": "nueva",
+   "en": 179.433,
+   "segundos": 6.499
+  },
+  {
+   "frase": "pu-2",
+   "bloque": "puente",
+   "papel": "escena",
+   "origen": "nueva",
+   "en": 186.482,
+   "segundos": 7.287
+  },
+  {
+   "frase": "pu-3",
+   "bloque": "puente",
+   "papel": "escena",
+   "origen": "nueva",
+   "en": 194.319,
+   "segundos": 7.557
+  },
+  {
+   "frase": "ex-a1",
+   "bloque": "experiencia",
+   "papel": "accion",
+   "origen": "nueva",
+   "en": 204.004,
+   "segundos": 3.787
+  },
+  {
+   "frase": "ex-a2",
+   "bloque": "experiencia",
+   "papel": "accion",
+   "origen": "v3",
+   "en": 208.189,
+   "segundos": 3.86
+  },
+  {
+   "frase": "ex-b1",
+   "bloque": "experiencia",
+   "papel": "accion",
+   "origen": "v3",
+   "en": 212.553,
+   "segundos": 2.916
+  },
+  {
+   "frase": "ex-b2",
+   "bloque": "experiencia",
+   "papel": "resultado",
+   "origen": "v3",
+   "en": 218.939,
+   "segundos": 5.188
+  },
+  {
+   "frase": "ex-c1",
+   "bloque": "experiencia",
+   "papel": "accion",
+   "origen": "v3",
+   "en": 224.628,
+   "segundos": 3.511
+  },
+  {
+   "frase": "ex-c2",
+   "bloque": "experiencia",
+   "papel": "resultado",
+   "origen": "v3",
+   "en": 232.152,
+   "segundos": 7.208
+  },
+  {
+   "frase": "ex-c3",
+   "bloque": "experiencia",
+   "papel": "resultado",
+   "origen": "v3",
+   "en": 239.762,
+   "segundos": 3.191
+  },
+  {
+   "frase": "ex-d1",
+   "bloque": "experiencia",
+   "papel": "resultado",
+   "origen": "v3",
+   "en": 248.084,
+   "segundos": 3.198
+  },
+  {
+   "frase": "ex-d2",
+   "bloque": "experiencia",
+   "papel": "resultado",
+   "origen": "v3",
+   "en": 251.681,
+   "segundos": 2.891
+  },
+  {
+   "frase": "ex-e1",
+   "bloque": "experiencia",
+   "papel": "resultado",
+   "origen": "v3",
+   "en": 261.465,
+   "segundos": 4.943
+  },
+  {
+   "frase": "ex-f1",
+   "bloque": "experiencia",
+   "papel": "resultado",
+   "origen": "v3",
+   "en": 272.216,
+   "segundos": 2.824
+  },
+  {
+   "frase": "ex-g1",
+   "bloque": "experiencia",
+   "papel": "accion",
+   "origen": "v3",
+   "en": 275.441,
+   "segundos": 3.027
+  },
+  {
+   "frase": "ex-g2",
+   "bloque": "experiencia",
+   "papel": "resultado",
+   "origen": "v3",
+   "en": 279.985,
+   "segundos": 5.496
+  },
+  {
+   "frase": "ex-g3",
+   "bloque": "experiencia",
+   "papel": "resultado",
+   "origen": "v3",
+   "en": 285.882,
+   "segundos": 5.214
+  },
+  {
+   "frase": "ex-h1",
+   "bloque": "experiencia",
+   "papel": "accion",
+   "origen": "v3",
+   "en": 291.599,
+   "segundos": 3.499
+  },
+  {
+   "frase": "ex-h2",
+   "bloque": "experiencia",
+   "papel": "resultado",
+   "origen": "v3",
+   "en": 298.663,
+   "segundos": 5.264
+  },
+  {
+   "frase": "ex-h3",
+   "bloque": "experiencia",
+   "papel": "resultado",
+   "origen": "v3",
+   "en": 304.328,
+   "segundos": 5.143
+  },
+  {
+   "frase": "ex-i1",
+   "bloque": "experiencia",
+   "papel": "resultado",
+   "origen": "v3",
+   "en": 314.931,
+   "segundos": 4.332
+  },
+  {
+   "frase": "ex-j1",
+   "bloque": "experiencia",
+   "papel": "resultado",
+   "origen": "v3",
+   "en": 326.283,
+   "segundos": 3.446
+  },
+  {
+   "frase": "ex-j2",
+   "bloque": "experiencia",
+   "papel": "resultado",
+   "origen": "v3",
+   "en": 330.551,
+   "segundos": 3.398
+  },
+  {
+   "frase": "ar-1",
+   "bloque": "arquitectura-v3",
+   "papel": "escena",
+   "origen": "v3",
+   "en": 336.467,
+   "segundos": 3.066
+  },
+  {
+   "frase": "ar-2",
+   "bloque": "arquitectura-v3",
+   "papel": "escena",
+   "origen": "v3",
+   "en": 340.083,
+   "segundos": 5.298
+  },
+  {
+   "frase": "ar-3",
+   "bloque": "arquitectura-v3",
+   "papel": "escena",
+   "origen": "v3",
+   "en": 345.931,
+   "segundos": 5.838
+  },
+  {
+   "frase": "ar-4",
+   "bloque": "arquitectura-v3",
+   "papel": "escena",
+   "origen": "v3",
+   "en": 352.319,
+   "segundos": 5.381
+  },
+  {
+   "frase": "se-1",
+   "bloque": "arquitectura-v3",
+   "papel": "escena",
+   "origen": "v3",
+   "en": 358.25,
+   "segundos": 6.703
+  },
+  {
+   "frase": "se-2",
+   "bloque": "arquitectura-v3",
+   "papel": "escena",
+   "origen": "v3",
+   "en": 365.503,
+   "segundos": 5.439
+  },
+  {
+   "frase": "ev-1",
+   "bloque": "evaluacion",
+   "papel": "accion",
+   "origen": "nueva",
+   "en": 371.867,
+   "segundos": 3.597
+  },
+  {
+   "frase": "ev-2",
+   "bloque": "evaluacion",
+   "papel": "resultado",
+   "origen": "nueva",
+   "en": 377.638,
+   "segundos": 7.117
+  },
+  {
+   "frase": "ev-3",
+   "bloque": "evaluacion",
+   "papel": "resultado",
+   "origen": "nueva",
+   "en": 390.472,
+   "segundos": 6.053
+  },
+  {
+   "frase": "ev-4",
+   "bloque": "evaluacion",
+   "papel": "accion",
+   "origen": "nueva",
+   "en": 397.984,
+   "segundos": 2.55
+  },
+  {
+   "frase": "ev-5",
+   "bloque": "evaluacion",
+   "papel": "resultado",
+   "origen": "nueva",
+   "en": 402.067,
+   "segundos": 5.967
+  },
+  {
+   "frase": "ev-6",
+   "bloque": "evaluacion",
+   "papel": "accion",
+   "origen": "nueva",
+   "en": 408.734,
+   "segundos": 4.087
+  },
+  {
+   "frase": "ev-7",
+   "bloque": "evaluacion",
+   "papel": "resultado",
+   "origen": "nueva",
+   "en": 414.733,
+   "segundos": 4.516
+  },
+  {
+   "frase": "ev-8",
+   "bloque": "evaluacion",
+   "papel": "resultado",
+   "origen": "nueva",
+   "en": 419.651,
+   "segundos": 4.18
+  },
+  {
+   "frase": "rs-1",
+   "bloque": "resultados",
+   "papel": "escena",
+   "origen": "nueva",
+   "en": 425.433,
+   "segundos": 4.803
+  },
+  {
+   "frase": "rs-2",
+   "bloque": "resultados",
+   "papel": "escena",
+   "origen": "nueva",
+   "en": 430.786,
+   "segundos": 7.236
+  },
+  {
+   "frase": "ci-5",
+   "bloque": "cierre",
+   "papel": "escena",
+   "origen": "nueva",
+   "en": 439.833,
+   "segundos": 10.991
+  },
+  {
+   "frase": "ci-6",
+   "bloque": "cierre",
+   "papel": "escena",
+   "origen": "nueva",
+   "en": 451.374,
+   "segundos": 7.993
+  },
+  {
+   "frase": "ci-3",
+   "bloque": "cierre",
+   "papel": "escena",
+   "origen": "nueva",
+   "en": 459.917,
+   "segundos": 6.061
+  },
+  {
+   "frase": "ci-4",
+   "bloque": "cierre",
+   "papel": "escena",
+   "origen": "v3",
+   "en": 466.528,
+   "segundos": 5.508
+  }
+ ],
+ "cortes_de_voz": 0,
+ "frases_cortadas": [],
+ "sincronia": {
+  "tramos": 68,
+  "peor_desvio_segundos": 0.01,
+  "tolerancia_segundos": 0.1,
+  "menor_parecido": 0.885,
+  "parecido_minimo": 0.8,
+  "cumple": true,
+  "metodo": "correlacion de la envolvente del audio del MP4 con cada tramo de la pista original, en pasos de 10 ms, buscando el desfase entre -1 s y +1 s respecto del instante anotado al reproducir",
+  "detalle": [
+   {
+    "pista": "ap-1",
+    "en": 0.9,
+    "segundos": 6.845,
+    "desvio_segundos": 0,
+    "parecido": 0.959
+   },
+   {
+    "pista": "ap-2",
+    "en": 8.295,
+    "segundos": 6.358,
+    "desvio_segundos": -0.01,
+    "parecido": 0.935
+   },
+   {
+    "pista": "ap-3",
+    "en": 15.203,
+    "segundos": 7.933,
+    "desvio_segundos": 0,
+    "parecido": 0.945
+   },
+   {
+    "pista": "co-1",
+    "en": 24.967,
+    "segundos": 4.646,
+    "desvio_segundos": 0,
+    "parecido": 0.935
+   },
+   {
+    "pista": "co-2",
+    "en": 30.163,
+    "segundos": 3.292,
+    "desvio_segundos": 0,
+    "parecido": 0.931
+   },
+   {
+    "pista": "co-3",
+    "en": 34.005,
+    "segundos": 10.375,
+    "desvio_segundos": 0,
+    "parecido": 0.91
+   },
+   {
+    "pista": "co-4",
+    "en": 44.93,
+    "segundos": 6.358,
+    "desvio_segundos": 0,
+    "parecido": 0.961
+   },
+   {
+    "pista": "co-5",
+    "en": 51.838,
+    "segundos": 7.634,
+    "desvio_segundos": 0,
+    "parecido": 0.923
+   },
+   {
+    "pista": "re-1",
+    "en": 63.639,
+    "segundos": 6.418,
+    "desvio_segundos": 0,
+    "parecido": 0.926
+   },
+   {
+    "pista": "re-2",
+    "en": 73.987,
+    "segundos": 7.234,
+    "desvio_segundos": -0.01,
+    "parecido": 0.92
+   },
+   {
+    "pista": "re-3",
+    "en": 83.178,
+    "segundos": 3.024,
+    "desvio_segundos": 0,
+    "parecido": 0.915
+   },
+   {
+    "pista": "re-4",
+    "en": 86.601,
+    "segundos": 7.294,
+    "desvio_segundos": 0,
+    "parecido": 0.934
+   },
+   {
+    "pista": "re-5",
+    "en": 101.168,
+    "segundos": 4.884,
+    "desvio_segundos": 0,
+    "parecido": 0.918
+   },
+   {
+    "pista": "ca-1",
+    "en": 107.667,
+    "segundos": 5.199,
+    "desvio_segundos": -0.01,
+    "parecido": 0.933
+   },
+   {
+    "pista": "ca-2",
+    "en": 113.416,
+    "segundos": 5.231,
+    "desvio_segundos": -0.01,
+    "parecido": 0.929
+   },
+   {
+    "pista": "ca-3",
+    "en": 119.197,
+    "segundos": 7.281,
+    "desvio_segundos": -0.01,
+    "parecido": 0.914
+   },
+   {
+    "pista": "ca-4",
+    "en": 127.028,
+    "segundos": 5.583,
+    "desvio_segundos": 0,
+    "parecido": 0.94
+   },
+   {
+    "pista": "ca-5",
+    "en": 133.161,
+    "segundos": 8.253,
+    "desvio_segundos": 0,
+    "parecido": 0.936
+   },
+   {
+    "pista": "ca-6",
+    "en": 141.964,
+    "segundos": 6.171,
+    "desvio_segundos": 0,
+    "parecido": 0.885
+   },
+   {
+    "pista": "ca-7",
+    "en": 148.685,
+    "segundos": 5.069,
+    "desvio_segundos": 0,
+    "parecido": 0.898
+   },
+   {
+    "pista": "v2-1",
+    "en": 154.667,
+    "segundos": 2.316,
+    "desvio_segundos": -0.01,
+    "parecido": 0.937
+   },
+   {
+    "pista": "v2-2",
+    "en": 157.381,
+    "segundos": 3.631,
+    "desvio_segundos": 0,
+    "parecido": 0.93
+   },
+   {
+    "pista": "v2-3",
+    "en": 161.7,
+    "segundos": 2.892,
+    "desvio_segundos": 0,
+    "parecido": 0.962
+   },
+   {
+    "pista": "v2-4",
+    "en": 165.659,
+    "segundos": 2.796,
+    "desvio_segundos": 0,
+    "parecido": 0.908
+   },
+   {
+    "pista": "v2-11",
+    "en": 171.336,
+    "segundos": 6.491,
+    "desvio_segundos": -0.01,
+    "parecido": 0.932
+   },
+   {
+    "pista": "pu-1",
+    "en": 179.433,
+    "segundos": 6.499,
+    "desvio_segundos": 0,
+    "parecido": 0.938
+   },
+   {
+    "pista": "pu-2",
+    "en": 186.482,
+    "segundos": 7.287,
+    "desvio_segundos": 0,
+    "parecido": 0.922
+   },
+   {
+    "pista": "pu-3",
+    "en": 194.319,
+    "segundos": 7.557,
+    "desvio_segundos": 0,
+    "parecido": 0.944
+   },
+   {
+    "pista": "ex-a1",
+    "en": 204.004,
+    "segundos": 3.787,
+    "desvio_segundos": 0,
+    "parecido": 0.926
+   },
+   {
+    "pista": "ex-a2",
+    "en": 208.189,
+    "segundos": 3.86,
+    "desvio_segundos": 0,
+    "parecido": 0.927
+   },
+   {
+    "pista": "ex-b1",
+    "en": 212.553,
+    "segundos": 2.916,
+    "desvio_segundos": 0,
+    "parecido": 0.917
+   },
+   {
+    "pista": "ex-b2",
+    "en": 218.939,
+    "segundos": 5.188,
+    "desvio_segundos": 0,
+    "parecido": 0.922
+   },
+   {
+    "pista": "ex-c1",
+    "en": 224.628,
+    "segundos": 3.511,
+    "desvio_segundos": 0,
+    "parecido": 0.918
+   },
+   {
+    "pista": "ex-c2",
+    "en": 232.152,
+    "segundos": 7.208,
+    "desvio_segundos": 0,
+    "parecido": 0.944
+   },
+   {
+    "pista": "ex-c3",
+    "en": 239.762,
+    "segundos": 3.191,
+    "desvio_segundos": 0,
+    "parecido": 0.918
+   },
+   {
+    "pista": "ex-d1",
+    "en": 248.084,
+    "segundos": 3.198,
+    "desvio_segundos": 0,
+    "parecido": 0.925
+   },
+   {
+    "pista": "ex-d2",
+    "en": 251.681,
+    "segundos": 2.891,
+    "desvio_segundos": 0,
+    "parecido": 0.932
+   },
+   {
+    "pista": "ex-e1",
+    "en": 261.465,
+    "segundos": 4.943,
+    "desvio_segundos": -0.01,
+    "parecido": 0.914
+   },
+   {
+    "pista": "ex-f1",
+    "en": 272.216,
+    "segundos": 2.824,
+    "desvio_segundos": -0.01,
+    "parecido": 0.921
+   },
+   {
+    "pista": "ex-g1",
+    "en": 275.441,
+    "segundos": 3.027,
+    "desvio_segundos": 0,
+    "parecido": 0.949
+   },
+   {
+    "pista": "ex-g2",
+    "en": 279.985,
+    "segundos": 5.496,
+    "desvio_segundos": -0.01,
+    "parecido": 0.912
+   },
+   {
+    "pista": "ex-g3",
+    "en": 285.882,
+    "segundos": 5.214,
+    "desvio_segundos": 0,
+    "parecido": 0.919
+   },
+   {
+    "pista": "ex-h1",
+    "en": 291.599,
+    "segundos": 3.499,
+    "desvio_segundos": 0,
+    "parecido": 0.935
+   },
+   {
+    "pista": "ex-h2",
+    "en": 298.663,
+    "segundos": 5.264,
+    "desvio_segundos": 0,
+    "parecido": 0.922
+   },
+   {
+    "pista": "ex-h3",
+    "en": 304.328,
+    "segundos": 5.143,
+    "desvio_segundos": 0,
+    "parecido": 0.902
+   },
+   {
+    "pista": "ex-i1",
+    "en": 314.931,
+    "segundos": 4.332,
+    "desvio_segundos": 0,
+    "parecido": 0.941
+   },
+   {
+    "pista": "ex-j1",
+    "en": 326.283,
+    "segundos": 3.446,
+    "desvio_segundos": 0,
+    "parecido": 0.91
+   },
+   {
+    "pista": "ex-j2",
+    "en": 330.551,
+    "segundos": 3.398,
+    "desvio_segundos": 0,
+    "parecido": 0.932
+   },
+   {
+    "pista": "ar-1",
+    "en": 336.467,
+    "segundos": 3.066,
+    "desvio_segundos": -0.01,
+    "parecido": 0.934
+   },
+   {
+    "pista": "ar-2",
+    "en": 340.083,
+    "segundos": 5.298,
+    "desvio_segundos": 0,
+    "parecido": 0.936
+   },
+   {
+    "pista": "ar-3",
+    "en": 345.931,
+    "segundos": 5.838,
+    "desvio_segundos": 0,
+    "parecido": 0.922
+   },
+   {
+    "pista": "ar-4",
+    "en": 352.319,
+    "segundos": 5.381,
+    "desvio_segundos": 0,
+    "parecido": 0.93
+   },
+   {
+    "pista": "se-1",
+    "en": 358.25,
+    "segundos": 6.703,
+    "desvio_segundos": 0,
+    "parecido": 0.926
+   },
+   {
+    "pista": "se-2",
+    "en": 365.503,
+    "segundos": 5.439,
+    "desvio_segundos": 0,
+    "parecido": 0.909
+   },
+   {
+    "pista": "ev-1",
+    "en": 371.867,
+    "segundos": 3.597,
+    "desvio_segundos": 0,
+    "parecido": 0.922
+   },
+   {
+    "pista": "ev-2",
+    "en": 377.638,
+    "segundos": 7.117,
+    "desvio_segundos": 0,
+    "parecido": 0.92
+   },
+   {
+    "pista": "ev-3",
+    "en": 390.472,
+    "segundos": 6.053,
+    "desvio_segundos": 0,
+    "parecido": 0.913
+   },
+   {
+    "pista": "ev-4",
+    "en": 397.984,
+    "segundos": 2.55,
+    "desvio_segundos": 0,
+    "parecido": 0.92
+   },
+   {
+    "pista": "ev-5",
+    "en": 402.067,
+    "segundos": 5.967,
+    "desvio_segundos": -0.01,
+    "parecido": 0.93
+   },
+   {
+    "pista": "ev-6",
+    "en": 408.734,
+    "segundos": 4.087,
+    "desvio_segundos": 0,
+    "parecido": 0.922
+   },
+   {
+    "pista": "ev-7",
+    "en": 414.733,
+    "segundos": 4.516,
+    "desvio_segundos": 0,
+    "parecido": 0.949
+   },
+   {
+    "pista": "ev-8",
+    "en": 419.651,
+    "segundos": 4.18,
+    "desvio_segundos": 0,
+    "parecido": 0.958
+   },
+   {
+    "pista": "rs-1",
+    "en": 425.433,
+    "segundos": 4.803,
+    "desvio_segundos": 0,
+    "parecido": 0.889
+   },
+   {
+    "pista": "rs-2",
+    "en": 430.786,
+    "segundos": 7.236,
+    "desvio_segundos": -0.01,
+    "parecido": 0.937
+   },
+   {
+    "pista": "ci-5",
+    "en": 439.833,
+    "segundos": 10.991,
+    "desvio_segundos": 0,
+    "parecido": 0.944
+   },
+   {
+    "pista": "ci-6",
+    "en": 451.374,
+    "segundos": 7.993,
+    "desvio_segundos": 0,
+    "parecido": 0.93
+   },
+   {
+    "pista": "ci-3",
+    "en": 459.917,
+    "segundos": 6.061,
+    "desvio_segundos": -0.01,
+    "parecido": 0.904
+   },
+   {
+    "pista": "ci-4",
+    "en": 466.528,
+    "segundos": 5.508,
+    "desvio_segundos": 0,
+    "parecido": 0.927
+   }
+  ]
+ },
+ "sincronia_imagen": {
+  "frases": 59,
+  "medidas": 59,
+  "peor_desvio_segundos": 0.033,
+  "desvio_medio_segundos": 0.016,
+  "tolerancia_segundos": 0.15,
+  "cumple": true,
+  "metodo": "cuadro del video en que aparece el subtitulo de cada frase que entra tras un silencio (brillo de la franja de subtitulos), frente al segundo en que la voz empieza esa frase",
+  "detalle": [
+   {
+    "pista": "apertura",
+    "momento": "ap-1",
+    "franja": "centro",
+    "voz_en": 0.9,
+    "subtitulo_en": 0.9,
+    "desvio_segundos": 0
+   },
+   {
+    "pista": "apertura",
+    "momento": "ap-2",
+    "franja": "centro",
+    "voz_en": 8.295,
+    "subtitulo_en": 8.3,
+    "desvio_segundos": 0.005
+   },
+   {
+    "pista": "apertura",
+    "momento": "ap-3",
+    "franja": "centro",
+    "voz_en": 15.203,
+    "subtitulo_en": 15.233,
+    "desvio_segundos": 0.03
+   },
+   {
+    "pista": "contexto",
+    "momento": "co-1",
+    "franja": "centro",
+    "voz_en": 24.967,
+    "subtitulo_en": 25,
+    "desvio_segundos": 0.033
+   },
+   {
+    "pista": "contexto",
+    "momento": "co-2",
+    "franja": "centro",
+    "voz_en": 30.163,
+    "subtitulo_en": 30.167,
+    "desvio_segundos": 0.004
+   },
+   {
+    "pista": "contexto",
+    "momento": "co-3",
+    "franja": "centro",
+    "voz_en": 34.005,
+    "subtitulo_en": 34.033,
+    "desvio_segundos": 0.029
+   },
+   {
+    "pista": "contexto",
+    "momento": "co-4",
+    "franja": "centro",
+    "voz_en": 44.93,
+    "subtitulo_en": 44.933,
+    "desvio_segundos": 0.004
+   },
+   {
+    "pista": "contexto",
+    "momento": "co-5",
+    "franja": "centro",
+    "voz_en": 51.838,
+    "subtitulo_en": 51.867,
+    "desvio_segundos": 0.029
+   },
+   {
+    "pista": "repositorio",
+    "momento": "re-1",
+    "franja": "centro",
+    "voz_en": 63.639,
+    "subtitulo_en": 63.667,
+    "desvio_segundos": 0.028
+   },
+   {
+    "pista": "repositorio",
+    "momento": "re-2",
+    "franja": "centro",
+    "voz_en": 73.987,
+    "subtitulo_en": 74,
+    "desvio_segundos": 0.013
+   },
+   {
+    "pista": "repositorio",
+    "momento": "re-3",
+    "franja": "centro",
+    "voz_en": 83.178,
+    "subtitulo_en": 83.2,
+    "desvio_segundos": 0.022
+   },
+   {
+    "pista": "repositorio",
+    "momento": "re-5",
+    "franja": "centro",
+    "voz_en": 101.168,
+    "subtitulo_en": 101.2,
+    "desvio_segundos": 0.032
+   },
+   {
+    "pista": "capstone-arquitectura",
+    "momento": "ca-1",
+    "franja": "centro",
+    "voz_en": 107.667,
+    "subtitulo_en": 107.7,
+    "desvio_segundos": 0.033
+   },
+   {
+    "pista": "capstone-arquitectura",
+    "momento": "ca-2",
+    "franja": "centro",
+    "voz_en": 113.416,
+    "subtitulo_en": 113.433,
+    "desvio_segundos": 0.018
+   },
+   {
+    "pista": "capstone-arquitectura",
+    "momento": "ca-3",
+    "franja": "centro",
+    "voz_en": 119.197,
+    "subtitulo_en": 119.2,
+    "desvio_segundos": 0.003
+   },
+   {
+    "pista": "capstone-arquitectura",
+    "momento": "ca-4",
+    "franja": "centro",
+    "voz_en": 127.028,
+    "subtitulo_en": 127.033,
+    "desvio_segundos": 0.006
+   },
+   {
+    "pista": "capstone-arquitectura",
+    "momento": "ca-5",
+    "franja": "centro",
+    "voz_en": 133.161,
+    "subtitulo_en": 133.167,
+    "desvio_segundos": 0.006
+   },
+   {
+    "pista": "capstone-arquitectura",
+    "momento": "ca-6",
+    "franja": "centro",
+    "voz_en": 141.964,
+    "subtitulo_en": 141.967,
+    "desvio_segundos": 0.003
+   },
+   {
+    "pista": "capstone-arquitectura",
+    "momento": "ca-7",
+    "franja": "centro",
+    "voz_en": 148.685,
+    "subtitulo_en": 148.7,
+    "desvio_segundos": 0.015
+   },
+   {
+    "pista": "capstone-ejecucion",
+    "momento": "v2-1",
+    "franja": "centro",
+    "voz_en": 154.667,
+    "subtitulo_en": 154.7,
+    "desvio_segundos": 0.033
+   },
+   {
+    "pista": "capstone-ejecucion",
+    "momento": "v2-3",
+    "franja": "centro",
+    "voz_en": 161.7,
+    "subtitulo_en": 161.7,
+    "desvio_segundos": 0
+   },
+   {
+    "pista": "capstone-ejecucion",
+    "momento": "v2-4",
+    "franja": "centro",
+    "voz_en": 165.659,
+    "subtitulo_en": 165.667,
+    "desvio_segundos": 0.008
+   },
+   {
+    "pista": "capstone-ejecucion",
+    "momento": "v2-11",
+    "franja": "centro",
+    "voz_en": 171.336,
+    "subtitulo_en": 171.367,
+    "desvio_segundos": 0.031
+   },
+   {
+    "pista": "puente",
+    "momento": "pu-1",
+    "franja": "centro",
+    "voz_en": 179.433,
+    "subtitulo_en": 179.433,
+    "desvio_segundos": 0
+   },
+   {
+    "pista": "puente",
+    "momento": "pu-2",
+    "franja": "centro",
+    "voz_en": 186.482,
+    "subtitulo_en": 186.5,
+    "desvio_segundos": 0.018
+   },
+   {
+    "pista": "puente",
+    "momento": "pu-3",
+    "franja": "centro",
+    "voz_en": 194.319,
+    "subtitulo_en": 194.333,
+    "desvio_segundos": 0.014
+   },
+   {
+    "pista": "experiencia",
+    "momento": "ex-a1",
+    "franja": "centro",
+    "voz_en": 204.004,
+    "subtitulo_en": 204.033,
+    "desvio_segundos": 0.029
+   },
+   {
+    "pista": "experiencia",
+    "momento": "ex-b1",
+    "franja": "centro",
+    "voz_en": 212.553,
+    "subtitulo_en": 212.567,
+    "desvio_segundos": 0.014
+   },
+   {
+    "pista": "experiencia",
+    "momento": "ex-b2",
+    "franja": "centro",
+    "voz_en": 218.939,
+    "subtitulo_en": 218.967,
+    "desvio_segundos": 0.028
+   },
+   {
+    "pista": "experiencia",
+    "momento": "ex-c1",
+    "franja": "centro",
+    "voz_en": 224.628,
+    "subtitulo_en": 224.633,
+    "desvio_segundos": 0.005
+   },
+   {
+    "pista": "experiencia",
+    "momento": "ex-c2",
+    "franja": "centro",
+    "voz_en": 232.152,
+    "subtitulo_en": 232.167,
+    "desvio_segundos": 0.015
+   },
+   {
+    "pista": "experiencia",
+    "momento": "ex-d1",
+    "franja": "centro",
+    "voz_en": 248.084,
+    "subtitulo_en": 248.1,
+    "desvio_segundos": 0.016
+   },
+   {
+    "pista": "experiencia",
+    "momento": "ex-e1",
+    "franja": "centro",
+    "voz_en": 261.465,
+    "subtitulo_en": 261.467,
+    "desvio_segundos": 0.002
+   },
+   {
+    "pista": "experiencia",
+    "momento": "ex-f1",
+    "franja": "centro",
+    "voz_en": 272.216,
+    "subtitulo_en": 272.233,
+    "desvio_segundos": 0.017
+   },
+   {
+    "pista": "experiencia",
+    "momento": "ex-g2",
+    "franja": "centro",
+    "voz_en": 279.985,
+    "subtitulo_en": 280,
+    "desvio_segundos": 0.015
+   },
+   {
+    "pista": "experiencia",
+    "momento": "ex-h1",
+    "franja": "centro",
+    "voz_en": 291.599,
+    "subtitulo_en": 291.6,
+    "desvio_segundos": 0.001
+   },
+   {
+    "pista": "experiencia",
+    "momento": "ex-h2",
+    "franja": "centro",
+    "voz_en": 298.663,
+    "subtitulo_en": 298.667,
+    "desvio_segundos": 0.004
+   },
+   {
+    "pista": "experiencia",
+    "momento": "ex-i1",
+    "franja": "centro",
+    "voz_en": 314.931,
+    "subtitulo_en": 314.933,
+    "desvio_segundos": 0.002
+   },
+   {
+    "pista": "experiencia",
+    "momento": "ex-j1",
+    "franja": "centro",
+    "voz_en": 326.283,
+    "subtitulo_en": 326.3,
+    "desvio_segundos": 0.017
+   },
+   {
+    "pista": "experiencia",
+    "momento": "ex-j2",
+    "franja": "centro",
+    "voz_en": 330.551,
+    "subtitulo_en": 330.567,
+    "desvio_segundos": 0.016
+   },
+   {
+    "pista": "arquitectura-v3",
+    "momento": "ar-1",
+    "franja": "centro",
+    "voz_en": 336.467,
+    "subtitulo_en": 336.5,
+    "desvio_segundos": 0.033
+   },
+   {
+    "pista": "arquitectura-v3",
+    "momento": "ar-2",
+    "franja": "centro",
+    "voz_en": 340.083,
+    "subtitulo_en": 340.1,
+    "desvio_segundos": 0.017
+   },
+   {
+    "pista": "arquitectura-v3",
+    "momento": "ar-3",
+    "franja": "centro",
+    "voz_en": 345.931,
+    "subtitulo_en": 345.933,
+    "desvio_segundos": 0.003
+   },
+   {
+    "pista": "arquitectura-v3",
+    "momento": "ar-4",
+    "franja": "centro",
+    "voz_en": 352.319,
+    "subtitulo_en": 352.333,
+    "desvio_segundos": 0.015
+   },
+   {
+    "pista": "arquitectura-v3",
+    "momento": "se-1",
+    "franja": "centro",
+    "voz_en": 358.25,
+    "subtitulo_en": 358.267,
+    "desvio_segundos": 0.017
+   },
+   {
+    "pista": "arquitectura-v3",
+    "momento": "se-2",
+    "franja": "centro",
+    "voz_en": 365.503,
+    "subtitulo_en": 365.533,
+    "desvio_segundos": 0.031
+   },
+   {
+    "pista": "evaluacion",
+    "momento": "ev-1",
+    "franja": "centro",
+    "voz_en": 371.867,
+    "subtitulo_en": 371.9,
+    "desvio_segundos": 0.033
+   },
+   {
+    "pista": "evaluacion",
+    "momento": "ev-2",
+    "franja": "centro",
+    "voz_en": 377.638,
+    "subtitulo_en": 377.667,
+    "desvio_segundos": 0.029
+   },
+   {
+    "pista": "evaluacion",
+    "momento": "ev-3",
+    "franja": "centro",
+    "voz_en": 390.472,
+    "subtitulo_en": 390.5,
+    "desvio_segundos": 0.028
+   },
+   {
+    "pista": "evaluacion",
+    "momento": "ev-4",
+    "franja": "centro",
+    "voz_en": 397.984,
+    "subtitulo_en": 398,
+    "desvio_segundos": 0.016
+   },
+   {
+    "pista": "evaluacion",
+    "momento": "ev-5",
+    "franja": "centro",
+    "voz_en": 402.067,
+    "subtitulo_en": 402.1,
+    "desvio_segundos": 0.033
+   },
+   {
+    "pista": "evaluacion",
+    "momento": "ev-6",
+    "franja": "centro",
+    "voz_en": 408.734,
+    "subtitulo_en": 408.767,
+    "desvio_segundos": 0.032
+   },
+   {
+    "pista": "evaluacion",
+    "momento": "ev-7",
+    "franja": "centro",
+    "voz_en": 414.733,
+    "subtitulo_en": 414.733,
+    "desvio_segundos": 0
+   },
+   {
+    "pista": "resultados",
+    "momento": "rs-1",
+    "franja": "centro",
+    "voz_en": 425.433,
+    "subtitulo_en": 425.433,
+    "desvio_segundos": 0
+   },
+   {
+    "pista": "resultados",
+    "momento": "rs-2",
+    "franja": "centro",
+    "voz_en": 430.786,
+    "subtitulo_en": 430.8,
+    "desvio_segundos": 0.014
+   },
+   {
+    "pista": "cierre",
+    "momento": "ci-5",
+    "franja": "centro",
+    "voz_en": 439.833,
+    "subtitulo_en": 439.833,
+    "desvio_segundos": 0
+   },
+   {
+    "pista": "cierre",
+    "momento": "ci-6",
+    "franja": "centro",
+    "voz_en": 451.374,
+    "subtitulo_en": 451.4,
+    "desvio_segundos": 0.026
+   },
+   {
+    "pista": "cierre",
+    "momento": "ci-3",
+    "franja": "centro",
+    "voz_en": 459.917,
+    "subtitulo_en": 459.933,
+    "desvio_segundos": 0.016
+   },
+   {
+    "pista": "cierre",
+    "momento": "ci-4",
+    "franja": "centro",
+    "voz_en": 466.528,
+    "subtitulo_en": 466.533,
+    "desvio_segundos": 0.005
+   }
+  ]
+ },
+ "subtitulos": 100,
+ "subtitulos_en": [
+  "salidas/pelicula_gate3_final.srt",
+  "salidas/pelicula_gate3_final.vtt"
+ ],
+ "peliculas_preservadas": {
+  "salidas/pelicula_narrada.mp4": {
+   "sha256": "b35ee341356386ad152c509df6a5737afbfa969411274243554638dee21ab91c",
+   "sin_cambios": true
+  },
+  "salidas/pelicula_v2.mp4": {
+   "sha256": "ed064b15e50fbdbcd7d7447d052347e325a3feaa071f4c7562a24233c2ca61bb",
+   "sin_cambios": true
+  },
+  "salidas/pelicula_v2_toma.mp4": {
+   "sha256": "1a6503f67803d358ee554324301948fa104214b7164ad9f3c820dd26f7ace47c",
+   "sin_cambios": true
+  },
+  "v3/salidas/pelicula_v3.mp4": {
+   "sha256": "a7c4d7920a01d87130bcdf301ab7a127375df43c1e20255138f3542344f49c9f",
+   "sin_cambios": true
+  },
+  "v3/salidas/pelicula_v3_toma.mp4": {
+   "sha256": "63ee087ae27afa1a0d67f96b13155b92b3531e254a349b203eb8e17d990a3e1f",
+   "sin_cambios": true
+  }
+ },
+ "validacion_humana_pendiente": "La aceptacion visual y auditiva final (naturalidad, ritmo y pronunciacion) corresponde a Nicolas Bello.",
+ "cumple": true
+}

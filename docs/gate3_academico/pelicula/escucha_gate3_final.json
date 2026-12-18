@@ -1,0 +1,647 @@
+{
+ "reconocedor": "Whisper small (faster-whisper, local)",
+ "voz": "em_alex",
+ "motor": "Kokoro-82M v1.0",
+ "narracion_generada": "2026-12-18T05:02:07Z",
+ "frases": 68,
+ "palabras_reconocidas": 0.9872,
+ "frases_con_diferencias": 9,
+ "minimo_por_frase": 0.8,
+ "frases_bajo_el_minimo": [],
+ "nota": "Parecido, por palabras, entre lo que la voz debia decir y lo que el reconocedor entendio. Las diferencias se revisan a mano: muchas son la forma de escribir un nombre propio. No reemplaza la escucha de una persona.",
+ "detalle": [
+  {
+   "id": "ap-1",
+   "origen": "nueva",
+   "texto": "Booking Core AI es el proyecto Capstone de la Especialización en Inteligencia Artificial 2026.",
+   "dicho": "Búkin Cor ei ái es el proyecto Cápston de la Especialización en Inteligencia Artificial 2026.",
+   "oido": "Booking Core AI es el proyecto capstone de la especialización en inteligencia artificial 2026.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "ap-2",
+   "origen": "nueva",
+   "texto": "Esta película tiene dos partes: el Capstone certificado, y una integración experimental en el producto.",
+   "dicho": "Esta película tiene dos partes: el Cápston certificado, y una integración experimental en el producto.",
+   "oido": "Esta película tiene dos partes, el capstone certificado y una integración experimental en el producto.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "ap-3",
+   "origen": "nueva",
+   "texto": "Las dos se levantan desde el mismo repositorio, y todo lo que se ve es la grabación de ejecuciones reales, con datos sintéticos.",
+   "dicho": "Las dos se levantan desde el mismo repositorio, y todo lo que se ve es la grabación de ejecuciones reales, con datos sintéticos.",
+   "oido": "Las dos se levantan desde el mismo repositorio y todo lo que se ve es la grabación de ejecuciones reales con datos sintéticos.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "co-1",
+   "origen": "nueva",
+   "texto": "Booking Core es una plataforma de reservas desarrollada por Core Systems Lab.",
+   "dicho": "Búkin Cor es una plataforma de reservas desarrollada por Cor Sístems Lab.",
+   "oido": "Booking Core es una plataforma de reservas desarrollada por Core Systems Lab.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "co-2",
+   "origen": "nueva",
+   "texto": "Aesthetic Barber es un negocio real que la utiliza.",
+   "dicho": "Estétic Bárber es un negocio real que la utiliza.",
+   "oido": "Esthetic Barber es un negocio real que la utiliza.",
+   "parecido": 0.889,
+   "diferencias": [
+    "«estetic» → «esthetic»"
+   ]
+  },
+  {
+   "id": "co-3",
+   "origen": "nueva",
+   "texto": "El problema que aborda el proyecto es facilitar la búsqueda de servicios, precios, profesionales y disponibilidad, y responder consultas sobre las políticas de reserva.",
+   "dicho": "El problema que aborda el proyecto es facilitar la búsqueda de servicios, precios, profesionales y disponibilidad, y responder consultas sobre las políticas de reserva.",
+   "oido": "El problema que aborda el proyecto es facilitar la búsqueda de servicios, precios, profesionales y disponibilidad y responder consultas sobre las políticas de reserva.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "co-4",
+   "origen": "nueva",
+   "texto": "El requisito central es no inventar: responder con su fuente, o abstenerse cuando no hay evidencia.",
+   "dicho": "El requisito central es no inventar: responder con su fuente, o abstenerse cuando no hay evidencia.",
+   "oido": "El requisito central es no inventar, responder con su fuente o abstenerse cuando no hay evidencia.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "co-5",
+   "origen": "nueva",
+   "texto": "La instancia académica no contiene datos del negocio real: los documentos, la agenda y las reservas son sintéticos.",
+   "dicho": "La instancia académica no contiene datos del negocio real: los documentos, la agenda y las reservas son sintéticos.",
+   "oido": "La instancia académica no contiene datos del negocio real. Los documentos, la agenda y las reservas son sintéticos.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "re-1",
+   "origen": "nueva",
+   "texto": "Este es el repositorio, en la versión que se entrega: un clon limpio de la rama del release académico.",
+   "dicho": "Este es el repositorio, en la versión que se entrega: un clon limpio de la rama del release académico.",
+   "oido": "Este es el repositorio en la versión que se entrega, un clon limpio de la rama del releace académico.",
+   "parecido": 0.947,
+   "diferencias": [
+    "«release» → «releace»"
+   ]
+  },
+  {
+   "id": "re-2",
+   "origen": "nueva",
+   "texto": "El README trae el procedimiento de arranque: clonar, entrar a la carpeta del release, y levantar con Docker Compose.",
+   "dicho": "El rid mi trae el procedimiento de arranque: clonar, entrar a la carpeta del release, y levantar con Dóker Compóus.",
+   "oido": "El ritmi trae el procedimiento de arranque, clonar, entrar a la carpeta del relehace y levantar con docker compose.",
+   "parecido": 0.895,
+   "diferencias": [
+    "«readme» → «ritmi»",
+    "«release» → «relehace»"
+   ]
+  },
+  {
+   "id": "re-3",
+   "origen": "nueva",
+   "texto": "Lo ejecuto tal cual, sin claves ni configuración.",
+   "dicho": "Lo ejecuto tal cual, sin claves ni configuración.",
+   "oido": "lo ejecuto tal cual, sin claves ni configuración.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "re-4",
+   "origen": "nueva",
+   "texto": "Docker levanta la base de datos, el servicio del Capstone, su copia sin clave, la interfaz, la carga de datos y la agenda.",
+   "dicho": "Dóker levanta la base de datos, el servicio del Cápston, su copia sin clave, la interfaz, la carga de datos y la agenda.",
+   "oido": "Docker levanta la base de datos, el servicio del capstone, su copia sin clave, la interfaz, la carga de datos y la agenda.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "re-5",
+   "origen": "nueva",
+   "texto": "Los cinco servicios quedan sanos, y los datos sintéticos se cargaron solos.",
+   "dicho": "Los cinco servicios quedan sanos, y los datos sintéticos se cargaron solos.",
+   "oido": "Los cinco servicios quedan sanos y los datos sintéticos se cargaron solos.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "ca-1",
+   "origen": "nueva",
+   "texto": "El Capstone es un servicio con FastAPI, con dos operaciones: salud y consulta.",
+   "dicho": "El Cápston es un servicio con Fast api, con dos operaciones: salud y consulta.",
+   "oido": "El Capstone es un servicio con Fast API, con dos operaciones, Salud y Consulta.",
+   "parecido": 0.929,
+   "diferencias": [
+    "«capston» → «capstone»"
+   ]
+  },
+  {
+   "id": "ca-2",
+   "origen": "nueva",
+   "texto": "La API y la interfaz web corren en dos contenedores, que arrancan con Docker Compose.",
+   "dicho": "La api y la interfaz web corren en dos contenedores, que arrancan con Dóker Compóus.",
+   "oido": "La API y la interfaz web corren en dos contenedores que arrancan con Docker Compose.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "ca-3",
+   "origen": "nueva",
+   "texto": "Cada pregunta atraviesa cuatro capas: filtro de entrada, recuperación, generación y comprobación de la salida.",
+   "dicho": "Cada pregunta atraviesa cuatro capas: filtro de entrada, recuperación, generación y comprobación de la salida.",
+   "oido": "Cada pregunta atraviesa cuatro capas, filtro de entrada, recuperación, generación y comprobación de la salida.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "ca-4",
+   "origen": "nueva",
+   "texto": "Es un RAG: la respuesta se arma con los fragmentos recuperados, y cita su documento.",
+   "dicho": "Es un rag: la respuesta se arma con los fragmentos recuperados, y cita su documento.",
+   "oido": "Es un rag, la respuesta se arma con los fragmentos recuperados y cita su documento.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "ca-5",
+   "origen": "nueva",
+   "texto": "En el modo offline, la recuperación es léxica y la respuesta es un extracto del documento: no interviene ningún modelo generativo.",
+   "dicho": "En el modo of láin, la recuperación es léxica y la respuesta es un extracto del documento: no interviene ningún modelo generativo.",
+   "oido": "En el modo offline, la recuperación es léxica y la respuesta es un extracto del documento. No interviene ningún modelo generativo.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "ca-6",
+   "origen": "nueva",
+   "texto": "La cadena real, con ChromaDB para recuperar y Gemini para generar, está implementada como opción.",
+   "dicho": "La cadena real, con Croma de be para recuperar y Yémini para generar, está implementada como opción.",
+   "oido": "La cadena real, con ChromaDB para recuperar y Gemini para generar, está implementada como opción.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "ca-7",
+   "origen": "nueva",
+   "texto": "No se ejecutó para esta película: toda la evidencia que sigue es del modo offline.",
+   "dicho": "No se ejecutó para esta película: toda la evidencia que sigue es del modo of láin.",
+   "oido": "No se ejecutó para esta película. Toda la evidencia que sigue es del modo offline.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "v2-1",
+   "origen": "nueva",
+   "texto": "Pregunto si el servicio está sano.",
+   "dicho": "Pregunto si el servicio está sano.",
+   "oido": "Pregunto si el servicio está sano.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "v2-2",
+   "origen": "nueva",
+   "texto": "Responde ok con el modelo simulado: no depende de la red.",
+   "dicho": "Responde ok con el modelo simulado: no depende de la red.",
+   "oido": "Responde OK con el modelo simulado, no depende de la red.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "v2-3",
+   "origen": "nueva",
+   "texto": "Pregunto qué se exige para modificar una cita.",
+   "dicho": "Pregunto qué se exige para modificar una cita.",
+   "oido": "Pregunto qué se exige para modificar una cita.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "v2-4",
+   "origen": "nueva",
+   "texto": "Responde con el extracto y cita su documento.",
+   "dicho": "Responde con el extracto y cita su documento.",
+   "oido": "Responde con el extracto y cita su documento.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "v2-11",
+   "origen": "nueva",
+   "texto": "Otra copia pide la cadena real sin clave: no usa otro modelo, responde 503 y lo explica.",
+   "dicho": "Otra copia pide la cadena real sin clave: no usa otro modelo, responde 503 y lo explica.",
+   "oido": "Otra copia pide la cadena real sin clave, no usa otro modelo, responde 503 y lo explica.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "pu-1",
+   "origen": "nueva",
+   "texto": "Hasta aquí, el Capstone certificado. Lo que sigue es una integración experimental: la versión tres.",
+   "dicho": "Hasta aquí, el Cápston certificado. Lo que sigue es una integración experimental: la versión tres.",
+   "oido": "Hasta aquí el capstone certificado. Lo que sigue es una integración experimental, la versión 3.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "pu-2",
+   "origen": "nueva",
+   "texto": "El mismo servicio documental, sin cambios, conectado a la agenda pública de Booking Core, en su edición académica.",
+   "dicho": "El mismo servicio documental, sin cambios, conectado a la agenda pública de Búkin Cor, en su edición académica.",
+   "oido": "El mismo servicio documental, sin cambios, conectado a la agenda pública de Booking Core en su edición académica.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "pu-3",
+   "origen": "nueva",
+   "texto": "Corre en el mismo stack local, con datos sintéticos. No está desplegada, y no forma parte del candidato certificado.",
+   "dicho": "Corre en el mismo stack local, con datos sintéticos. No está desplegada, y no forma parte del candidato certificado.",
+   "oido": "Corren el mismo STAC local con datos sintéticos, no está desplegada y no forma parte del candidato certificado.",
+   "parecido": 0.842,
+   "diferencias": [
+    "«corre en» → «corren»",
+    "«stack» → «stac»"
+   ]
+  },
+  {
+   "id": "ex-a1",
+   "origen": "nueva",
+   "texto": "Esta es la agenda pública de Booking Core, con datos sintéticos.",
+   "dicho": "Esta es la agenda pública de Búkin Cor, con datos sintéticos.",
+   "oido": "Esta es la agenda pública de Booking Core con datos sintéticos.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "ex-a2",
+   "origen": "v3",
+   "texto": "Su flujo no cambia: servicio, profesional, fecha y hora.",
+   "dicho": "Su flujo no cambia: servicio, profesional, fecha y hora.",
+   "oido": "Su flujo no cambia, servicio profesional, fecha y hora.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "ex-b1",
+   "origen": "v3",
+   "texto": "El asistente se abre dentro de la misma página.",
+   "dicho": "El asistente se abre dentro de la misma página.",
+   "oido": "El asistente se abre dentro de la misma página.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "ex-b2",
+   "origen": "v3",
+   "texto": "La lista de servicios, con su precio y su duración, es la del catálogo del negocio.",
+   "dicho": "La lista de servicios, con su precio y su duración, es la del catálogo del negocio.",
+   "oido": "La lista de servicios con su precio y su duración es la del catálogo del negocio.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "ex-c1",
+   "origen": "v3",
+   "texto": "Ahora el cliente escribe lo que necesita, con sus palabras.",
+   "dicho": "Ahora el cliente escribe lo que necesita, con sus palabras.",
+   "oido": "Ahora el cliente escribe lo que necesita con sus palabras.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "ex-c2",
+   "origen": "v3",
+   "texto": "El asistente reconoce el servicio de corte y barba, y muestra las horas libres de mañana por la tarde, por profesional.",
+   "dicho": "El asistente reconoce el servicio de corte y barba, y muestra las horas libres de mañana por la tarde, por profesional.",
+   "oido": "El asistente reconoce el servicio de corte y barba y muestra las horas libres de mañana por la tarde por profesional.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "ex-c3",
+   "origen": "v3",
+   "texto": "Son las mismas horas que calcula el motor de la agenda.",
+   "dicho": "Son las mismas horas que calcula el motor de la agenda.",
+   "oido": "Son las mismas horas que calcula el motor de la agenda.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "ex-d1",
+   "origen": "v3",
+   "texto": "El precio y la duración se leen de la base de datos.",
+   "dicho": "El precio y la duración se leen de la base de datos.",
+   "oido": "El precio y la duración se leen de la base de datos.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "ex-d2",
+   "origen": "v3",
+   "texto": "Aquí no interviene ningún modelo generativo.",
+   "dicho": "Aquí no interviene ningún modelo generativo.",
+   "oido": "Aquí no interviene ningún modelo generativo.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "ex-e1",
+   "origen": "v3",
+   "texto": "El asistente recuerda el servicio y el día, y filtra las horas desde las cinco.",
+   "dicho": "El asistente recuerda el servicio y el día, y filtra las horas desde las cinco.",
+   "oido": "El asistente recuerda el servicio y el día y filtra las horas desde las 5.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "ex-f1",
+   "origen": "v3",
+   "texto": "A las seis hay dos profesionales disponibles.",
+   "dicho": "A las seis hay dos profesionales disponibles.",
+   "oido": "A las 6 hay dos profesionales disponibles.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "ex-g1",
+   "origen": "v3",
+   "texto": "Al elegir una opción, el asistente no reserva.",
+   "dicho": "Al elegir una opción, el asistente no reserva.",
+   "oido": "Al elegir una opción, el asistente no reserva.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "ex-g2",
+   "origen": "v3",
+   "texto": "Solo lleva al cliente al flujo original, con la selección hecha, hasta el resumen final.",
+   "dicho": "Solo lleva al cliente al flujo original, con la selección hecha, hasta el resumen final.",
+   "oido": "Solo lleva al cliente al flujo original, con la selección hecha, hasta el resumen final.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "ex-g3",
+   "origen": "v3",
+   "texto": "La reserva la confirma la persona. En esta demostración no se confirma ninguna.",
+   "dicho": "La reserva la confirma la persona. En esta demostración no se confirma ninguna.",
+   "oido": "La Reserva la confirma la persona, en esta demostración no se confirma ninguna.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "ex-h1",
+   "origen": "v3",
+   "texto": "Las políticas del negocio no están en la base de datos.",
+   "dicho": "Las políticas del negocio no están en la base de datos.",
+   "oido": "Las políticas del negocio no están en la base de datos.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "ex-h2",
+   "origen": "v3",
+   "texto": "Esa pregunta va al servicio documental del Capstone, que responde citando su fuente.",
+   "dicho": "Esa pregunta va al servicio documental del Cápston, que responde citando su fuente.",
+   "oido": "Esa pregunta va al servicio documental del capstone que responde citando su fuente.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "ex-h3",
+   "origen": "v3",
+   "texto": "En modo offline entrega un extracto textual del documento, sin modelo generativo.",
+   "dicho": "En modo of láin entrega un extracto textual del documento, sin modelo generativo.",
+   "oido": "En modo offline entrega un extracto textual del documento sin modelo generativo.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "ex-i1",
+   "origen": "v3",
+   "texto": "Si ningún documento respalda la respuesta, el asistente se abstiene.",
+   "dicho": "Si ningún documento respalda la respuesta, el asistente se abstiene.",
+   "oido": "Sin ningún documento respalda la respuesta, el asistente se abstiene.",
+   "parecido": 0.9,
+   "diferencias": [
+    "«si» → «sin»"
+   ]
+  },
+  {
+   "id": "ex-j1",
+   "origen": "v3",
+   "texto": "Y una instrucción maliciosa queda retenida para revisión.",
+   "dicho": "Y una instrucción maliciosa queda retenida para revisión.",
+   "oido": "y una instrucción maliciosa queda retenida para revisión.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "ex-j2",
+   "origen": "v3",
+   "texto": "Cada respuesta deja una traza que se puede auditar.",
+   "dicho": "Cada respuesta deja una traza que se puede auditar.",
+   "oido": "Cada respuesta deja una traza que se puede auditar.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "ar-1",
+   "origen": "v3",
+   "texto": "Por dentro, el asistente es parte de Booking Core.",
+   "dicho": "Por dentro, el asistente es parte de Búkin Cor.",
+   "oido": "Por dentro, el asistente es parte de Booking Corps.",
+   "parecido": 0.889,
+   "diferencias": [
+    "«core» → «corps»"
+   ]
+  },
+  {
+   "id": "ar-2",
+   "origen": "v3",
+   "texto": "Un intérprete de reglas, sin modelo generativo, decide el camino de cada pregunta.",
+   "dicho": "Un intérprete de reglas, sin modelo generativo, decide el camino de cada pregunta.",
+   "oido": "Un intérprete de reglas, sin modelo generativo, decide el camino de cada pregunta.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "ar-3",
+   "origen": "v3",
+   "texto": "Los datos estructurados salen de las mismas consultas que usa la agenda, en modo de solo lectura.",
+   "dicho": "Los datos estructurados salen de las mismas consultas que usa la agenda, en modo de solo lectura.",
+   "oido": "Los datos estructurados salen de las mismas consultas que usa la agenda en modo de solo lectura.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "ar-4",
+   "origen": "v3",
+   "texto": "Las preguntas documentales van por FastAPI al RAG del Capstone, que se usa sin cambios.",
+   "dicho": "Las preguntas documentales van por Fast api al rag del Cápston, que se usa sin cambios.",
+   "oido": "Las preguntas documentales van por Fast API al rack del capstone, que se usa sin cambios.",
+   "parecido": 0.875,
+   "diferencias": [
+    "«rag» → «rack»",
+    "«capston» → «capstone»"
+   ]
+  },
+  {
+   "id": "se-1",
+   "origen": "v3",
+   "texto": "El asistente no crea ni modifica reservas, valida cada identificador y no cruza datos entre negocios.",
+   "dicho": "El asistente no crea ni modifica reservas, valida cada identificador y no cruza datos entre negocios.",
+   "oido": "El asistente no crea ni modifica reservas, valida a cada identificador y no cruza datos entre negocios.",
+   "parecido": 1.0,
+   "diferencias": [
+    "«» → «a»"
+   ]
+  },
+  {
+   "id": "se-2",
+   "origen": "v3",
+   "texto": "Todo corre en este equipo, en modo offline: no se usó Gemini ni ningún servicio de pago.",
+   "dicho": "Todo corre en este equipo, en modo of láin: no se usó Yémini ni ningún servicio de pago.",
+   "oido": "Todo corre en este equipo, en modo offline, no se usó Gemini ni ningún servicio de pago.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "ev-1",
+   "origen": "nueva",
+   "texto": "Ahora, las pruebas, ejecutadas sobre este mismo stack.",
+   "dicho": "Ahora, las pruebas, ejecutadas sobre este mismo stack.",
+   "oido": "Ahora las pruebas ejecutadas sobre este mismo stack.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "ev-2",
+   "origen": "nueva",
+   "texto": "Las validaciones del asistente: 56 de interpretación y 47 de integración, todas aprobadas.",
+   "dicho": "Las validaciones del asistente: 56 de interpretación y 47 de integración, todas aprobadas.",
+   "oido": "las validaciones del asistente, 56 de interpretación y 47 de integración, todas aprobadas.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "ev-3",
+   "origen": "nueva",
+   "texto": "El verificador repite las consultas de esta película y comprueba cada resultado: todo coincide.",
+   "dicho": "El verificador repite las consultas de esta película y comprueba cada resultado: todo coincide.",
+   "oido": "El verificador repite las consultas de esta película y comprueba cada resultado. Todo coincide.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "ev-4",
+   "origen": "nueva",
+   "texto": "Después, la suite completa del Capstone.",
+   "dicho": "Después, la suite completa del Cápston.",
+   "oido": "Después la suite completa del capstone.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "ev-5",
+   "origen": "nueva",
+   "texto": "806 pruebas aprobadas, con 92 subtests y 3 omisiones intencionales.",
+   "dicho": "806 pruebas aprobadas, con 92 sub tests y 3 omisiones intencionales.",
+   "oido": "806 pruebas aprobadas con 92 sub-tests y 3 omisiones intencionales.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "ev-6",
+   "origen": "nueva",
+   "texto": "Y el verificador del Gate 3, con la rúbrica original del curso.",
+   "dicho": "Y el verificador del Gueit tres, con la rúbrica original del curso.",
+   "oido": "y el verificador del Gate 3 con la rúbrica original del curso.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "ev-7",
+   "origen": "nueva",
+   "texto": "Sobre esta versión, la rúbrica entregó 96,8 de 100.",
+   "dicho": "Sobre esta versión, la rúbrica entregó 96,8 de 100.",
+   "oido": "Sobre esta versión, la rúbrica entregó 96,8 de 100.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "ev-8",
+   "origen": "nueva",
+   "texto": "Es una autoevaluación automática, no una aprobación académica.",
+   "dicho": "Es una autoevaluación automática, no una aprobación académica.",
+   "oido": "Es una autoevaluación automática, no una aprobación académica.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "rs-1",
+   "origen": "nueva",
+   "texto": "Son las mismas cifras del candidato certificado, que se conserva sin cambios.",
+   "dicho": "Son las mismas cifras del candidato certificado, que se conserva sin cambios.",
+   "oido": "son las mismas cifras del candidato certificado que se conserva sin cambios.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "rs-2",
+   "origen": "nueva",
+   "texto": "El repositorio trae el README, la referencia de la API, las matrices de pruebas y de riesgos, y el guion de reproducción.",
+   "dicho": "El repositorio trae el rid mi, la referencia de la api, las matrices de pruebas y de riesgos, y el guion de reproducción.",
+   "oido": "El repositorio trae el README, la referencia de la API, las matrices de pruebas y de riesgos y el guión de reproducción.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "ci-5",
+   "origen": "nueva",
+   "texto": "Las limitaciones están declaradas: todo corre en modo offline, con un modelo simulado; el asistente interpreta con reglas; y la cadena real con Gemini sigue sin acreditar.",
+   "dicho": "Las limitaciones están declaradas: todo corre en modo of láin, con un modelo simulado; el asistente interpreta con reglas; y la cadena real con Yémini sigue sin acreditar.",
+   "oido": "Las limitaciones están declaradas, todo corre en modo offline, con un modelo simulado, el asistente interpreta con reglas y la cadena real con Gemini sigue sin acreditar.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "ci-6",
+   "origen": "nueva",
+   "texto": "Lo que sigue: acreditar esa cadena real, sumar evaluación humana de las respuestas y, más adelante, un piloto controlado.",
+   "dicho": "Lo que sigue: acreditar esa cadena real, sumar evaluación humana de las respuestas y, más adelante, un piloto controlado.",
+   "oido": "Lo que sigue, acreditar esa cadena real, sumar evaluación humana de las respuestas y más adelante un piloto controlado.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "ci-3",
+   "origen": "nueva",
+   "texto": "La decisión que sostiene a las dos partes es la misma: responder con evidencia, o abstenerse.",
+   "dicho": "La decisión que sostiene a las dos partes es la misma: responder con evidencia, o abstenerse.",
+   "oido": "La decisión que sostiene a las dos partes es la misma, responder con evidencia o abstenerse.",
+   "parecido": 1.0,
+   "diferencias": []
+  },
+  {
+   "id": "ci-4",
+   "origen": "v3",
+   "texto": "El aprendizaje: integrar bien fue, sobre todo, decidir qué no debe hacer el asistente.",
+   "dicho": "El aprendizaje: integrar bien fue, sobre todo, decidir qué no debe hacer el asistente.",
+   "oido": "El aprendizaje, integrar bien fue sobre todo, decidir que no debe hacer el asistente.",
+   "parecido": 1.0,
+   "diferencias": []
+  }
+ ]
+}

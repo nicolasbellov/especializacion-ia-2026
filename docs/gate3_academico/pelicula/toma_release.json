@@ -1,0 +1,409 @@
+{
+ "tipo": "toma del release",
+ "aviso": "Grabacion de una sesion real sobre un clon limpio del release academico, en un equipo local y con datos sinteticos. No es una ejecucion en vivo. La toma no lleva sonido: la pista de voz se arma en la postproduccion con los instantes anotados aqui.",
+ "grabado": "2026-12-18T05:15:04.434Z",
+ "narracion_generada": "2026-12-18T05:02:07Z",
+ "guion_sha256": "b1262bab2a601c933f56510fe8db4bd2256ff1dd393849ae53712424ed8a4843",
+ "clon": {
+  "rama": "release/gate3-academico",
+  "commit": "b4678f4aac8dabc74b459602562f5c9e1b987ab1",
+  "commit_de_la_aplicacion": "665c9922e11c9615a6f50f6a7a2e51f80ec27729",
+  "sin_archivos_locales": true
+ },
+ "plataforma": {
+  "docker": "29.5.2",
+  "compose": "5.8.1",
+  "motor": "Ubuntu 24.04.4 LTS aarch64",
+  "python": "Python 3.12.16"
+ },
+ "navegador": "Chromium 160.0.8195.19 sin ventana",
+ "procedimiento": {
+  "captura": "capturas de pantalla del navegador automatizado, en tiempo real, a 30 cuadros por segundo",
+  "terminal": "visor propio dentro del navegador: cada orden se teclea con eventos reales de teclado, se ejecuta en el clon y su salida se muestra a medida que el programa la produce",
+  "interfaz": "la interfaz web del Capstone, manejada con el teclado (tabulador, tecleo y Enter reales); ninguna peticion interceptada ni respuesta pregrabada",
+  "cortes": "la pelicula usa los segmentos anotados de cada tramo, a velocidad real, y omite el tiempo entre ellos: la espera de las ordenes largas (entre su lanzamiento y su final) y la del verificador del Gate; cada omision de 2 s o mas se avisa en pantalla",
+  "entorno": "las ordenes corren sin claves ni variables de Compose del equipo; «python» es el del entorno virtual del Capstone"
+ },
+ "archivo": "tomas/release.mp4",
+ "video": {
+  "codec": "h264",
+  "ancho": 1920,
+  "alto": 1080,
+  "cuadros_por_segundo": 30,
+  "cuadros": 8022,
+  "cuadros_capturados": 9540
+ },
+ "duracion_segundos": 267.396,
+ "tramos": [
+  {
+   "id": "version",
+   "pantalla": "terminal",
+   "desde": 0,
+   "hasta": 10.359,
+   "omitido_antes": 0,
+   "segmentos": [
+    {
+     "desde": 0,
+     "hasta": 10.359
+    }
+   ],
+   "ordenes": [
+    "git log -1 --format='%h  %s' -- gate3_academico && git status -sb"
+   ],
+   "codigo_de_salida": 0,
+   "segundos_de_la_orden": 0,
+   "comprobado": [
+    "commit de la aplicacion 665c992",
+    "rama release/gate3-academico",
+    "sin cambios locales"
+   ]
+  },
+  {
+   "id": "readme",
+   "pantalla": "terminal",
+   "desde": 10.36,
+   "hasta": 21.516,
+   "omitido_antes": 0,
+   "segmentos": [
+    {
+     "desde": 10.36,
+     "hasta": 21.516
+    }
+   ],
+   "ordenes": [
+    "sed -n '/^## 2. Arranque/,/^La primera vez/p' gate3_academico/README.md"
+   ],
+   "codigo_de_salida": 0,
+   "segundos_de_la_orden": 0,
+   "comprobado": [
+    "el README trae el procedimiento de arranque"
+   ]
+  },
+  {
+   "id": "arranque",
+   "pantalla": "terminal",
+   "desde": 21.516,
+   "hasta": 37.437,
+   "omitido_antes": 0,
+   "segmentos": [
+    {
+     "desde": 21.516,
+     "hasta": 37.437
+    }
+   ],
+   "ordenes": [
+    "cd gate3_academico",
+    "docker compose up -d --build --wait"
+   ],
+   "codigo_de_salida": 0,
+   "segundos_de_la_orden": 12,
+   "comprobado": [
+    "docker compose up termino con codigo 0 en 12 s (imagenes ya construidas)"
+   ]
+  },
+  {
+   "id": "estado",
+   "pantalla": "terminal",
+   "desde": 37.438,
+   "hasta": 46.325,
+   "omitido_antes": 0,
+   "segmentos": [
+    {
+     "desde": 37.438,
+     "hasta": 46.325
+    }
+   ],
+   "ordenes": [
+    "docker compose ps -a --format 'table {{.Service}}\\t{{.State}}\\t{{.Status}}'"
+   ],
+   "codigo_de_salida": 0,
+   "segundos_de_la_orden": 0.1,
+   "comprobado": [
+    "5 servicios sanos",
+    "la carga de datos termino con codigo 0"
+   ]
+  },
+  {
+   "id": "salud",
+   "pantalla": "terminal",
+   "desde": 46.326,
+   "hasta": 53.371,
+   "omitido_antes": 0,
+   "segmentos": [
+    {
+     "desde": 46.326,
+     "hasta": 53.371
+    }
+   ],
+   "ordenes": [
+    "curl -s http://127.0.0.1:8910/salud"
+   ],
+   "codigo_de_salida": 0,
+   "segundos_de_la_orden": 0,
+   "comprobado": [
+    "estado ok",
+    "modelo activo simulado"
+   ]
+  },
+  {
+   "id": "consulta",
+   "pantalla": "interfaz",
+   "desde": 54.386,
+   "hasta": 61.84,
+   "omitido_antes": 1,
+   "url": "http://127.0.0.1:8980",
+   "pregunta": "¿Qué verificaciones se requieren para modificar una cita?",
+   "comprobado": [
+    "HTTP 200",
+    "estado RESPONDIDA",
+    "fuente citada 03_reprogramacion.md",
+    "traza gate2-b98bc54348b24463"
+   ]
+  },
+  {
+   "id": "sin-clave",
+   "pantalla": "terminal",
+   "desde": 62.141,
+   "hasta": 71.501,
+   "omitido_antes": 0.3,
+   "segmentos": [
+    {
+     "desde": 62.141,
+     "hasta": 71.501
+    }
+   ],
+   "ordenes": [
+    "curl -s -i http://127.0.0.1:8911/salud"
+   ],
+   "codigo_de_salida": 0,
+   "segundos_de_la_orden": 0,
+   "comprobado": [
+    "HTTP 503",
+    "modelo activo ninguno",
+    "motivo: falta la clave de Gemini"
+   ]
+  },
+  {
+   "id": "pruebas",
+   "pantalla": "terminal",
+   "desde": 71.502,
+   "hasta": 85.093,
+   "omitido_antes": 0,
+   "segmentos": [
+    {
+     "desde": 71.502,
+     "hasta": 85.093
+    }
+   ],
+   "ordenes": [
+    "docker compose run --rm pruebas 2>&1 | grep -v -e Container -e DEP0205 -e trace-deprecation"
+   ],
+   "codigo_de_salida": 0,
+   "segundos_de_la_orden": 2.5,
+   "comprobado": [
+    "interpretacion 56 aprobadas, 0 fallas",
+    "integracion 47 aprobadas, 0 fallas"
+   ]
+  },
+  {
+   "id": "verificar",
+   "pantalla": "terminal",
+   "desde": 85.093,
+   "hasta": 96.853,
+   "omitido_antes": 0,
+   "segmentos": [
+    {
+     "desde": 85.093,
+     "hasta": 96.853
+    }
+   ],
+   "ordenes": [
+    "docker compose run --rm verificar 2>&1 | grep -v -e Container -e DEP0205 -e trace-deprecation"
+   ],
+   "codigo_de_salida": 0,
+   "segundos_de_la_orden": 1.7,
+   "comprobado": [
+    "39 comprobaciones, todas coinciden"
+   ]
+  },
+  {
+   "id": "suite",
+   "pantalla": "terminal",
+   "desde": 96.853,
+   "hasta": 120.295,
+   "omitido_antes": 0,
+   "segmentos": [
+    {
+     "desde": 96.853,
+     "hasta": 100.484
+    },
+    {
+     "desde": 112.427,
+     "hasta": 120.295
+    }
+   ],
+   "ordenes": [
+    "cd ..",
+    "python verificar_suite_global.py"
+   ],
+   "codigo_de_salida": 0,
+   "segundos_de_la_orden": 14.1,
+   "comprobado": [
+    "806 aprobadas, 3 omitidas, 92 subtests",
+    "SUITE GLOBAL OFFLINE: APROBADA"
+   ]
+  },
+  {
+   "id": "gate-inicio",
+   "pantalla": "terminal",
+   "desde": 120.295,
+   "hasta": 125.084,
+   "omitido_antes": 0,
+   "ordenes": [
+    "python verificar_gate3.py --con-docker"
+   ],
+   "comprobado": [
+    "la orden se teclea; se ejecuta en el tramo siguiente"
+   ]
+  },
+  {
+   "id": "gate",
+   "pantalla": "terminal",
+   "desde": 255.993,
+   "hasta": 266.993,
+   "omitido_antes": 130.9,
+   "segmentos": [
+    {
+     "desde": 255.993,
+     "hasta": 266.993
+    }
+   ],
+   "ordenes": [
+    "python verificar_gate3.py --con-docker"
+   ],
+   "codigo_de_salida": 0,
+   "segundos_de_la_orden": 130,
+   "comprobado": [
+    "puntaje 96.8 de 100",
+    "resultado automatico: APRUEBA",
+    "pendientes: DEC-7, CA-07, CA-09"
+   ]
+  }
+ ],
+ "frases": [
+  {
+   "id": "re-1",
+   "en": 3.239
+  },
+  {
+   "id": "re-2",
+   "en": 13.58
+  },
+  {
+   "id": "re-3",
+   "en": 22.761
+  },
+  {
+   "id": "re-4",
+   "en": 26.184
+  },
+  {
+   "id": "re-5",
+   "en": 40.739
+  },
+  {
+   "id": "v2-1",
+   "en": 46.326
+  },
+  {
+   "id": "v2-2",
+   "en": 49.04
+  },
+  {
+   "id": "v2-3",
+   "en": 54.386
+  },
+  {
+   "id": "v2-4",
+   "en": 58.345
+  },
+  {
+   "id": "v2-11",
+   "en": 64.31
+  },
+  {
+   "id": "ev-1",
+   "en": 71.502
+  },
+  {
+   "id": "ev-2",
+   "en": 77.273
+  },
+  {
+   "id": "ev-3",
+   "en": 90.098
+  },
+  {
+   "id": "ev-4",
+   "en": 97.604
+  },
+  {
+   "id": "ev-5",
+   "en": 113.627
+  },
+  {
+   "id": "ev-6",
+   "en": 120.296
+  },
+  {
+   "id": "ev-7",
+   "en": 257.193
+  },
+  {
+   "id": "ev-8",
+   "en": 262.111
+  }
+ ],
+ "medidas": {
+  "arranque_segundos": 12,
+  "asistente": {
+   "interpretacion": [
+    56,
+    0
+   ],
+   "integracion": [
+    47,
+    0
+   ]
+  },
+  "verificador": {
+   "comprobaciones": 39,
+   "fallas": 0
+  },
+  "suite": {
+   "aprobadas": 806,
+   "omitidas": 3,
+   "subtests": 92
+  },
+  "gate": {
+   "puntaje": 96.8,
+   "resultado": "APRUEBA",
+   "codigo_de_salida": 0,
+   "no_compensables": {
+    "NC-1": "PASA",
+    "NC-2": "PASA",
+    "NC-4": "EVALUA",
+    "NC-3": "EVALUA"
+   },
+   "pendientes": [
+    "DEC-7",
+    "CA-07",
+    "CA-09"
+   ]
+  }
+ },
+ "traza_de_la_consulta": "gate2-b98bc54348b24463",
+ "errores_de_consola": [],
+ "peticiones_externas": [],
+ "respuestas_con_error_toleradas": []
+}

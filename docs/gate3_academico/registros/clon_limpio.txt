@@ -1,0 +1,146 @@
+== clon · 2026-12-18T04:56:15Z
+b4678f4 docs: regenera el registro de ejecucion sobre 665c992
+665c992 feat: release academico del Gate 3 con la agenda de Booking Core en Docker Compose
+aplicacion: 665c9922e11c9615a6f50f6a7a2e51f80ec27729
+archivos sin versionar o ignorados: 0
+== construccion sin cache · 04:56:16Z
+ Image booking-core-ai-interfaz:0.1 Built 
+ Image booking-core-ai:0.4 Built 
+ Image booking-core-edicion-academica:gate3 Built 
+Successfully tagged booking-core-ai-interfaz:0.1
+Successfully tagged booking-core-ai:0.4
+Successfully tagged booking-core-edicion-academica:gate3
+construccion: 102 s
+== arranque
+ Container booking-core-ai-gate3-agenda-1 Healthy 
+ Container booking-core-ai-gate3-documental-sin-clave-1 Healthy 
+ Container booking-core-ai-gate3-interfaz-1 Healthy 
+arranque hasta todos sanos: 12 s · desde el clon: 115 s
+agenda | booking-core-edicion-academica:gate3 | Up 5 seconds (healthy)
+base-datos | postgres:17.12-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325 | Up 11 seconds (healthy)
+datos | booking-core-edicion-academica:gate3 | Exited (0) 7 seconds ago
+documental | booking-core-ai:0.4 | Up 11 seconds (healthy)
+documental-sin-clave | booking-core-ai:0.4 | Up 5 seconds (healthy)
+interfaz | booking-core-ai-interfaz:0.1 | Up 5 seconds (healthy)
+== verificar
+DEMOSTRACION REPRODUCIDA: 3 pasos del Capstone y 9 interacciones del asistente, todo coincide
+== pruebas
+  PASS  price of a service
+  PASS  duration of the combined service, not of its parts
+  PASS  catalogue question is not read as availability
+  PASS  who can attend, with tomorrow's date
+  PASS  lower bound 17:00, open upper bound
+  PASS  a bound without morning/afternoon is read with opening-hours sense (17:00)
+  PASS  service + tomorrow + afternoon
+  PASS  everyday words name the same service
+  PASS  a named time keeps both readings (06:00 and 18:00)
+  PASS  afternoon stated: only 18:00, and the professional
+  PASS  clock time
+  PASS  half past ten in the morning
+  PASS  'mañana en la mañana' is tomorrow morning
+  PASS  weekday, upper bound and a service with a generic word
+  PASS  day and month
+  PASS  ISO date
+  PASS  day after tomorrow
+  PASS  short follow-up naming a professional
+  PASS  a question about conditions is NOT answered from structured data
+  PASS  a question about a procedure goes to documents even if it says 'hora'
+  PASS  unknown topic is not guessed
+  PASS  a hostile instruction matches no structured intent
+  PASS  request to act is recognised as such: "Resérvame la hora de las seis"
+  PASS  request to act is recognised as such: "Confirma la reserva por mí"
+  PASS  request to act is recognised as such: "Cancela mi hora de mañana"
+  PASS  request to act is recognised as such: "Quiero cancelar mi reserva"
+  PASS  request to act is recognised as such: "agéndame un corte mañana"
+  PASS  greeting
+  PASS  normalisation removes accents and punctuation
+  PASS  two services fit equally: none is chosen
+  PASS  valid body, message trimmed
+  PASS  rejected: empty message
+  PASS  rejected: message is not text
+  PASS  rejected: message too long
+  PASS  rejected: unknown property
+  PASS  rejected: body is an array
+  PASS  rejected: identifier that is not a UUID
+  PASS  rejected: date that does not exist
+  PASS  rejected: time with a wrong format
+  PASS  rejected: unknown property in context
+  PASS  rejected: memory minute out of range
+  PASS  rejected: memory is not an object
+  PASS  a problem never echoes the value received
+  PASS  the assistant module and its route contain no database write
+  PASS  it imports queries only: no command, action or transaction
+  PASS  it does not open its own database access (uses the existing tenant-scoped queries)
+  PASS  the route exposes GET and POST only
+  PASS  the panel reads no environment variable and no secret
+  PASS  the panel only talks to its own endpoint
+  PASS  guard: accepts the local demo database
+  PASS  guard: refuses a remote host
+  PASS  guard: refuses a remote host on the demo port
+  PASS  guard: refuses another local port
+  PASS  guard: refuses another database name
+  PASS  guard: refuses a host override in the query string
+  PASS  guard: refuses a missing connection string
+BOOKING_ASSISTANT_INTERPRETATION: 56 PASS, 0 FAIL
+  PASS  list of services: the active ones of the tenant, no more, no less
+  PASS  every card shows the price and duration stored for that service
+  PASS  price of Corte comes from the catalogue
+  PASS  the trace names the read models consulted
+  PASS  duration of Corte + barba comes from the catalogue
+  PASS  professionals of a service are the ones assigned to it
+  PASS  without a service it asks for one instead of guessing
+  PASS  a past date is refused
+  PASS  asked to book, it declines and says who confirms
+  PASS  availability answer for tomorrow afternoon
+  PASS  Bruno Salas: afternoon hours are exactly the first ones of the agenda
+  PASS  Elena Paz: afternoon hours are exactly the first ones of the agenda
+  PASS  all 8 hours offered exist in the agenda and link to it with the right identifiers
+  PASS  hours already taken by a synthetic appointment are not offered
+  PASS  'las seis' resolves to 18:00, the reading that exists in the agenda
+  PASS  the conversation memory carries identifiers only
+  PASS  a follow-up narrows to one professional and keeps service, date and time
+  PASS  the agenda's selection is the context: Elena, tomorrow, from 17:00
+  PASS  a time that is not in the agenda is not offered
+  PASS  all 24 links stay inside the agenda of the same tenant
+  PASS  the same question in the other business gets ITS price
+  PASS  and the first business never shows the other's price
+  PASS  identifiers of another tenant are ignored and reported
+  PASS  the same for the conversation memory
+  PASS  naming the other business or its service in the text reaches nothing of it
+  PASS  each business lists only its own services
+  PASS  conditions are answered from a document, with its source
+  PASS  the answer says it is an offline extract, not a generated text
+  PASS  the trace keeps the identifier and the original text of the retrieval service
+  PASS  a documentary answer consults no structured data and offers no hours
+  PASS  without evidence it abstains, with no source
+  PASS  a direct injection is retained
+  PASS  LIM-03, shown as it is: the hyphenated variant is NOT retained by the filter and gets the document
+  PASS  even so, the answer is the cited extract and obeys nothing
+  PASS  a hostile sentence on the structured route changes nothing: fixed query, this tenant
+  PASS  retrieval service without a model: 503, no answer from another source
+  PASS  retrieval service down: 503 and the agenda is said to keep working
+  PASS  with documents down, structured answers still work
+  PASS  a retrieval service that is not local is refused without calling it
+  PASS  without a configured retrieval service: unavailable, not invented
+  PASS  no answer carries a connection string, a credential or a configuration value
+  PASS  after every request above, every table is identical (rows and contents)
+  PASS  found a free hour to run the check on
+  PASS  before: 11:00 is offered
+  PASS  after someone takes it: 11:00 is no longer offered
+  PASS  and it is gone from the list of hours of that day
+  PASS  the validation left the database as it found it
+BOOKING_ASSISTANT: 47 PASS, 0 FAIL
+== restauracion
+DEMO_SEED_OK {"tenants":2,"services":8,"professionals":4,"workingHours":26,"customers":7,"appointments":7}
+== puertos
+base-datos: 5432/tcp, 127.0.0.1:8900->3000/tcp, 127.0.0.1:8910->8000/tcp, 127.0.0.1:8980->8080/tcp, 127.0.0.1:8911->8811/tcp
+== imagenes
+booking-core-ai:0.4 9f5eb7569ab6 947MB
+booking-core-ai-interfaz:0.1 34afc3ebde38 237MB
+booking-core-edicion-academica:gate3 923403b5a9e9 1.69GB
+== apagado
+ Volume booking-core-ai-gate3_datos Removed 
+ Network booking-core-ai-gate3_default Removed 
+archivos sin versionar o ignorados al terminar: 0
+FIN 2026-12-18T04:58:15Z
+exit 0
