@@ -1,0 +1,26 @@
+Guardia Python activa
+=== PYTEST GLOBAL: copia Git 558eec163262fa47d27cdc589ddec442e7e26878 ===
+Sin .env ni indice de trabajo; clave ficticia; red externa Python bloqueada.
+................................................................... [  8%]
+........................................................................ [ 17%]
+........................................................................ [ 26%]
+........................................................................ [ 34%]
+........................................................................ [ 43%]
+.................................................................... [ 52%]
+.................................................................................................................... [ 66%]
+......................................................... [ 73%]
+...................................................... [ 80%]
+.....................................................................................................sss.................... [ 95%]
+...................................                                    [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_respaldo_real.py:17: B41: validacion real diferida; requiere autorizacion, clave e indice
+SKIPPED [1] tests/test_respaldo_real.py:22: B41: validacion real diferida; requiere autorizacion, clave e indice
+SKIPPED [1] tests/test_respaldo_real.py:27: B41: validacion real diferida; requiere autorizacion, clave e indice
+806 passed, 3 skipped, 92 subtests passed in 10.19s
+JUnit: 809 casos; 0 fallos; 0 errores; 3 omitidos
+Intentos externos Python bloqueados: 0
+Codigo pytest: 0
+Omisiones reales declaradas: 3
+Copia temporal eliminada; archivos versionados originales intactos.
+SUITE GLOBAL OFFLINE: APROBADA
+codigo de salida: 0

@@ -1,0 +1,60 @@
+PASA  ficha -> 1 de 1
+FALLA decisiones -> 6 de 7: DEC-7 transferencia -> BLOQUEADA: B45/L2
+      diferida; sin lector independiente ni observaciones
+PASA  frio -> 5 de 5
+PASA  demo -> 9 de 9
+PASA  respaldo -> 9 de 9
+PASA  mitigaciones -> 17 de 17
+PASA  ia -> 53 de 53
+PASA  servicio -> 9 de 9
+PASA  api_md -> 1 de 1
+PASA  dockerfile -> 7 de 7
+PASA  pytest -> 806 de 806
+PASA  matriz -> 6 de 6
+PASA  parciales -> 5 de 5
+PASA  riesgos -> 6 de 6
+PASA  readme -> 8 de 8
+PASA  guion -> 9 de 9
+PENDE transferencia -> 0 de 1, evidencia humana: la transferencia a un
+      tercero (B45/L2) no se realizo: no hay lector independiente ni
+      observaciones que verificar
+PASA  stack -> 7 de 7
+PASA  secretos -> 5 de 5
+PASA  compose -> 7 de 7
+PASA  ejecucion -> 5 de 5
+PASA  registro -> 6 de 6
+
+C1 Problema, requerimientos y arquitectura   9.3 / 10
+C2 Funcionamiento end-to-end                25.0 / 25
+C3 Integracion IA, orquestacion y RAG       15.0 / 15
+C4 Backend FastAPI y Docker                 15.0 / 15
+C5 QA, pruebas y evaluacion de calidad      10.0 / 10
+C6 Seguridad, riesgos y trazabilidad        10.0 / 10
+C7 Documentacion tecnica                     2.5 / 5
+C8 Demo y defensa tecnica                   10.0 / 10
+
+Puntaje: 96.8 de 100 (umbral 60)
+Nota: 6.8 (escala 1 a 7; 60 puntos dan 4.0)
+Commit evaluado: 558eec163262fa47d27cdc589ddec442e7e26878 (sin cambios versionados)
+Huella de la evidencia: 3d7f73f05b74
+PASA  NC-1 La solucion se ejecuta de punta a punta en el entorno
+      contenerizado
+PASA  NC-2 El servicio expone endpoints funcionales y validados
+PASA  NC-4 Sin credenciales ni datos reales en el repositorio ni en el
+      corpus
+EVALUA NC-3 -> Que la demostracion corra en vivo, en la defensa.
+EVALUA NC-4 -> Que los datos del corpus sean simulados.
+PENDE ficha -> DEC-7: decisiones y limitaciones contrastadas con las
+      observaciones de un lector independiente (bloqueada hasta
+      B45/L2).
+PENDE ficha -> CA-07: diez consultas con Gemini real e indice cargado
+      en menos de 20 segundos (exige consumir el proveedor; no se
+      ejecuto).
+PENDE ficha -> CA-09: revision humana de cada respuesta frente al
+      corpus original.
+
+Resultado automatico: APRUEBA (puntaje de al menos 60 y ningun no
+      compensable falla; autoevaluacion automatica, no aprobacion
+      academica)
+escrito docs/gate3.md
+codigo de salida: 0

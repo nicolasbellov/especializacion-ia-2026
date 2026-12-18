@@ -1,0 +1,8 @@
+PASA REG-1 -> zona automática y tres secciones manuales
+PASA REG-2 -> las tres secciones están escritas
+PASA REG-3 -> 665c9922e11c sigue siendo el código actual (cambios docs permitidos)
+PASA REG-4 -> 15 de 15; 806 pruebas pasan, 92 subtests, 3 omitidas deliberadamente
+PASA REG-5 -> no se declaró uso de respaldo
+PASA REG-6 -> sin coincidencias de secretos; .env no versionado
+6 de 6 comprobaciones cumplidas
+codigo de salida: 0

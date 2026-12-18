@@ -1,0 +1,5 @@
+commit: 558eec163262fa47d27cdc589ddec442e7e26878
+aplicacion: 665c9922e11c9615a6f50f6a7a2e51f80ec27729
+fuera de docs/ desde la aplicacion: 0 archivos
+fuera de gate3_academico/ y docs/ desde daa03b4: 0 archivos
+cambios versionados al terminar: 0

@@ -1,0 +1,6 @@
+2:29AM INF scanned ~558991 bytes (558.99 KB) in 24.3ms
+2:29AM INF no leaks found
+gate3_academico: codigo 0
+2:29AM INF scanned ~232344 bytes (232.34 KB) in 5.07ms
+2:29AM INF no leaks found
+docs/gate3_academico: codigo 0
