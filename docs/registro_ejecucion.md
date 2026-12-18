@@ -5,8 +5,8 @@
 
 | Campo | Valor |
 |---|---|
-| Fecha (UTC) | 2026-12-16T02:41:45.505302+00:00 |
-| Commit del código | b0b42273f116a46e5ed12aa9b7023aeff3687353 (sin cambios versionados; 0 cambios versionados; 1 archivos no seguidos; registro excluido) |
+| Fecha (UTC) | 2026-12-18T04:44:18.763260+00:00 |
+| Commit del código | 665c9922e11c9615a6f50f6a7a2e51f80ec27729 (sin cambios versionados; 0 cambios versionados; 0 archivos no seguidos; registro excluido) |
 | Python (host) | 3.12.16 |
 | Docker | 29.5.2 |
 | Compose | 5.8.1 |
@@ -18,8 +18,8 @@
 
 | Servicio | Imagen | ID de imagen | Python | Archivos cotejados | Salud |
 |---|---|---|---|---:|---|
-| api | booking-core-ai:0.4 | sha256:9afa33c2483a9d0864bc83e4a4f32d0573b000649efe4366243a24b724a8382e | 3.11.18 | 56 | healthy |
-| interfaz | booking-core-ai-interfaz:0.1 | sha256:90c3ed36d50dd170d4618ea016cc249a5a3ba6ff77b6d4d502978bb82e95cf6d | 3.11.18 | 2 | healthy |
+| api | booking-core-ai:0.4 | sha256:4f35aaf88956a964d58ec1ef3731350c607fc216e3df373cca2b5c94eb9a2ed6 | 3.11.18 | 56 | healthy |
+| interfaz | booking-core-ai-interfaz:0.1 | sha256:01474a48072c77e3f42b0d856a163edee19b52bceea1675fe9fcbfe47e1a2177 | 3.11.18 | 2 | healthy |
 
 Las huellas de los archivos copiados al contenedor coinciden con el commit (CRLF normalizado). No es certificación de todas las capas de imagen.
 
@@ -41,7 +41,7 @@ Gemini real y recuperación vectorial Chroma: no ejecutados en esta cadena HTTP.
 ## Resultados
 
 - Escenarios: 15 de 15 cumplidos (por la interfaz).
-- Duración de corrida completa: 0.268 s.
+- Duración de corrida completa: 0.284 s.
 - Pruebas automáticas: 806 pasan, 0 fallan; 92 subtests pasan, 0 errores, 3 omitidos.
 - Intentos externos bloqueados por auditoría Python: 0. No equivale a aislamiento nativo.
 - Ajustes: 11 filas, 10 conservadas (incluye preparaciones y cambios de alcance).
